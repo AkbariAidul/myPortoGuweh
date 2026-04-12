@@ -39,7 +39,7 @@ netlify deploy --prod
    - Go to [https://app.netlify.com](https://app.netlify.com)
    - Click "Add new site" → "Import an existing project"
    - Choose "GitHub" and select your repository
-   - Netlify will auto-detect settings from `netlify.toml`:
+   - Netlify will auto-detect settings from `netlify.toml`:net
      - Build command: `npm run build`
      - Publish directory: `dist`
    - Click "Deploy site"
