@@ -6,6 +6,9 @@
   "description": "Modern, animated portfolio website built with React, Tailwind CSS, and Framer Motion",
   "author": "Aidul Akbari <akbariaidul@gmail.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
