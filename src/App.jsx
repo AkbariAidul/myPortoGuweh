@@ -9,18 +9,18 @@ import { setLenis } from './utils/scroll';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Ticker from './components/Ticker';
 import About from './components/About';
-import Experience from './components/Experience';
 import Work from './components/Work';
-import Stack from './components/Stack';
+import Journey from './components/Journey';
+import Toolkit from './components/Toolkit';
+import Proof from './components/Proof';
 import Contact from './components/Contact';
-import Footer from './components/Footer';
+import CursorDot from './components/CursorDot';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function Site() {
-  const { t } = useSite();
+  const { lang, t } = useSite();
   const [introDone, setIntroDone] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -32,7 +32,7 @@ function Site() {
 
     const lenis = new Lenis({
       duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.5,
@@ -59,7 +59,7 @@ function Site() {
     if (!introDone) return undefined;
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
-  }, [introDone]);
+  }, [introDone, lang]);
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-paper text-ink">
@@ -67,9 +67,11 @@ function Site() {
         {!introDone && <Preloader key="preloader" onDone={handleIntroDone} />}
       </AnimatePresence>
 
+      <CursorDot />
+
       <a
         href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
         {t.ui.skip}
       </a>
@@ -78,15 +80,13 @@ function Site() {
 
       <main>
         <Hero ready={introDone} />
-        <Ticker />
         <About />
-        <Experience />
         <Work />
-        <Stack />
+        <Journey />
+        <Toolkit />
+        <Proof />
         <Contact />
       </main>
-
-      <Footer />
     </div>
   );
 }

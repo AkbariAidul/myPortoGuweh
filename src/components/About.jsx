@@ -1,95 +1,98 @@
-import Reveal from './Reveal';
-import SectionHeading from './SectionHeading';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
+import { MapPin } from 'lucide-react';
 import { shared } from '../data/content';
 import { useSite } from '../context/site';
 
 export default function About() {
   const { t } = useSite();
-  const about = t.about;
-  const edu = about.education;
+  const reduce = useReducedMotion();
+
+  const rise = {
+    initial: reduce ? false : { opacity: 0, y: 26 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-80px' },
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+  };
 
   return (
-    <section id="about" className="relative border-t border-rule py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <Reveal>
-          <SectionHeading index={about.index} label={about.label} title={about.title} />
-        </Reveal>
+    <section id="about" className="relative overflow-hidden py-24 md:py-32">
+      <div className="glow-warm pointer-events-none absolute inset-0" aria-hidden="true" />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <div className="space-y-5">
-                <p className="text-xl leading-snug text-ink/90 md:text-2xl">{about.bio[0]}</p>
-                <p className="max-w-2xl text-base leading-relaxed text-mute md:text-lg">{about.bio[1]}</p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <dl className="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2">
-                {about.facts.map((fact) => (
-                  <div key={fact.label} className="bg-paper p-5 md:p-6">
-                    <dt className="label text-mute">{fact.label}</dt>
-                    <dd className="mt-2 text-base font-medium leading-snug text-ink">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
+      <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
+        <Motion.div {...rise} className="relative mx-auto w-full min-w-0 max-w-md lg:max-w-none">
+          <div className="relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-[2.5rem] border border-rule/70 bg-panel/60 shadow-card">
+            <div
+              className="absolute inset-0 bg-gradient-to-br from-accent/15 via-transparent to-orange-200/20"
+              aria-hidden="true"
+            />
+            <img
+              src={shared.photos.portrait}
+              alt={t.about.portraitAlt}
+              loading="lazy"
+              className="relative z-10 h-[102%] w-auto max-w-none object-contain object-bottom"
+            />
+            <span className="absolute left-5 top-5 z-20 inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper/85 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mute backdrop-blur">
+              <MapPin className="h-3 w-3 text-accent" />
+              {t.about.locationBadge}
+            </span>
           </div>
+        </Motion.div>
 
-          <div className="space-y-6 lg:col-span-5">
-            <Reveal delay={0.06}>
-              <article className="border border-rule bg-panel">
-                <div className="p-6 md:p-7">
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-14 w-32 shrink-0 items-center justify-center border border-rule bg-white p-2">
-                      <img src={shared.educationImage} alt={edu.school} loading="lazy" className="max-h-full max-w-full object-contain" />
-                    </span>
-                    <div>
-                      <p className="label text-mute">{about.educationLabel}</p>
-                      <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink">{edu.school}</p>
-                    </div>
-                  </div>
-                  <div className="mt-6 flex items-start justify-between gap-4">
-                    <h3 className="font-wide text-2xl font-bold tracking-tight">{edu.degree}</h3>
-                    <span className="shrink-0 bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-ink">
-                      {edu.gpa}
-                    </span>
-                  </div>
-                  <p className="mt-4 font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-mute">
-                    {edu.period} · {edu.location}
-                  </p>
-                  <div className="mt-5 border-t border-rule pt-5">
-                    <p className="label text-mute">{edu.coursesLabel}</p>
-                    <ul className="mt-3 space-y-2">
-                      {edu.courses.map((course) => (
-                        <li key={course} className="flex items-center gap-3 text-sm text-ink/85">
-                          <span className="h-1.5 w-1.5 shrink-0 bg-accent" />
-                          {course}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
+        <div className="min-w-0">
+          <Motion.div {...rise} className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
+            <span className="text-accent">({t.about.index})</span>
+            <span className="h-px w-8 bg-rule" />
+            <span>{t.about.label}</span>
+          </Motion.div>
 
-            <Reveal delay={0.12}>
-              <div className="border border-rule p-6 md:p-7">
-                <p className="label text-mute">{about.certsLabel}</p>
-                <ul className="mt-3 divide-y divide-rule border-t border-rule">
-                  {about.certifications.map((cert) => (
-                    <li key={cert.name} className="flex items-start justify-between gap-5 py-3.5">
-                      <span className="text-sm font-medium leading-snug text-ink/90">{cert.name}</span>
-                      <span className="shrink-0 text-right font-mono text-[10px] uppercase leading-relaxed tracking-wider text-mute">
-                        {cert.issuer}
-                        <br />
-                        {cert.year}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+          <Motion.p
+            {...rise}
+            className="mt-6 max-w-3xl text-[clamp(1.45rem,2.9vw,2.5rem)] font-semibold leading-[1.2] tracking-tight"
+          >
+            {t.about.lead.map((part, index) =>
+              part.accent ? (
+                <span key={index} className="text-accent">
+                  {part.text}
+                </span>
+              ) : (
+                <span key={index}>{part.text}</span>
+              )
+            )}
+          </Motion.p>
+
+          <Motion.p {...rise} className="mt-6 max-w-2xl text-sm leading-relaxed text-mute md:text-base">
+            {t.about.body}
+          </Motion.p>
+
+          <Motion.div {...rise} className="mt-6 flex flex-wrap gap-2">
+            {t.about.badges.map((badge) => (
+              <span
+                key={badge}
+                className="rounded-full border border-rule bg-paper/70 px-3.5 py-1.5 text-xs font-medium text-ink/80"
+              >
+                {badge}
+              </span>
+            ))}
+          </Motion.div>
+
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {t.proof.stats.map((stat, index) => (
+              <Motion.div
+                key={stat.label}
+                initial={reduce ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-2xl border border-rule/80 bg-paper/75 p-4 shadow-soft backdrop-blur md:p-5"
+              >
+                <p className={`font-display text-3xl leading-none md:text-4xl ${index === 0 ? 'text-accent' : 'text-ink'}`}>
+                  {stat.value}
+                </p>
+                <p className="mt-2 font-mono text-[10px] uppercase leading-snug tracking-[0.12em] text-mute">
+                  {stat.label}
+                </p>
+              </Motion.div>
+            ))}
           </div>
         </div>
       </div>

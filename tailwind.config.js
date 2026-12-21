@@ -14,17 +14,28 @@ export default {
         'accent-ink': 'rgb(var(--c-accent-ink) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Anton', 'Impact', 'ui-sans-serif', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      boxShadow: {
+        card: '0 18px 50px -18px rgb(0 0 0 / 0.28)',
+        soft: '0 10px 30px -12px rgb(0 0 0 / 0.16)',
+        red: '0 18px 44px -14px rgb(var(--c-accent) / 0.55)',
       },
       keyframes: {
         marquee: {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
       },
       animation: {
-        marquee: 'marquee 38s linear infinite',
+        marquee: 'marquee 34s linear infinite',
+        float: 'float 5s ease-in-out infinite',
       },
     },
   },

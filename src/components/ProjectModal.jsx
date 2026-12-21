@@ -3,7 +3,7 @@ import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useSite } from '../context/site';
 import { lockScroll } from '../utils/scroll';
-import ProjectCover from './ProjectCover';
+import ProjectVisual from './ProjectVisual';
 
 export default function ProjectModal({ project, onClose }) {
   const { lang, t } = useSite();
@@ -40,29 +40,27 @@ export default function ProjectModal({ project, onClose }) {
             type="button"
             aria-label={t.ui.close}
             onClick={onClose}
-            className="absolute inset-0 cursor-default bg-ink/70"
+            className="absolute inset-0 cursor-default bg-ink/70 backdrop-blur-sm"
           />
 
           <Motion.div
             role="dialog"
             aria-modal="true"
             aria-label={`${project.title} — ${t.ui.caseStudy}`}
-            className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-rule bg-paper"
+            className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[2rem] border border-rule bg-paper md:rounded-[2rem]"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="h-1 w-full bg-accent" />
-
-            <div className="relative">
-              <ProjectCover project={project} tall />
+            <div className="p-4 pb-0 md:p-6 md:pb-0">
+              <ProjectVisual project={project} />
               <button
                 type="button"
                 onClick={onClose}
                 autoFocus
                 aria-label={t.ui.close}
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-rule bg-paper text-ink transition-colors hover:border-accent hover:text-accent"
+                className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-paper text-ink transition-colors hover:border-accent hover:text-accent md:right-8 md:top-8"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -77,7 +75,7 @@ export default function ProjectModal({ project, onClose }) {
                 <span>{project.year}</span>
               </div>
 
-              <h3 className="mt-4 font-wide text-3xl font-bold leading-[0.95] tracking-[-0.03em] md:text-5xl">
+              <h3 className="mt-4 font-display text-4xl uppercase leading-[0.95] tracking-wide md:text-6xl">
                 {project.title}
               </h3>
               <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
@@ -91,7 +89,7 @@ export default function ProjectModal({ project, onClose }) {
                 <ul className="mt-4 space-y-3">
                   {tx.highlights.map((highlight) => (
                     <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-ink/80 md:text-base">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-accent" />
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                       {highlight}
                     </li>
                   ))}
@@ -102,7 +100,7 @@ export default function ProjectModal({ project, onClose }) {
                 {project.tech.map((item) => (
                   <span
                     key={item}
-                    className="border border-rule px-2.5 py-1.5 font-mono text-[11px] text-mute"
+                    className="rounded-full border border-rule px-3 py-1.5 font-mono text-[11px] text-mute"
                   >
                     {item}
                   </span>
@@ -117,7 +115,7 @@ export default function ProjectModal({ project, onClose }) {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 bg-ink px-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-accent hover:text-accent-ink"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-accent hover:text-accent-ink"
                     >
                       {t.ui.viewOn} {link.label}
                       <ArrowUpRight className="h-4 w-4" />

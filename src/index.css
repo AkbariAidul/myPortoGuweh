@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --c-base: 243 240 232;
-  --c-raise: 233 229 219;
-  --c-ink: 20 19 17;
-  --c-mute: 112 107 98;
-  --c-rule: 203 198 185;
-  --c-accent: 226 60 22;
-  --c-accent-ink: 250 247 240;
+  --c-base: 244 240 232;
+  --c-raise: 235 229 218;
+  --c-ink: 20 20 19;
+  --c-mute: 110 106 97;
+  --c-rule: 216 209 195;
+  --c-accent: 229 37 28;
+  --c-accent-ink: 255 247 240;
   color-scheme: light;
 }
 
 .dark {
-  --c-base: 15 15 14;
-  --c-raise: 24 24 22;
-  --c-ink: 240 237 228;
-  --c-mute: 146 142 131;
-  --c-rule: 48 47 42;
-  --c-accent: 255 92 46;
-  --c-accent-ink: 15 15 14;
+  --c-base: 17 17 16;
+  --c-raise: 27 26 24;
+  --c-ink: 244 240 232;
+  --c-mute: 156 150 139;
+  --c-rule: 48 46 42;
+  --c-accent: 255 59 48;
+  --c-accent-ink: 255 247 240;
   color-scheme: dark;
 }
 
@@ -52,6 +52,7 @@
   ::-webkit-scrollbar-thumb {
     background: rgb(var(--c-rule));
     border: 2px solid rgb(var(--c-base));
+    border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -71,22 +72,26 @@
 
 @layer utilities {
   .font-wide {
-    font-stretch: 115%;
-  }
-
-  .font-wider {
-    font-stretch: 125%;
-  }
-
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(var(--c-rule) / 0.55) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--c-rule) / 0.55) 1px, transparent 1px);
-    background-size: 80px 80px;
+    font-stretch: 100%;
   }
 
   .label {
     @apply font-mono text-[10px] font-medium uppercase tracking-[0.2em] md:text-[11px];
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(var(--c-accent));
+  }
+
+  .text-outline-ink {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(var(--c-ink));
+  }
+
+  .text-outline-light {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(255 247 240 / 0.85);
   }
 
   .hide-scrollbar {
@@ -95,6 +100,12 @@
 
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  .glow-warm {
+    background:
+      radial-gradient(52% 48% at 22% 46%, rgb(var(--c-accent) / 0.24), transparent 70%),
+      radial-gradient(40% 42% at 78% 22%, rgb(255 170 120 / 0.3), transparent 72%);
   }
 }
 
@@ -113,7 +124,8 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-float {
     animation: none !important;
   }
 }

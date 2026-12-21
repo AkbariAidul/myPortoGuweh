@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion as Motion } from 'framer-motion';
+import { useSite } from '../context/site';
 
 export default function Preloader({ onDone }) {
+  const { t } = useSite();
   const [count, setCount] = useState(0);
   const doneRef = useRef(false);
 
@@ -10,7 +12,7 @@ export default function Preloader({ onDone }) {
     document.body.style.overflow = 'hidden';
 
     const start = performance.now();
-    const duration = 950;
+    const duration = 900;
     let raf;
     let timeout;
 
@@ -23,7 +25,7 @@ export default function Preloader({ onDone }) {
         raf = requestAnimationFrame(tick);
       } else if (!doneRef.current) {
         doneRef.current = true;
-        timeout = setTimeout(onDone, 120);
+        timeout = setTimeout(onDone, 140);
       }
     };
 
@@ -38,36 +40,37 @@ export default function Preloader({ onDone }) {
 
   return (
     <Motion.div
-      className="fixed inset-0 z-[200] flex flex-col justify-between bg-paper p-6 text-ink md:p-10"
+      className="fixed inset-0 z-[200] flex flex-col justify-between overflow-hidden bg-accent p-6 text-accent-ink md:p-10"
       exit={{ y: '-100%' }}
       transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
       aria-hidden="true"
     >
-      <div className="flex items-start justify-between label text-mute">
-        <span>Aidul Akbari — Portfolio 2026</span>
+      <div className="flex items-start justify-between label text-accent-ink/80">
+        <span>{t.preloader.top}</span>
         <span className="hidden sm:block">Barito Kuala, ID</span>
       </div>
 
-      <div className="overflow-hidden">
-        <Motion.p
-          initial={{ y: '110%' }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="font-wider text-[clamp(2.6rem,9.5vw,8rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.04em]"
+      <div className="flex flex-1 items-center justify-center">
+        <Motion.span
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display text-[clamp(9rem,34vw,26rem)] leading-none tracking-tight"
         >
-          Aidul Akbari<span className="text-accent">.</span>
-        </Motion.p>
+          {String(count).padStart(3, '0')}
+        </Motion.span>
       </div>
 
       <div>
-        <div className="mb-4 h-[3px] w-full bg-rule">
-          <div className="h-full bg-accent transition-[width] duration-100 ease-linear" style={{ width: `${count}%` }} />
+        <div className="mb-4 h-[3px] w-full rounded-full bg-accent-ink/25">
+          <div
+            className="h-full rounded-full bg-accent-ink transition-[width] duration-100 ease-linear"
+            style={{ width: `${count}%` }}
+          />
         </div>
-        <div className="flex items-end justify-between">
-          <span className="label text-mute">Portfolio 2026</span>
-          <span className="font-mono text-5xl font-semibold leading-none tracking-tighter md:text-7xl">
-            {String(count).padStart(3, '0')}
-          </span>
+        <div className="flex items-end justify-between gap-4">
+          <span className="label text-accent-ink/85">{t.preloader.status}</span>
+          <span className="font-display text-2xl uppercase tracking-wide md:text-4xl">Aidul Akbari</span>
         </div>
       </div>
     </Motion.div>

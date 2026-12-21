@@ -7,7 +7,7 @@ export const shared = {
   timezone: 'Asia/Makassar',
   cv: '/aidul-akbari-cv.pdf',
   photos: {
-    portrait: '/images/aidul-portrait.jpg',
+    portrait: '/images/aidul-cutout.webp',
     shift: '/images/aidul-shift.jpg',
     ev: '/images/aidul-ev.webp',
   },
@@ -28,7 +28,7 @@ export const projects = [
     year: '2026',
     title: 'KostHub',
     tech: ['Laravel 11', 'Filament', 'Midtrans', 'Twilio', 'MySQL'],
-    image: '/images/projects/kosthub.png',
+    image: '/images/projects/kosthub.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/KostHub' }],
     text: {
       en: {
@@ -66,7 +66,7 @@ export const projects = [
     year: '2026',
     title: 'E-Voting KPUM',
     tech: ['Next.js 14', 'Supabase', 'TypeScript', 'Recharts', 'ExcelJS'],
-    image: '/images/projects/kpum.png',
+    image: '/images/projects/kpum.webp',
     links: [],
     text: {
       en: {
@@ -104,7 +104,7 @@ export const projects = [
     year: '2025',
     title: 'SIMBALA',
     tech: ['Next.js 14', 'React 18', 'Tailwind CSS', 'Maps API'],
-    image: '/images/projects/simbala.png',
+    image: '/images/projects/simbala.webp',
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/SIMBALA' }],
     text: {
       en: {
@@ -142,7 +142,7 @@ export const projects = [
     year: '2025',
     title: "Ma'had Islam Ulumul Qur'an",
     tech: ['Laravel 11', 'Vue.js', 'Tailwind CSS', 'MySQL'],
-    image: '/images/projects/ulumul.png',
+    image: '/images/projects/ulumul.webp',
     links: [],
     text: {
       en: {
@@ -323,7 +323,7 @@ export const archive = [
 export const experience = [
   {
     id: 'ev-lentera',
-    period: 'Sep 2026 — Present',
+    period: { en: 'Sep 2026 — Present', id: 'Sep 2026 — Sekarang' },
     type: { en: 'Current', id: 'Saat ini' },
     link: 'https://evlentera.com/',
     photo: shared.photos.ev,
@@ -358,7 +358,7 @@ export const experience = [
   },
   {
     id: 'shift-digital',
-    period: 'Jan 2026 — Present',
+    period: { en: 'Jan 2026 — Present', id: 'Jan 2026 — Sekarang' },
     type: { en: 'Current', id: 'Saat ini' },
     link: 'https://shiftdigitalid.netlify.app',
     photo: shared.photos.shift,
@@ -393,7 +393,7 @@ export const experience = [
   },
   {
     id: 'google-ambassador',
-    period: 'Apr 2026 — 2026',
+    period: { en: 'Apr 2026 — 2026', id: 'Apr 2026 — 2026' },
     type: { en: 'Program', id: 'Program' },
     link: 'https://googlestudentambassador.id/',
     photo: null,
@@ -428,7 +428,7 @@ export const experience = [
   },
   {
     id: 'cv-ankara',
-    period: 'Aug 2025 — Sep 2025',
+    period: { en: 'Aug 2025 — Sep 2025', id: 'Agu 2025 — Sep 2025' },
     type: { en: 'Internship', id: 'Magang' },
     link: null,
     photo: null,
@@ -463,358 +463,4 @@ export const experience = [
   },
 ];
 
-const certifications = [
-  { name: 'BNSP Certified Junior Web Developer', issuer: 'BNSP · C.JWD.', year: '2025' },
-  { name: 'Junior Web Developer', issuer: 'Digital Talent Scholarship', year: '2025' },
-  { name: 'Data Analysis', issuer: 'Digital Talent Scholarship', year: '2025' },
-  { name: 'Information Security Management System', issuer: 'Digital Talent Scholarship', year: '2025' },
-  { name: 'Mindset Digital', issuer: 'Digital Talent Scholarship', year: '2025' },
-];
-
-export const content = {
-  en: {
-    lang: 'en',
-    ui: {
-      skip: 'Skip to content',
-      openMenu: 'Open menu',
-      closeMenu: 'Close menu',
-      switchLang: 'Switch language to Bahasa Indonesia',
-      themeToDark: 'Switch to dark theme',
-      themeToLight: 'Switch to light theme',
-      downloadCv: 'Download CV',
-      backToTop: 'Back to top',
-      caseStudy: 'Case study',
-      openCaseStudy: 'Open case study',
-      close: 'Close',
-      allRepos: 'All repositories',
-      viewOn: 'View on',
-      whatBuilt: 'What I built',
-      localTime: 'Local time',
-      copied: 'Copied',
-      copyEmail: 'Copy email address',
-    },
-    nav: [
-      { id: 'about', label: 'About' },
-      { id: 'experience', label: 'Experience' },
-      { id: 'work', label: 'Work' },
-      { id: 'stack', label: 'Stack' },
-      { id: 'contact', label: 'Contact' },
-    ],
-    hero: {
-      eyebrow: 'Portfolio — 2026',
-      availability: 'Open for select projects',
-      nameFirst: 'Aidul',
-      nameLast: 'Akbari',
-      role: 'Software Engineer & Founder',
-      intro:
-        'I build web systems that run real operations — booking, campus elections, payments, flood reporting. Currently Head of Product & Technology at EV Lentera and founder of Shift Digital Indonesia.',
-      explore: 'Explore work',
-      figure: 'Fig. 01 — Barito Kuala, ID',
-      figureTag: 'C.JWD.',
-      captionShift: 'Founder — Shift Digital Indonesia',
-      captionEv: 'Head of Product & Technology — EV Lentera',
-      stats: [
-        { value: '80+', label: 'Projects shipped' },
-        { value: '3.91', label: 'GPA / 4.00' },
-        { value: '5', label: 'Certifications' },
-        { value: '4', label: 'Leadership roles' },
-      ],
-    },
-    ticker: [
-      'Software Engineer',
-      'Founder — Shift Digital Indonesia',
-      'Head of Product & Technology — EV Lentera',
-      'Ex-Google Student Ambassador 2026',
-      'Laravel × React × Next.js',
-      'Anak Banua, building for the world',
-    ],
-    about: {
-      index: '01',
-      label: 'Profile',
-      title: 'Engineer by craft, founder by necessity.',
-      bio: [
-        "I'm Aidul Akbari, a software engineer and founder from Barito Kuala, South Kalimantan. I turn messy operational problems into web systems people actually use — from pesantren LMS and boarding-house booking to campus e-voting and flood mitigation. 80+ projects shipped so far.",
-        'I lead Shift Digital Indonesia, a software house helping local businesses and institutions ship digital products fast. I also head product and technology at EV Lentera, building an integrated electric vehicle service ecosystem. My focus: clean architecture, sharp interfaces, and delivery that ships.',
-      ],
-      facts: [
-        { label: 'Based in', value: 'Barito Kuala, South Kalimantan' },
-        { label: 'Focus', value: 'Full-stack web, product & technology' },
-        { label: 'Languages', value: 'Indonesian, English, Javanese' },
-        { label: 'Open to', value: 'Select collaborations & engineering roles' },
-      ],
-      educationLabel: 'Education',
-      education: {
-        degree: 'D3 Informatics Engineering',
-        school: 'Politeknik Hasnur',
-        period: 'Sep 2024 — Sep 2027 (Expected)',
-        location: 'Barito Kuala, South Kalimantan',
-        gpa: '3.91 / 4.00',
-        coursesLabel: 'Relevant coursework',
-        courses: ['Web Programming (A)', 'Advanced Web Programming (A)', 'Advanced Database Systems (A)'],
-      },
-      certsLabel: 'Certifications',
-      certifications,
-    },
-    experience: {
-      index: '02',
-      label: 'Track record',
-      title: 'Where I build.',
-      description:
-        'Product, engineering, and community roles — from a remote internship to founding a software house and leading technology for an EV ecosystem.',
-      recognitionLabel: 'Recognition',
-      achievements: [
-        {
-          year: '2025',
-          title: '1st Place — National Graphic Design Competition',
-          event: 'SLASH ICOM — BEM UPN Veteran Jakarta',
-          description:
-            'Won first place in a national graphic design competition, representing Politeknik Hasnur with a collaborative team.',
-        },
-        {
-          year: '2025',
-          title: 'Top 10 Finalist — Barito Kuala Regional Innovation',
-          event: 'SIMBALA — Flood Mitigation Information System',
-          description:
-            'Built a civic-tech initiative with a 5-person team to help residents report flood risks quickly and accurately.',
-        },
-      ],
-    },
-    work: {
-      index: '03',
-      label: 'Selected work',
-      title: 'Things I shipped.',
-      description:
-        'Real products for real users — booking, elections, civic tech, AI tools. 80+ projects shipped in total; six highlights below.',
-      shipped: '80+ projects shipped',
-      filters: { all: 'All', web: 'Web App', platform: 'Platform', civic: 'Civic Tech', ai: 'AI Product' },
-      archiveLabel: 'Archive',
-      archiveTitle: 'More things I shipped.',
-      archiveNote: 'A slice of the 80+ delivered projects. The rest live on GitHub.',
-      coverNote: 'Case study',
-    },
-    stack: {
-      index: '04',
-      label: 'Toolkit',
-      title: 'Tools I reach for.',
-      description:
-        'A pragmatic stack for shipping full products: expressive frontends, dependable backends, and a product mindset to keep both pointed at the same goal.',
-      groups: [
-        {
-          number: '01',
-          label: 'Frontend',
-          items: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'GSAP', 'Framer Motion'],
-        },
-        {
-          number: '02',
-          label: 'Backend & Data',
-          items: ['Laravel', 'PHP', 'Filament', 'Supabase', 'MySQL', 'Go', 'REST APIs'],
-        },
-        {
-          number: '03',
-          label: 'Product & Craft',
-          items: ['Product Strategy', 'Agile / Scrum', 'Prompt Engineering', 'QA', 'Git', 'UI Motion'],
-        },
-      ],
-      toolsLabel: 'tools',
-    },
-    contact: {
-      index: '05',
-      label: 'Contact',
-      title: 'Have an idea worth building?',
-      description: "Tell me what you're working on. I usually reply within a day.",
-      form: {
-        name: 'Your name',
-        namePlaceholder: 'Jane Doe',
-        email: 'Your email',
-        emailPlaceholder: 'jane@example.com',
-        message: 'Message',
-        messagePlaceholder: 'Tell me about your project, role, or idea...',
-        submit: 'Send via WhatsApp',
-        note: 'Opens WhatsApp with your message pre-filled',
-      },
-      email: 'Email',
-      whatsapp: 'WhatsApp',
-      basedIn: 'Based in',
-      location: 'Barito Kuala, South Kalimantan',
-      timezone: 'WITA (UTC+8)',
-    },
-    footer: {
-      note: 'Software engineer & founder — building from Barito Kuala for the world.',
-      builtWith: 'Built with React · GSAP · Framer Motion',
-      rights: 'All rights reserved.',
-    },
-  },
-
-  id: {
-    lang: 'id',
-    ui: {
-      skip: 'Lewati ke konten',
-      openMenu: 'Buka menu',
-      closeMenu: 'Tutup menu',
-      switchLang: 'Ganti bahasa ke English',
-      themeToDark: 'Ganti ke tema gelap',
-      themeToLight: 'Ganti ke tema terang',
-      downloadCv: 'Unduh CV',
-      backToTop: 'Kembali ke atas',
-      caseStudy: 'Studi kasus',
-      openCaseStudy: 'Buka studi kasus',
-      close: 'Tutup',
-      allRepos: 'Semua repositori',
-      viewOn: 'Lihat di',
-      whatBuilt: 'Yang saya bangun',
-      localTime: 'Waktu lokal',
-      copied: 'Tersalin',
-      copyEmail: 'Salin alamat email',
-    },
-    nav: [
-      { id: 'about', label: 'Profil' },
-      { id: 'experience', label: 'Pengalaman' },
-      { id: 'work', label: 'Proyek' },
-      { id: 'stack', label: 'Tools' },
-      { id: 'contact', label: 'Kontak' },
-    ],
-    hero: {
-      eyebrow: 'Portofolio — 2026',
-      availability: 'Terbuka untuk proyek terpilih',
-      nameFirst: 'Aidul',
-      nameLast: 'Akbari',
-      role: 'Software Engineer & Founder',
-      intro:
-        'Saya membangun sistem web yang dipakai operasional nyata — booking, pemilu kampus, pembayaran, laporan banjir. Saat ini Head of Product & Technology di EV Lentera dan founder Shift Digital Indonesia.',
-      explore: 'Lihat proyek',
-      figure: 'Fig. 01 — Barito Kuala, ID',
-      figureTag: 'C.JWD.',
-      captionShift: 'Founder — Shift Digital Indonesia',
-      captionEv: 'Head of Product & Technology — EV Lentera',
-      stats: [
-        { value: '80+', label: 'Proyek selesai' },
-        { value: '3.91', label: 'IPK / 4.00' },
-        { value: '5', label: 'Sertifikasi' },
-        { value: '4', label: 'Peran kepemimpinan' },
-      ],
-    },
-    ticker: [
-      'Software Engineer',
-      'Founder — Shift Digital Indonesia',
-      'Head of Product & Technology — EV Lentera',
-      'Ex-Google Student Ambassador 2026',
-      'Laravel × React × Next.js',
-      'Anak Banua, membangun untuk dunia',
-    ],
-    about: {
-      index: '01',
-      label: 'Profil',
-      title: 'Engineer karena keahlian, founder karena kebutuhan.',
-      bio: [
-        'Saya Aidul Akbari, software engineer dan founder asal Barito Kuala, Kalimantan Selatan. Saya mengubah masalah operasional yang berantakan menjadi sistem web yang benar-benar dipakai — dari LMS pesantren dan booking rumah kos sampai e-voting kampus dan mitigasi banjir. Sudah 80+ proyek selesai.',
-        'Saya memimpin Shift Digital Indonesia, software house yang membantu bisnis dan institusi lokal merilis produk digital dengan cepat. Saya juga memimpin produk dan teknologi di EV Lentera, membangun ekosistem layanan kendaraan listrik terintegrasi. Fokus saya: arsitektur bersih, antarmuka tajam, dan delivery yang jalan.',
-      ],
-      facts: [
-        { label: 'Domisili', value: 'Barito Kuala, Kalimantan Selatan' },
-        { label: 'Fokus', value: 'Web full-stack, produk & teknologi' },
-        { label: 'Bahasa', value: 'Indonesia, Inggris, Jawa' },
-        { label: 'Terbuka untuk', value: 'Kolaborasi terpilih & peran engineering' },
-      ],
-      educationLabel: 'Pendidikan',
-      education: {
-        degree: 'D3 Teknik Informatika',
-        school: 'Politeknik Hasnur',
-        period: 'Sep 2024 — Sep 2027 (Perkiraan)',
-        location: 'Barito Kuala, Kalimantan Selatan',
-        gpa: '3.91 / 4.00',
-        coursesLabel: 'Mata kuliah relevan',
-        courses: ['Pemrograman Web (A)', 'Pemrograman Web Lanjut (A)', 'Sistem Basis Data Lanjut (A)'],
-      },
-      certsLabel: 'Sertifikasi',
-      certifications,
-    },
-    experience: {
-      index: '02',
-      label: 'Rekam jejak',
-      title: 'Tempat saya membangun.',
-      description:
-        'Peran produk, engineering, dan komunitas — dari magang remote sampai mendirikan software house dan memimpin teknologi di ekosistem EV.',
-      recognitionLabel: 'Prestasi',
-      achievements: [
-        {
-          year: '2025',
-          title: 'Juara 1 — Lomba Desain Grafis Tingkat Nasional',
-          event: 'SLASH ICOM — BEM UPN Veteran Jakarta',
-          description:
-            'Meraih juara 1 lomba desain grafis nasional, mewakili Politeknik Hasnur bersama tim kolaboratif.',
-        },
-        {
-          year: '2025',
-          title: 'Top 10 Finalis — Inovasi Daerah Barito Kuala',
-          event: 'SIMBALA — Sistem Informasi Mitigasi Banjir',
-          description:
-            'Membangun inisiatif civic tech bersama tim 5 orang untuk membantu warga melaporkan risiko banjir dengan cepat dan akurat.',
-        },
-      ],
-    },
-    work: {
-      index: '03',
-      label: 'Proyek pilihan',
-      title: 'Yang sudah saya bangun.',
-      description:
-        'Produk nyata untuk pengguna nyata — booking, pemilu, civic tech, tools AI. Total 80+ proyek selesai; enam sorotan di bawah.',
-      shipped: '80+ proyek selesai',
-      filters: { all: 'Semua', web: 'Aplikasi Web', platform: 'Platform', civic: 'Civic Tech', ai: 'Produk AI' },
-      archiveLabel: 'Arsip',
-      archiveTitle: 'Proyek lainnya.',
-      archiveNote: 'Sebagian kecil dari 80+ proyek yang sudah dikirim. Sisanya ada di GitHub.',
-      coverNote: 'Studi kasus',
-    },
-    stack: {
-      index: '04',
-      label: 'Toolkit',
-      title: 'Perangkat yang saya pakai.',
-      description:
-        'Stack pragmatis untuk merilis produk utuh: frontend ekspresif, backend andal, dan cara berpikir produk agar keduanya menuju tujuan yang sama.',
-      groups: [
-        {
-          number: '01',
-          label: 'Frontend',
-          items: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'GSAP', 'Framer Motion'],
-        },
-        {
-          number: '02',
-          label: 'Backend & Data',
-          items: ['Laravel', 'PHP', 'Filament', 'Supabase', 'MySQL', 'Go', 'REST APIs'],
-        },
-        {
-          number: '03',
-          label: 'Produk & Craft',
-          items: ['Strategi Produk', 'Agile / Scrum', 'Prompt Engineering', 'QA', 'Git', 'UI Motion'],
-        },
-      ],
-      toolsLabel: 'tools',
-    },
-    contact: {
-      index: '05',
-      label: 'Kontak',
-      title: 'Punya ide yang layak dibangun?',
-      description: 'Ceritakan yang sedang kamu kerjakan. Biasanya saya balas dalam sehari.',
-      form: {
-        name: 'Nama kamu',
-        namePlaceholder: 'Nama lengkap',
-        email: 'Email kamu',
-        emailPlaceholder: 'nama@contoh.com',
-        message: 'Pesan',
-        messagePlaceholder: 'Ceritakan proyek, peran, atau idemu...',
-        submit: 'Kirim via WhatsApp',
-        note: 'Membuka WhatsApp dengan pesan yang sudah terisi',
-      },
-      email: 'Email',
-      whatsapp: 'WhatsApp',
-      basedIn: 'Domisili',
-      location: 'Barito Kuala, Kalimantan Selatan',
-      timezone: 'WITA (UTC+8)',
-    },
-    footer: {
-      note: 'Software engineer & founder — membangun dari Barito Kuala untuk dunia.',
-      builtWith: 'Dibangun dengan React · GSAP · Framer Motion',
-      rights: 'Seluruh hak cipta dilindungi.',
-    },
-  },
-};
+export { content } from './copy';
