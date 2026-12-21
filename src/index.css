@@ -1,78 +1,119 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --c-base: 243 240 232;
+  --c-raise: 233 229 219;
+  --c-ink: 20 19 17;
+  --c-mute: 112 107 98;
+  --c-rule: 203 198 185;
+  --c-accent: 226 60 22;
+  --c-accent-ink: 250 247 240;
+  color-scheme: light;
 }
 
-body {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  cursor: none;
+.dark {
+  --c-base: 15 15 14;
+  --c-raise: 24 24 22;
+  --c-ink: 240 237 228;
+  --c-mute: 146 142 131;
+  --c-rule: 48 47 42;
+  --c-accent: 255 92 46;
+  --c-accent-ink: 15 15 14;
+  color-scheme: dark;
 }
 
-/* Hide default cursor on desktop */
-@media (min-width: 768px) {
-  * {
-    cursor: none !important;
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: rgb(var(--c-base));
   }
-}
 
-/* Show default cursor on mobile */
-@media (max-width: 767px) {
   body {
-    cursor: auto;
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: clip;
   }
-  .custom-cursor,
-  .custom-cursor-follower {
-    display: none !important;
+
+  ::selection {
+    background-color: rgb(var(--c-accent));
+    color: rgb(var(--c-accent-ink));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--c-base));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-rule));
+    border: 2px solid rgb(var(--c-base));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-accent));
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 3px;
   }
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+@layer utilities {
+  .font-wide {
+    font-stretch: 115%;
+  }
+
+  .font-wider {
+    font-stretch: 125%;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--c-rule) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-rule) / 0.55) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .label {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.2em] md:text-[11px];
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-/* Selection color */
-::selection {
-  background-color: rgba(14, 165, 233, 0.3);
-  color: inherit;
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #1e293b;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #0ea5e9;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
-}
-
-/* Glassmorphism utility */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.dark .glass {
-  background: rgba(15, 23, 42, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
 }

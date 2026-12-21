@@ -1,110 +1,93 @@
-# Aidul Akbari - Portfolio Website
+# Aidul Akbari — Portfolio
 
-Modern, animated personal portfolio website built with React, Tailwind CSS, and Framer Motion.
+Personal portfolio for Aidul Akbari, software engineer and founder. Swiss-editorial "index / dossier" layout with warm paper tones, vermilion accent, bilingual copy (EN/ID), and light/dark themes.
 
-## 🚀 Tech Stack
+## Tech Stack
 
-- **React 19** - UI Library
-- **Vite** - Build Tool
-- **Tailwind CSS** - Styling
-- **Framer Motion** - Animations
-- **Lucide React** - Icons
+- **React 19** + **Vite 8**
+- **Tailwind CSS 3.4** (bundled via PostCSS, config in `tailwind.config.js`)
+- **GSAP + ScrollTrigger** — hero line reveal and portrait parallax
+- **Lenis** — smooth scrolling, synced with the GSAP ticker
+- **Framer Motion** — preloader wipe, header progress, reveal-on-scroll, work grid transitions, project modal, mobile menu
+- **Lucide React** — icons
 
-## 🎨 Features
-
-- ✨ Premium "slicing" animations with Framer Motion
-- 🎯 BuildWithAngga (BWA) design style
-- 📱 Fully responsive design
-- 🎭 Interactive 3D-like elements
-- 🎪 Smooth parallax scrolling
-- 📬 Netlify Forms integration
-- ⚡ Optimized performance
-
-## 🛠️ Installation
+## Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm run dev      # start dev server
+npm run build    # production build to dist/
+npm run preview  # preview production build
+npm run lint     # eslint
 ```
 
-## 📦 Deployment to Netlify
+Node `>=20.19.0` (see `.nvmrc`).
 
-### Option 1: Netlify CLI
+## Structure
 
-```bash
-# Install Netlify CLI
-npm install -g netlify-cli
-
-# Login to Netlify
-netlify login
-
-# Deploy
-netlify deploy --prod
+```
+index.html               # meta tags, fonts, pre-paint theme script
+src/
+  App.jsx                # providers, Lenis + ScrollTrigger sync, section order
+  data/content.js        # shared links/photos, bilingual UI and section copy, projects, archive, experience
+  context/SiteContext.jsx # language and theme state with localStorage persistence
+  context/site.js        # context object + useSite hook
+  utils/scroll.js        # Lenis instance, scroll helpers, scroll lock
+  components/
+    Preloader.jsx        # intro counter and wipe, skipped under reduced motion
+    Header.jsx           # fixed header, scroll progress, active section, EN/ID + theme toggles, mobile menu
+    Hero.jsx             # headline reveal, portrait, overlapping Shift photo, stats
+    Ticker.jsx           # accent marquee
+    About.jsx            # bio, facts, education, certifications
+    Experience.jsx       # roles with EV/Shift photos, recognition cards
+    Work.jsx             # category filter grid, typographic covers, archive table
+    ProjectCover.jsx     # screenshot or typographic fallback cover
+    ProjectModal.jsx     # case-study dialog (Esc / backdrop close)
+    Stack.jsx            # toolkit groups
+    Contact.jsx          # WhatsApp form, copy email, local WITA clock
+    Footer.jsx           # large wordmark and meta row
+    Reveal.jsx           # shared Framer Motion reveal
+    SectionHeading.jsx   # indexed section header
 ```
 
-### Option 2: Git Integration
+All copy lives in `src/data/content.js`. Update it there, not in components.
 
-1. Push your code to GitHub
-2. Go to [Netlify](https://app.netlify.com)
-3. Click "Add new site" → "Import an existing project"
-4. Connect your GitHub repository
-5. Netlify will auto-detect the build settings from `netlify.toml`
-6. Click "Deploy site"
+## Language and Theme
 
-### Option 3: Drag & Drop
+- Language defaults to English (`en`) and can switch to Indonesian (`id`). Choice persists in `localStorage["aidul-lang"]` and updates `<html lang>`.
+- Theme defaults to the system preference and toggles between light and dark. Choice persists in `localStorage["aidul-theme"]`. An inline script in `index.html` applies the theme before first paint.
+- Theme tokens are CSS variables in `src/index.css` under `:root` and `.dark`.
 
-1. Run `npm run build`
-2. Go to [Netlify Drop](https://app.netlify.com/drop)
-3. Drag the `dist` folder to deploy
+## Sections
 
-## 📝 Configuration
+1. **Hero** — name, current roles, portrait, Shift photo card, stats (80+ projects)
+2. **Ticker** — roles and focus areas
+3. **About** — bio, facts, education, certifications
+4. **Experience** — roles with photos, recognition cards
+5. **Work** — filterable featured projects, typographic covers, archive table, case-study modal
+6. **Stack** — frontend, backend, product tools
+7. **Contact** — WhatsApp message form, email copy, local WITA clock
 
-The portfolio is configured with:
+## Design System
 
-- **Build Command**: `npm run build`
-- **Publish Directory**: `dist`
-- **Node Version**: 18
+- Light theme: paper `#F3F0E8`, panel `#E9E5DB`, ink `#141311`, muted `#706B62`, rule `#CBC6B9`, accent `#E23C16`
+- Dark theme: base `#0F0F0E`, panel `#181816`, ink `#F0EDE4`, muted `#928E83`, rule `#302F2A`, accent `#FF5C2E`
+- Fonts: Archivo variable (wide display via `font-stretch`), JetBrains Mono (labels and metadata)
+- Sharp corners, hairline rules, grid lines, and no decorative gradients or glass effects
+- Reduced motion respected: preloader, Lenis, GSAP, marquee, and reveals turn off
 
-All settings are in `netlify.toml`.
+## Assets
 
-## 🎯 Sections
+- `public/images/aidul-portrait.jpg` — hero portrait (from `aidulPict.png`)
+- `public/images/aidul-shift.jpg` — hero card and Shift Digital experience row (from `aidul-pdh.png`)
+- `public/images/aidul-ev.webp` — EV Lentera experience row (from EV Lentera team photo)
+- `public/og-image.png` — 1200×630 social preview rendered from the current hero
+- `public/aidul-akbari-cv.pdf` — downloadable CV
 
-1. **Hero** - Animated introduction with CTA buttons
-2. **About** - Experience timeline and education
-3. **Tech Stack** - Infinite marquee of technologies
-4. **Projects** - Featured projects with staggered animations
-5. **Contact** - Contact form with Netlify Forms
-6. **Footer** - Minimal footer with social links
+## Deployment
 
-## 🎨 Design System
+Netlify config in `netlify.toml` (build `npm run build`, publish `dist`). SPA redirects in `public/_redirects`.
 
-- **Primary Blue**: #2563EB to #1D4ED8
-- **Accent Light Blue**: #EFF6FF, #DBEAFE
-- **Text**: #0F172A (Deep Slate)
-- **Font**: Plus Jakarta Sans, Inter
-- **Border Radius**: rounded-2xl, rounded-3xl
-
-## 📧 Contact Form
-
-The contact form uses Netlify Forms. After deployment:
-
-1. Go to your Netlify dashboard
-2. Navigate to Forms section
-3. You'll receive email notifications for new submissions
-
-## 📄 License
+## License
 
 © 2026 Aidul Akbari. All rights reserved.
-
----
-
-Built with ❤️ by Aidul Akbari
