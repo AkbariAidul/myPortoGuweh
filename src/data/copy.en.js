@@ -185,9 +185,10 @@ export const en = {
     formNamePlaceholder: 'Your name or company',
     formEmailPlaceholder: 'you@domain.com',
     formMessagePlaceholder: 'Tell me the problem, the dream, or both.',
-    formSend: 'Send message',
+    formSendEmail: 'Send via email',
+    formSendWhatsapp: 'Send via WhatsApp',
     formSubject: 'Project inquiry from',
-    formHint: 'Opens your email app with everything filled in.',
+    formHint: 'Choose email or WhatsApp and your message opens pre-filled.',
   },
   marquee: {
     hero: ['Forward Deployed', 'Web Products', 'Product Strategy', 'Civic Tech', 'IoT Systems'],
@@ -196,7 +197,6 @@ export const en = {
   footer: {
     note: 'Forward Deployed Engineer and founder from Barito Kuala, South Kalimantan. Building web stuff that actually works.',
     rights: 'All rights reserved.',
-    builtWith: 'Built with React, GSAP, and an obsessive eye for detail.',
     exploreLabel: 'Explore',
     contactLabel: 'Contact',
   },

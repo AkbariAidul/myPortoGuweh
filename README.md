@@ -48,11 +48,11 @@ src/
     Work.jsx              # pinned scroll-stepped project showcase; stacked fallback on mobile/reduced motion
     ProjectVisual.jsx     # light-framed screenshots for every selected project
     ProjectModal.jsx      # rounded case-study dialog (Esc / backdrop close)
-    Journey.jsx           # EV/Shift arch photo collage, debut book card, experience timeline card
+    Journey.jsx           # sticky desktop EV/Shift arch photo collage and debut book card beside experience timeline card
     Education.jsx         # two-card education layout: featured Politeknik Hasnur card with GPA panel and MAS Ulumul Qur'an contrast card with English Speech award
     Toolkit.jsx           # Soft Skills and Hard Skills panels with iconized skill rows
     Proof.jsx             # rounded credential cards for certifications and awards
-    Contact.jsx           # brief form, black contact info card, marquee strip, compact footer
+    Contact.jsx           # brief form with email and WhatsApp send actions, black contact info card, marquee strip, compact footer
     CursorDot.jsx         # red dot cursor on fine desktop pointers
 ```
 
@@ -100,7 +100,7 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 
 ## Deployment
 
-Netlify config in `netlify.toml` (build `npm run build`, publish `dist`). SPA redirects in `public/_redirects`.
+Netlify config in `netlify.toml` (build `npm run build`, publish `dist`). SPA redirects in `public/_redirects`. `public/robots.txt` and `public/sitemap.xml` target `https://aidul.netlify.app/`.
 
 ## License
 

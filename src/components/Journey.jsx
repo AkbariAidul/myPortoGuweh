@@ -27,7 +27,7 @@ export default function Journey() {
   const author = experience.find((item) => item.id === 'arsitekdiri');
 
   return (
-    <section id="journey" className="relative overflow-hidden bg-paper py-24 md:py-32">
+    <section id="journey" className="relative overflow-x-clip bg-paper py-24 md:py-32">
       <div className="glow-warm pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1400px] px-5 md:px-10">
@@ -46,7 +46,7 @@ export default function Journey() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-[430px]"
+            className="relative mx-auto w-full max-w-[430px] lg:sticky lg:top-24"
           >
             <div className="grid grid-cols-2 gap-3">
               <div className="relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-rule/70 bg-accent p-1.5 shadow-red">

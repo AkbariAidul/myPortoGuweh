@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { shared } from '../data/content';
 import { useSite } from '../context/site';
 import { scrollToSection, scrollToTop } from '../utils/scroll';
@@ -15,8 +15,23 @@ export default function Contact() {
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const subject = `${t.contact.formSubject} ${String(data.get('name') || '').trim()}`;
-    const body = `${String(data.get('message') || '').trim()}\n\n${String(data.get('email') || '').trim()}`;
+    const channel = event.nativeEvent.submitter?.value || 'email';
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const subject = `${t.contact.formSubject} ${name}`;
+
+    if (channel === 'whatsapp') {
+      const text = `${subject}\n\n${message}\n\n${t.contact.emailCardLabel}: ${email}`;
+      window.open(
+        `https://wa.me/${shared.whatsapp}?text=${encodeURIComponent(text)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+      return;
+    }
+
+    const body = `${message}\n\n${email}`;
     window.location.href = `mailto:${shared.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -88,20 +103,33 @@ export default function Contact() {
               />
             </label>
 
-            <div className="mt-5 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="submit"
+                name="channel"
+                value="email"
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
               >
+                <Mail className="h-4 w-4" />
                 <LangSwap as="span" className="inline-block">
-                  {t.contact.formSend}
+                  {t.contact.formSendEmail}
                 </LangSwap>
-                <Send className="h-4 w-4" />
               </button>
-              <LangSwap as="p" className="max-w-xs text-xs leading-relaxed text-mute">
-                {t.contact.formHint}
-              </LangSwap>
+              <button
+                type="submit"
+                name="channel"
+                value="whatsapp"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-paper transition-all hover:-translate-y-0.5 hover:bg-accent hover:text-accent-ink"
+              >
+                <Phone className="h-4 w-4" />
+                <LangSwap as="span" className="inline-block">
+                  {t.contact.formSendWhatsapp}
+                </LangSwap>
+              </button>
             </div>
+            <LangSwap as="p" className="mt-3 max-w-sm text-xs leading-relaxed text-mute">
+              {t.contact.formHint}
+            </LangSwap>
           </form>
 
           <div className="flex flex-col justify-between overflow-hidden rounded-[2.25rem] bg-ink p-6 text-paper shadow-card md:p-9">
@@ -278,9 +306,6 @@ export default function Contact() {
                 {t.footer.rights}
               </LangSwap>
             </p>
-            <LangSwap as="p" className="hidden lg:block">
-              {t.footer.builtWith}
-            </LangSwap>
             <button
               type="button"
               onClick={scrollToTop}

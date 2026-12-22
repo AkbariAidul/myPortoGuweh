@@ -185,9 +185,10 @@ export const id = {
     formNamePlaceholder: 'Nama kamu atau bisnismu',
     formEmailPlaceholder: 'kamu@domain.com',
     formMessagePlaceholder: 'Ceritain masalahnya, impiannya, atau dua-duanya.',
-    formSend: 'Kirim pesan',
+    formSendEmail: 'Kirim lewat email',
+    formSendWhatsapp: 'Kirim lewat WhatsApp',
     formSubject: 'Ide proyek dari',
-    formHint: 'Buka aplikasi email kamu dengan semua isian sudah siap.',
+    formHint: 'Pilih email atau WhatsApp, pesannya langsung terisi lengkap.',
   },
   marquee: {
     hero: ['Forward Deployed', 'Produk Web', 'Strategi Produk', 'Civic Tech', 'Sistem IoT'],
@@ -196,7 +197,6 @@ export const id = {
   footer: {
     note: 'Forward Deployed Engineer dan founder asal Barito Kuala, Kalimantan Selatan. Bikin web yang beneran jalan.',
     rights: 'Hak cipta dilindungi.',
-    builtWith: 'Dibangun pakai React, GSAP, dan obsesi pada setiap detail.',
     exploreLabel: 'Jelajahi',
     contactLabel: 'Kontak',
   },
