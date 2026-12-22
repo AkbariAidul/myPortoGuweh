@@ -1,6 +1,6 @@
 # Aidul Akbari — Portfolio
 
-Personal portfolio for Aidul Akbari, software engineer and founder. Bold editorial layout with warm cream, vivid red and charcoal, expressive display type, a centered hero cutout portrait, bilingual copy (EN/ID), and animated language swaps.
+Personal portfolio for Aidul Akbari, Forward Deployed Engineer (FDE) and founder. Bold editorial layout with warm cream, vivid red and charcoal, expressive display type, a centered hero portrait, bilingual copy (EN/ID), and animated language swaps.
 
 ## Tech Stack
 
@@ -40,7 +40,7 @@ src/
     Preloader.jsx         # red intro counter and wipe, skipped under reduced motion
     Header.jsx            # pill nav, scroll progress, active section, animated EN/ID toggle, mobile menu, inverted on Contact
     LangSwap.jsx          # CSS rise-and-fade animation for translated copy
-    Hero.jsx              # centered cutout portrait, outlined name, headline, CTAs, badges
+    Hero.jsx              # centered arched portrait card, outlined name, headline, CTAs, badges
     About.jsx             # editorial photo card, highlighted bio, badges, stat cards
     Work.jsx              # pinned scroll-stepped project showcase; stacked fallback on mobile/reduced motion
     ProjectVisual.jsx     # red-framed screenshots or CSS mockups for Criscap / CareerBridge
@@ -64,7 +64,7 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 
 ## Sections
 
-1. **Hero** — centered cutout portrait with outlined "AIDUL" behind it, headline, intro, CTAs, badges
+1. **Hero** — centered arched portrait card with outlined "AIDUL" behind it, Forward Deployed Engineer headline, intro, CTAs, badges
 2. **About (01)** — shift photo card, highlighted bio, role badges, four stat cards
 3. **Work (02)** — pinned scroll-stepped showcase of six featured projects with red index rail; stacked cards on mobile/reduced motion
 4. **Journey (03)** — EV/Shift photo collage and red timeline of four roles
@@ -82,7 +82,7 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 
 ## Assets
 
-- `public/images/aidul-cutout.webp` — transparent cutout portrait, used only in Hero
+- `public/images/aidul-cutout.webp` — transparent portrait, framed in the Hero arch card and used only in Hero
 - `public/images/aidul-shift.jpg` — Shift Digital photo, used in About and Journey
 - `public/images/aidul-ev.webp` — EV Lentera photo, used in Journey
 - `public/images/polihasnur.png` — Politeknik Hasnur logo, used in Education

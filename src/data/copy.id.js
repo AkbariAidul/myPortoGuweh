@@ -33,13 +33,13 @@ export const id = {
   },
   hero: {
     eyebrow: 'Hai, aku Aidul Akbari —',
-    line1: 'Software',
+    line1: 'Forward Deployed',
     line2: 'Engineer.',
-    role: 'Software Engineer',
+    role: 'Forward Deployed Engineer',
     backName: 'Aidul',
     portraitAlt: 'Aidul Akbari senyum pakai kemeja putih',
     intro:
-      'Aku bikin sistem web yang beneran kepake — booking, pemilu kampus, pembayaran, laporan banjir. Head of Product & Technology di EV Lentera, founder Shift Digital Indonesia.',
+      'Aku ngubah masalah nyata yang berantakan jadi produk web yang beneran kepake — sistem booking, pemilu kampus, pembayaran, lapor banjir. Head of Product & Technology di EV Lentera, founder Shift Digital Indonesia.',
     explore: 'Lihat karya aku',
     availability: 'Terbuka buat proyek terpilih',
     index: '01 / 07',
@@ -63,7 +63,7 @@ export const id = {
       { text: 'lapor banjir.', accent: true },
     ],
     body:
-      'Aku jalanin Shift Digital Indonesia, software house yang bantu bisnis dan institusi lokal rilis produk digital dengan cepat. Aku juga memimpin produk dan teknologi di EV Lentera, membangun ekosistem layanan kendaraan listrik dari nol. Vibe-ku: arsitektur bersih, UI tajam, dan shipping yang beneran jalan.',
+      'Aku jalanin Shift Digital Indonesia, software house yang bantu bisnis dan institusi lokal rilis produk digital dengan cepat. Aku juga memimpin produk dan teknologi di EV Lentera, membangun ekosistem layanan kendaraan listrik dari nol. Vibe-ku: arsitektur bersih, UI tajam, dan produk yang beneran jalan.',
     badges: [
       'Head of Product & Technology — EV Lentera',
       'Founder — Shift Digital Indonesia',
@@ -176,7 +176,7 @@ export const id = {
     timezone: 'WITA (UTC+8)',
   },
   footer: {
-    note: 'Software engineer dan founder asal Barito Kuala, Kalimantan Selatan. Bikin web yang beneran jalan.',
+    note: 'Forward Deployed Engineer dan founder asal Barito Kuala, Kalimantan Selatan. Bikin web yang beneran jalan.',
     rights: 'Hak cipta dilindungi.',
     builtWith: 'Dibangun pakai React, GSAP & perhatian detail yang agak berlebihan.',
   },

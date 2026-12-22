@@ -368,7 +368,7 @@ export const experience = [
         company: 'Shift Digital Indonesia',
         location: 'Barito Kuala, South Kalimantan',
         description:
-          'Founder of a software house helping local businesses and institutions ship scalable digital products.',
+          'Founder of a software house helping local businesses and institutions launch scalable digital products.',
         points: [
           'Lead integrated digital solutions for clients with product thinking and agile management.',
           'Run the end-to-end software development lifecycle, from discovery to delivery.',
@@ -440,7 +440,7 @@ export const experience = [
         description:
           'Built a psychology consulting platform in a Scrum team while owning research and QA.',
         points: [
-          'Worked in sprints to ship a psychology service platform.',
+          'Worked in sprints to launch a psychology service platform.',
           'Ran market research with SWOT analysis and benchmarking against international brands.',
           'Owned QA so the site was functional, responsive, and user-friendly before launch.',
         ],

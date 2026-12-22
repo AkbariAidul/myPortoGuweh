@@ -94,7 +94,7 @@ Website portfolio modern dengan GSAP animations, dark/light mode, dan BWA style 
 
 ## 🎯 Personal Information
 - Name: Aidul Akbari
-- Role: Software Engineer | Founder @Shift Digital | Google Student Ambassador 2026
+- Role: Forward Deployed Engineer | Founder @Shift Digital | Google Student Ambassador 2026
 - Email: akbariaidul@gmail.com
 - GitHub: github.com/akbariaidul
 - LinkedIn: linkedin.com/in/aidul-akbari

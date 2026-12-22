@@ -33,19 +33,19 @@ export const en = {
   },
   hero: {
     eyebrow: "Hey, I'm Aidul Akbari —",
-    line1: 'Software',
+    line1: 'Forward Deployed',
     line2: 'Engineer.',
-    role: 'Software Engineer',
+    role: 'Forward Deployed Engineer',
     backName: 'Aidul',
     portraitAlt: 'Aidul Akbari smiling in a white shirt',
     intro:
-      'I build web stuff that actually gets used — booking systems, campus elections, payments, flood reports. Head of Product & Technology at EV Lentera, founder of Shift Digital Indonesia.',
+      'I turn messy real-world problems into web products people actually use — booking systems, campus elections, payments, flood reports. Head of Product & Technology at EV Lentera, founder of Shift Digital Indonesia.',
     explore: 'See what I built',
     availability: 'Down for select projects',
     index: '01 / 07',
     scroll: 'Scroll for the good part',
     badges: [
-      { value: '80+', label: 'Projects shipped' },
+      { value: '80+', label: 'Projects built' },
       { value: '2026', label: 'Google Student Ambassador' },
     ],
   },
@@ -53,7 +53,7 @@ export const en = {
     index: '01',
     label: 'About me',
     portraitAlt: 'Aidul Akbari at Shift Digital',
-    posterLine: 'build / ship / repeat.',
+    posterLine: 'build / launch / repeat.',
     lead: [
       { text: 'I turn messy real-world problems into ' },
       { text: 'web systems', accent: true },
@@ -63,7 +63,7 @@ export const en = {
       { text: 'flood reporting.', accent: true },
     ],
     body:
-      'I run Shift Digital Indonesia, a software house helping local businesses and institutions ship digital products fast. I also lead product and tech at EV Lentera, building an EV service ecosystem from scratch. My vibe: clean architecture, sharp interfaces, and shipping stuff that works.',
+      'I run Shift Digital Indonesia, a software house helping local businesses and institutions launch digital products fast. I also lead product and tech at EV Lentera, building an EV service ecosystem from scratch. My vibe: clean architecture, sharp interfaces, and building stuff that works.',
     badges: [
       'Head of Product & Technology — EV Lentera',
       'Founder — Shift Digital Indonesia',
@@ -73,7 +73,7 @@ export const en = {
   work: {
     index: '02',
     label: 'Selected work',
-    shipped: '80+ things shipped',
+    shipped: '80+ things built',
     more: 'More on GitHub',
     scrollHint: 'Keep scrolling — more projects',
     totalLabel: 'projects',
@@ -104,7 +104,7 @@ export const en = {
     titleAccent: 'in rotation.',
     centerTop: 'Full-stack',
     centerBottom: '& product',
-    centerNote: '80+ shipped',
+    centerNote: '80+ built',
     chips: [
       'React',
       'Next.js',
@@ -135,7 +135,7 @@ export const en = {
       'REST APIs',
       'Product Strategy',
       'Agile / Scrum',
-      '80+ projects shipped',
+      '80+ projects built',
     ],
   },
   proof: {
@@ -147,7 +147,7 @@ export const en = {
     credentialTypes: { cert: 'Certification', award: 'Award' },
     credentialPlurals: { cert: 'certifications', award: 'awards' },
     stats: [
-      { value: '80+', label: 'Projects shipped' },
+      { value: '80+', label: 'Projects built' },
       { value: '3.92', label: 'GPA / 4.00' },
       { value: '5', label: 'Certifications' },
       { value: '4', label: 'Leadership roles' },
@@ -176,7 +176,7 @@ export const en = {
     timezone: 'WITA (UTC+8)',
   },
   footer: {
-    note: 'Software engineer and founder from Barito Kuala, South Kalimantan. Shipping web stuff that actually works.',
+    note: 'Forward Deployed Engineer and founder from Barito Kuala, South Kalimantan. Building web stuff that actually works.',
     rights: 'All rights reserved.',
     builtWith: 'Built with React, GSAP & way too much attention to detail.',
   },
