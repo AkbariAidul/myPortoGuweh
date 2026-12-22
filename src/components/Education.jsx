@@ -1,5 +1,5 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { BookOpen, GraduationCap, MapPin, Users } from 'lucide-react';
+import { Award, BookOpen, GraduationCap, MapPin, Users } from 'lucide-react';
 import { education } from '../data/content';
 import { useSite } from '../context/site';
 import LangSwap from './LangSwap';
@@ -234,6 +234,27 @@ export default function Education() {
                 <LangSwap as="p" className="relative mt-4 text-sm leading-relaxed text-paper/65">
                   {tx.description}
                 </LangSwap>
+
+                {tx.points?.length > 0 && (
+                  <div className="relative mt-5 space-y-2.5">
+                    {tx.points.map((point) => (
+                      <div
+                        key={point}
+                        className="flex items-start gap-3 rounded-[1.25rem] border border-paper/10 bg-paper/[0.05] p-3.5"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+                          <Award className="h-4 w-4" />
+                        </span>
+                        <LangSwap
+                          as="span"
+                          className="min-w-0 text-xs leading-relaxed text-paper/80 md:text-sm"
+                        >
+                          {point}
+                        </LangSwap>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 <div className="relative mt-auto flex items-end justify-between gap-4 pt-8">
                   <span className="h-px flex-1 bg-paper/10" aria-hidden="true" />

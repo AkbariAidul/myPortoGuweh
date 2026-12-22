@@ -617,7 +617,9 @@ export const education = [
         gpa: null,
         description:
           'Three years of religious studies that sharpened how I think, read, and work with people, long before I wrote my first line of production code.',
-        points: [],
+        points: [
+          "Frequently won 1st, 2nd, and 3rd place in English Speech at Gebyar Ma'had Islam Ulumul Qur'an.",
+        ],
       },
       id: {
         school: "MAS Ulumul Qur'an",
@@ -627,7 +629,9 @@ export const education = [
         gpa: null,
         description:
           'Tiga tahun belajar ilmu keagamaan yang melatih cara berpikir, membaca, dan kerja bareng orang, jauh sebelum nulis kode produksi pertama.',
-        points: [],
+        points: [
+          "Sering juara 1, 2, dan 3 Pidato Bahasa Inggris di Gebyar Ma'had Islam Ulumul Qur'an.",
+        ],
       },
     },
   },

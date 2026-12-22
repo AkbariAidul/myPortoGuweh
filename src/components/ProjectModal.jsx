@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useSite } from '../context/site';
@@ -8,6 +8,7 @@ import ProjectVisual from './ProjectVisual';
 
 export default function ProjectModal({ project, onClose }) {
   const { lang, t } = useSite();
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     if (!project) return undefined;
@@ -18,6 +19,7 @@ export default function ProjectModal({ project, onClose }) {
 
     window.addEventListener('keydown', onKeyDown);
     lockScroll(true);
+    dialogRef.current?.focus({ preventScroll: true });
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
@@ -45,10 +47,13 @@ export default function ProjectModal({ project, onClose }) {
           />
 
           <Motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={`${project.title}, ${t.ui.caseStudy}`}
-            className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[2rem] border border-rule bg-paper md:rounded-[2rem]"
+            data-lenis-prevent
+            tabIndex={-1}
+            className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[2rem] border border-rule bg-paper outline-none md:rounded-[2rem]"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
@@ -59,7 +64,6 @@ export default function ProjectModal({ project, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                autoFocus
                 aria-label={t.ui.close}
                 className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-paper text-ink transition-colors hover:border-accent hover:text-accent md:right-8 md:top-8"
               >

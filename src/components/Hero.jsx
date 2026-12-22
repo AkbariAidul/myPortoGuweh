@@ -213,30 +213,14 @@ export default function Hero({ ready }) {
               </LangSwap>
             </span>
 
-            <div className="flex flex-wrap justify-center gap-2 lg:justify-end">
-              {t.hero.chips.map((chip, index) => (
-                <span
-                  key={chip}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-left text-xs font-semibold ${
-                    index === 1
-                      ? 'bg-accent text-accent-ink shadow-red'
-                      : index === 0 || index === 3
-                        ? 'bg-ink text-paper'
-                        : 'border border-ink/15 bg-white text-ink'
-                  }`}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                      index === 1 ? 'bg-accent-ink' : 'bg-accent'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <LangSwap as="span" className="inline-block">
-                    {chip}
-                  </LangSwap>
-                </span>
-              ))}
-            </div>
+            <LangSwap
+              as="p"
+              className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-xs font-semibold text-ink shadow-soft"
+            >
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span>{t.hero.socialIntro}</span>
+              <ArrowDown className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+            </LangSwap>
 
             <div className="flex items-center gap-2">
               {shared.socials.map((social) => (

@@ -56,7 +56,7 @@ export const en = {
     scroll: 'Scroll for the good part',
     experienceLabel: 'Years experience',
     badges: [{ value: '80+', label: 'Projects built' }],
-    chips: ['Laravel', 'Next.js', 'IoT', 'Redis'],
+    socialIntro: 'Find me on social media',
   },
   about: {
     index: '01',
@@ -151,12 +151,11 @@ export const en = {
     stats: [
       { value: '80+', label: 'Projects built' },
       { value: '3.92', label: 'GPA / 4.00' },
-      { value: '5', label: 'Certifications' },
+      { value: '4', label: 'Certifications' },
       { value: '4', label: 'Leadership roles' },
     ],
     credentials: [
       { type: 'cert', title: 'BNSP Certified Junior Web Developer', issuer: 'BNSP · C.JWD.', year: '2025' },
-      { type: 'cert', title: 'Junior Web Developer', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Data Analysis', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Information Security Management System', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Mindset Digital', issuer: 'Digital Talent Scholarship', year: '2025' },
@@ -197,7 +196,7 @@ export const en = {
   footer: {
     note: 'Forward Deployed Engineer and founder from Barito Kuala, South Kalimantan. Building web stuff that actually works.',
     rights: 'All rights reserved.',
-    builtWith: 'Built with React, GSAP & way too much attention to detail.',
+    builtWith: 'Built with React, GSAP, and an obsessive eye for detail.',
     exploreLabel: 'Explore',
     contactLabel: 'Contact',
   },

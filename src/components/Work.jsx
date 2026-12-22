@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
@@ -177,6 +177,7 @@ export default function Work() {
   );
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState(null);
+  const closeModal = useCallback(() => setSelected(null), []);
   const pinRef = useRef(null);
   const pinned = isDesktop && !reduce;
 
@@ -285,7 +286,7 @@ export default function Work() {
         </div>
       )}
 
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      <ProjectModal project={selected} onClose={closeModal} />
     </section>
   );
 }

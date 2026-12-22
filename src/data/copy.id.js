@@ -56,7 +56,7 @@ export const id = {
     scroll: 'Scroll buat bagian seru',
     experienceLabel: 'Tahun pengalaman',
     badges: [{ value: '80+', label: 'Proyek selesai' }],
-    chips: ['Laravel', 'Next.js', 'IoT', 'Redis'],
+    socialIntro: 'Kepoin aku di sosial media',
   },
   about: {
     index: '01',
@@ -151,12 +151,11 @@ export const id = {
     stats: [
       { value: '80+', label: 'Proyek selesai' },
       { value: '3.92', label: 'IPK / 4.00' },
-      { value: '5', label: 'Sertifikasi' },
+      { value: '4', label: 'Sertifikasi' },
       { value: '4', label: 'Peran kepemimpinan' },
     ],
     credentials: [
       { type: 'cert', title: 'BNSP Certified Junior Web Developer', issuer: 'BNSP · C.JWD.', year: '2025' },
-      { type: 'cert', title: 'Junior Web Developer', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Data Analysis', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Information Security Management System', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Mindset Digital', issuer: 'Digital Talent Scholarship', year: '2025' },
@@ -197,7 +196,7 @@ export const id = {
   footer: {
     note: 'Forward Deployed Engineer dan founder asal Barito Kuala, Kalimantan Selatan. Bikin web yang beneran jalan.',
     rights: 'Hak cipta dilindungi.',
-    builtWith: 'Dibangun pakai React, GSAP & perhatian detail yang agak berlebihan.',
+    builtWith: 'Dibangun pakai React, GSAP, dan obsesi pada setiap detail.',
     exploreLabel: 'Jelajahi',
     contactLabel: 'Kontak',
   },
