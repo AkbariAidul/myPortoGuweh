@@ -87,9 +87,10 @@ export const en = {
     titleTop: 'Learning',
     titleAccent: 'out loud.',
     description:
-      "From a remote internship to founding a software house and leading tech for an EV ecosystem. Here's the ride so far.",
+      "From a remote internship to founding a software house, leading tech for an EV ecosystem, and writing a book. Here's the ride so far.",
     timelineLabel: 'Experience',
     since: 'Since 2024 · Barito Kuala',
+    bookLabel: 'Debut book · 2025',
   },
   education: {
     index: '04',

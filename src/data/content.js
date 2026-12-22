@@ -396,6 +396,38 @@ export const experience = [
     },
   },
   {
+    id: 'arsitekdiri',
+    period: { en: '2025 to Present', id: '2025 sampai Sekarang' },
+    type: { en: 'Author', id: 'Penulis' },
+    link: 'https://www.instagram.com/arsitekdiri.id/',
+    linkLabel: { en: 'See on Instagram', id: 'Lihat di Instagram' },
+    photo: null,
+    logo: '/images/arsitekdiri-logo.webp',
+    cover: '/images/book-level-up.webp',
+    text: {
+      en: {
+        role: 'Book Author',
+        company: 'arsitekdiri.id · Writer Group',
+        location: 'Instagram · @arsitekdiri.id',
+        description:
+          'Wrote "Level Up atau Tertinggal," a student guidebook on practical ways to fight fake understanding and group-project freeloading on campus.',
+        points: [],
+        tags: ['Book Author', 'Student Guidebook', 'Campus Culture'],
+        bookTitle: 'Level Up atau Tertinggal',
+      },
+      id: {
+        role: 'Penulis Buku',
+        company: 'arsitekdiri.id · Writer Group',
+        location: 'Instagram · @arsitekdiri.id',
+        description:
+          'Menulis buku "Level Up atau Tertinggal", panduan mahasiswa buat melawan kultur paham-paham palsu dan simbiosis parasitisme di tugas kelompok.',
+        points: [],
+        tags: ['Penulis Buku', 'Panduan Mahasiswa', 'Kultur Kampus'],
+        bookTitle: 'Level Up atau Tertinggal',
+      },
+    },
+  },
+  {
     id: 'google-ambassador',
     period: { en: 'Apr 2026 to 2026', id: 'Apr 2026 sampai 2026' },
     type: { en: 'Program', id: 'Program' },

@@ -24,6 +24,7 @@ export default function Journey() {
   const reduce = useReducedMotion();
   const ev = experience.find((item) => item.id === 'ev-lentera');
   const shift = experience.find((item) => item.id === 'shift-digital');
+  const author = experience.find((item) => item.id === 'arsitekdiri');
 
   return (
     <section id="journey" className="relative overflow-hidden bg-paper py-24 md:py-32">
@@ -82,6 +83,53 @@ export default function Journey() {
                 {t.journey.since}
               </LangSwap>
             </div>
+
+            {author && (
+              <a
+                href={author.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-4 flex items-center gap-4 rounded-[2rem] border border-rule/70 bg-white p-3 pr-4 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+              >
+                <div className="w-20 shrink-0 overflow-hidden rounded-xl border border-rule bg-panel shadow-card">
+                  <img
+                    src={author.cover}
+                    alt={author.text[lang].bookTitle}
+                    loading="lazy"
+                    className="aspect-[3/4] w-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={author.logo}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="h-8 w-8 shrink-0 object-contain"
+                    />
+                    <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-mute">
+                      arsitekdiri.id
+                    </span>
+                  </div>
+                  <LangSwap
+                    as="p"
+                    className="mt-2 font-display text-xl font-semibold leading-tight tracking-tight text-ink"
+                  >
+                    {author.text[lang].bookTitle}
+                  </LangSwap>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <LangSwap
+                      as="span"
+                      className="font-mono text-[8px] uppercase tracking-[0.12em] text-accent"
+                    >
+                      {t.journey.bookLabel}
+                    </LangSwap>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </div>
+                </div>
+              </a>
+            )}
           </Motion.div>
 
           <div className="rounded-[2.25rem] border border-rule/70 bg-white p-5 shadow-soft md:p-8">
@@ -152,7 +200,7 @@ export default function Journey() {
                           rel="noopener noreferrer"
                           className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
                         >
-                          {tx.company}
+                          {item.linkLabel ? item.linkLabel[lang] : tx.company}
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}

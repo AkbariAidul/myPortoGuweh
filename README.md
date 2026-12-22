@@ -48,7 +48,7 @@ src/
     Work.jsx              # pinned scroll-stepped project showcase; stacked fallback on mobile/reduced motion
     ProjectVisual.jsx     # light-framed screenshots or CSS mockups for Criscap / CareerBridge
     ProjectModal.jsx      # rounded case-study dialog (Esc / backdrop close)
-    Journey.jsx           # EV/Shift arch photo collage, experience timeline card
+    Journey.jsx           # EV/Shift arch photo collage, debut book card, experience timeline card
     Education.jsx         # standalone education card: college and MAS Ulumul Qur'an
     Toolkit.jsx           # grid of rounded tool cards with numbered labels
     Proof.jsx             # rounded credential cards for certifications and awards
@@ -70,7 +70,7 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 1. **Hero** — centered transparent portrait on an orange arch, Forward Deployed Engineer headline, intro, CTAs, `80+` projects and auto-calculated `N+` years experience badges, brand social icons, followed by a black marquee strip
 2. **About (01)** — orange arch shift photo, highlighted bio, role badges, five stats (projects, auto experience years, GPA, certifications, leadership), contact pills
 3. **Work (02)** — pinned scroll-stepped showcase of six featured projects in rounded white cards; stacked cards on mobile/reduced motion
-4. **Journey (03)** — EV/Shift arch collage and white experience timeline card
+4. **Journey (03)** — EV/Shift arch collage, debut book feature card (arsitekdiri.id), and white experience timeline card with current roles, author role, program, and internship
 5. **Education (04)** — standalone white card with Politeknik Hasnur (D3 Informatics Engineering) and MAS Ulumul Qur'an (Keagamaan Islam)
 6. **Toolkit (05)** — grid of rounded tool cards with numbered labels
 7. **Proof (06)** — rounded credential cards for five certifications and two awards
@@ -89,6 +89,8 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 - `public/images/aidul-cutout.webp` — transparent portrait, blended into the Hero background and used only in Hero
 - `public/images/aidul-shift.jpg` — Shift Digital photo, used in About and Journey
 - `public/images/aidul-ev.webp` — EV Lentera photo, used in Journey
+- `public/images/book-level-up.webp` — cover of *Level Up atau Tertinggal*, used in Journey
+- `public/images/arsitekdiri-logo.webp` — arsitekdiri.id writer group logo, used in Journey
 - `public/images/polihasnur.png` — Politeknik Hasnur logo, used in Education
 - `public/images/logo-mahad.png` — MAS Ulumul Qur'an logo, used in Education
 - `public/images/projects/*.webp` — project screenshots for Work and modal

@@ -87,9 +87,10 @@ export const id = {
     titleTop: 'Belajar',
     titleAccent: 'sambil jalan.',
     description:
-      'Dari magang remote sampai bikin software house dan memimpin teknologi buat ekosistem EV. Ini perjalanannya sejauh ini.',
+      'Dari magang remote sampai bikin software house, memimpin teknologi buat ekosistem EV, dan menulis buku. Ini perjalanannya sejauh ini.',
     timelineLabel: 'Pengalaman',
     since: 'Sejak 2024 · Barito Kuala',
+    bookLabel: 'Buku perdana · 2025',
   },
   education: {
     index: '04',
