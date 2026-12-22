@@ -12,10 +12,15 @@ export const shared = {
   cv: '/aidul-akbari-cv.pdf',
   photos: {
     portrait: '/images/aidul-cutout.webp',
-    shift: '/images/aidul-shift.jpg',
+    portrait480: '/images/aidul-cutout-480.webp',
+    portrait640: '/images/aidul-cutout-640.webp',
+    portrait720: '/images/aidul-cutout-720.webp',
+    shift: '/images/aidul-shift.webp',
+    shift480: '/images/aidul-shift-480.webp',
+    shift600: '/images/aidul-shift-600.webp',
     ev: '/images/aidul-ev.webp',
   },
-  educationImage: '/images/polihasnur.png',
+  educationImage: '/images/polihasnur.webp',
   socials: [
     { label: 'GitHub', href: 'https://github.com/AkbariAidul' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/aidul-akbari' },
@@ -607,7 +612,7 @@ export const education = [
     id: 'mas-ulumul-quran',
     period: { en: '2021 to 2024', id: '2021 sampai 2024' },
     badge: { en: 'High school', id: 'SMA / MA' },
-    logo: '/images/logo-mahad.png',
+    logo: '/images/logo-mahad.webp',
     text: {
       en: {
         school: "MAS Ulumul Qur'an",

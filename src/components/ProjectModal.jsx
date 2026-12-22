@@ -9,12 +9,49 @@ import ProjectVisual from './ProjectVisual';
 export default function ProjectModal({ project, onClose }) {
   const { lang, t } = useSite();
   const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     if (!project) return undefined;
 
+    previousFocusRef.current = document.activeElement;
+
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const focusables = Array.from(
+        dialog.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.getClientRects().length > 0);
+
+      if (focusables.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === first || active === dialog || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -24,6 +61,9 @@ export default function ProjectModal({ project, onClose }) {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       lockScroll(false);
+      if (previousFocusRef.current?.isConnected) {
+        previousFocusRef.current.focus({ preventScroll: true });
+      }
     };
   }, [project, onClose]);
 
@@ -73,7 +113,7 @@ export default function ProjectModal({ project, onClose }) {
 
             <LangSwap className="p-6 md:p-10">
               <div className="flex flex-wrap items-center gap-3 label text-mute">
-                <span className="text-accent">{project.number}</span>
+                <span className="text-accent-deep">{project.number}</span>
                 <span className="h-px w-6 bg-rule" />
                 <span>{t.work.filters[project.category]}</span>
                 <span>·</span>
@@ -83,7 +123,7 @@ export default function ProjectModal({ project, onClose }) {
               <h3 className="mt-4 font-display text-4xl uppercase leading-[0.95] tracking-wide md:text-6xl">
                 {project.title}
               </h3>
-              <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+              <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-deep">
                 {tx.subtitle}
               </p>
 
@@ -120,7 +160,7 @@ export default function ProjectModal({ project, onClose }) {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-accent hover:text-accent-ink"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:bg-accent-deep hover:text-accent-ink"
                     >
                       {t.ui.viewOn} {link.label}
                       <ArrowUpRight className="h-4 w-4" />

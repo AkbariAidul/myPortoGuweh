@@ -18,7 +18,7 @@ function LangToggle({ compact = false }) {
     <button
       type="button"
       onClick={toggleLang}
-      aria-label={t.ui.switchLang}
+      title={t.ui.switchLang}
       className={`relative flex items-center rounded-full border border-rule bg-paper p-0.5 font-mono text-[11px] font-semibold tracking-wider transition-all duration-300 ${
         compact ? 'h-8' : 'h-9'
       }`}
@@ -120,10 +120,10 @@ export default function Header({ ready }) {
             type="button"
             onClick={scrollToTop}
             className="group flex shrink-0 items-center gap-2.5"
-            aria-label="Aidul Akbari, back to top"
+            title={t.ui.backToTop}
           >
             <span
-              className={`flex items-center justify-center rounded-full bg-accent font-display font-bold uppercase tracking-tight text-accent-ink transition-all duration-300 group-hover:scale-105 ${
+              className={`flex items-center justify-center rounded-full bg-accent-deep font-display font-bold uppercase tracking-tight text-accent-ink transition-all duration-300 group-hover:scale-105 ${
                 scrolled ? 'h-8 w-8 text-[11px]' : 'h-9 w-9 text-xs'
               }`}
             >
@@ -178,7 +178,7 @@ export default function Header({ ready }) {
             <a
               href={shared.cv}
               download="Aidul_Akbari_CV.pdf"
-              className={`hidden items-center gap-1.5 rounded-full bg-ink font-semibold text-paper transition-all duration-300 hover:bg-accent hover:text-accent-ink md:inline-flex ${
+              className={`hidden items-center gap-1.5 rounded-full bg-ink font-semibold text-paper transition-all duration-300 hover:bg-accent-deep hover:text-accent-ink md:inline-flex ${
                 scrolled ? 'h-8 px-3 text-[11px]' : 'h-9 px-4 text-xs'
               }`}
             >
@@ -227,7 +227,7 @@ export default function Header({ ready }) {
                       {item.label}
                     </LangSwap>
                   </span>
-                  <span className="font-mono text-xs text-accent">0{index + 1}</span>
+                  <span className="font-mono text-xs text-accent-deep">0{index + 1}</span>
                 </Motion.button>
               ))}
             </div>
@@ -250,7 +250,7 @@ export default function Header({ ready }) {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="hover:text-accent"
+                    className="hover:text-accent-deep"
                   >
                     {social.label}
                   </a>

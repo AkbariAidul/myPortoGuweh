@@ -52,6 +52,8 @@ export default function Journey() {
               <div className="relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-rule/70 bg-accent p-1.5 shadow-red">
                 <img
                   src={shared.photos.ev}
+                  width={1254}
+                  height={1254}
                   alt={`${ev.text[lang].company}, ${ev.text[lang].role}`}
                   loading="lazy"
                   className="aspect-[4/5] w-full rounded-t-full rounded-b-[1.7rem] object-cover object-top"
@@ -64,6 +66,10 @@ export default function Journey() {
               <div className="relative mt-10 overflow-hidden rounded-[2rem] border border-rule/70 bg-white p-1.5 shadow-soft">
                 <img
                   src={shared.photos.shift}
+                  srcSet={`${shared.photos.shift480} 480w, ${shared.photos.shift600} 600w, ${shared.photos.shift} 800w`}
+                  sizes="(min-width: 1024px) 210px, 42vw"
+                  width={800}
+                  height={1065}
                   alt={`${shift.text[lang].company}, ${shift.text[lang].role}`}
                   loading="lazy"
                   className="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-top"
@@ -77,7 +83,7 @@ export default function Journey() {
             <div className="mt-5 flex justify-center">
               <LangSwap
                 as="span"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-accent-ink shadow-red"
+                className="inline-flex items-center gap-2 rounded-full bg-accent-deep px-4 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-accent-ink shadow-red"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-ink" aria-hidden="true" />
                 {t.journey.since}
@@ -94,6 +100,8 @@ export default function Journey() {
                 <div className="w-20 shrink-0 overflow-hidden rounded-xl border border-rule bg-panel shadow-card">
                   <img
                     src={author.cover}
+                    width={744}
+                    height={1063}
                     alt={author.text[lang].bookTitle}
                     loading="lazy"
                     className="aspect-[3/4] w-full object-cover"
@@ -103,6 +111,8 @@ export default function Journey() {
                   <div className="flex items-center gap-2">
                     <img
                       src={author.logo}
+                      width={200}
+                      height={200}
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
@@ -121,7 +131,7 @@ export default function Journey() {
                   <div className="mt-2 flex items-center justify-between gap-2">
                     <LangSwap
                       as="span"
-                      className="font-mono text-[8px] uppercase tracking-[0.12em] text-accent"
+                      className="font-mono text-[8px] uppercase tracking-[0.12em] text-accent-deep"
                     >
                       {t.journey.bookLabel}
                     </LangSwap>
@@ -155,7 +165,7 @@ export default function Journey() {
 
                 return (
                   <TimelineItem key={item.id} delay={index * 0.04} reduce={reduce}>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-display text-sm font-semibold text-accent-ink shadow-red">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-deep font-display text-sm font-semibold text-accent-ink shadow-red">
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
@@ -168,7 +178,7 @@ export default function Journey() {
                           <p className="mt-1 text-sm font-semibold text-ink/85">{tx.company}</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-accent">
+                          <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-accent-deep">
                             {type}
                           </span>
                           <span className="rounded-full bg-ink px-3 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-paper">
@@ -198,7 +208,7 @@ export default function Journey() {
                           href={item.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
+                          className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-deep hover:underline"
                         >
                           {item.linkLabel ? item.linkLabel[lang] : tx.company}
                           <ArrowUpRight className="h-3.5 w-3.5" />

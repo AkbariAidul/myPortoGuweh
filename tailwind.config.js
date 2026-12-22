@@ -10,6 +10,7 @@ export default {
         mute: 'rgb(var(--c-mute) / <alpha-value>)',
         rule: 'rgb(var(--c-rule) / <alpha-value>)',
         accent: 'rgb(var(--c-accent) / <alpha-value>)',
+        'accent-deep': 'rgb(var(--c-accent-deep) / <alpha-value>)',
         'accent-ink': 'rgb(var(--c-accent-ink) / <alpha-value>)',
       },
       fontFamily: {

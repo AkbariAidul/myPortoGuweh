@@ -12,7 +12,7 @@ export default function Preloader({ onDone }) {
     document.body.style.overflow = 'hidden';
 
     const start = performance.now();
-    const duration = 900;
+    const duration = 500;
     let raf;
     let timeout;
 
@@ -25,7 +25,7 @@ export default function Preloader({ onDone }) {
         raf = requestAnimationFrame(tick);
       } else if (!doneRef.current) {
         doneRef.current = true;
-        timeout = setTimeout(onDone, 140);
+        timeout = setTimeout(onDone, 80);
       }
     };
 
@@ -42,7 +42,7 @@ export default function Preloader({ onDone }) {
     <Motion.div
       className="fixed inset-0 z-[200] flex flex-col justify-between overflow-hidden bg-accent p-6 text-accent-ink md:p-10"
       exit={{ y: '-100%' }}
-      transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
       aria-hidden="true"
     >
       <div className="flex items-start justify-between label text-accent-ink/80">

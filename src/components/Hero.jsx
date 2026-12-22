@@ -6,7 +6,7 @@ import { scrollToSection } from '../utils/scroll';
 import LangSwap from './LangSwap';
 import SocialIcon from './SocialIcon';
 
-export default function Hero({ ready }) {
+export default function Hero() {
   const { t } = useSite();
   const reduce = useReducedMotion();
   const animate = !reduce;
@@ -17,7 +17,7 @@ export default function Hero({ ready }) {
 
   const fadeUp = (delay) => ({
     initial: animate ? { opacity: 0, y: 28 } : false,
-    animate: ready ? { opacity: 1, y: 0 } : undefined,
+    animate: animate ? { opacity: 1, y: 0 } : undefined,
     transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] },
   });
 
@@ -94,20 +94,24 @@ export default function Hero({ ready }) {
               />
               <Motion.img
                 src={shared.photos.portrait}
+                srcSet={`${shared.photos.portrait480} 480w, ${shared.photos.portrait640} 640w, ${shared.photos.portrait720} 720w, ${shared.photos.portrait} 900w`}
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                width={900}
+                height={1410}
                 alt={t.hero.portraitAlt}
                 fetchPriority="high"
                 initial={animate ? { opacity: 0, y: 36 } : false}
-                animate={ready ? { opacity: 1, y: 0 } : undefined}
+                animate={animate ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 className="hero-blend relative z-10 h-[98%] w-full object-contain object-bottom"
               />
             </div>
 
-            <div className="relative z-20 -mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:-mt-8">
+            <div className="relative z-20 -mt-4 grid w-full max-w-[340px] gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center lg:-mt-8">
               <button
                 type="button"
                 onClick={() => scrollToSection('work')}
-                className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent-deep px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
               >
                 <LangSwap as="span" className="inline-block">
                   {t.hero.explore}
@@ -117,7 +121,7 @@ export default function Hero({ ready }) {
               <a
                 href={shared.cv}
                 download="Aidul_Akbari_CV.pdf"
-                className="inline-flex h-12 shrink-0 items-center whitespace-nowrap rounded-full border border-ink bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-ink bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent-deep"
               >
                 <LangSwap as="span" className="inline-block">
                   {t.ui.downloadCv}
@@ -141,7 +145,7 @@ export default function Hero({ ready }) {
                   return (
                     <span
                       key={index}
-                      className="font-serif text-[1.15em] font-normal italic leading-[0.9] text-accent"
+                      className="font-serif text-[1.15em] font-normal italic leading-[0.9] text-accent-deep"
                     >
                       {part.text}
                     </span>
@@ -155,7 +159,7 @@ export default function Hero({ ready }) {
                       href={part.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[3px] transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[3px] transition-colors hover:text-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {part.text}
                     </a>
@@ -231,7 +235,7 @@ export default function Hero({ ready }) {
                   rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={social.label}
                   title={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-white text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-white text-ink transition-colors hover:border-accent hover:bg-accent-deep hover:text-accent-ink"
                 >
                   <SocialIcon label={social.label} className="h-[17px] w-[17px]" />
                 </a>

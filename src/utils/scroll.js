@@ -1,10 +1,21 @@
 let lenisInstance = null;
+let scrollTriggerRefresh = null;
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const setLenis = (instance) => {
   lenisInstance = instance;
+};
+
+export const getLenis = () => lenisInstance;
+
+export const setScrollTriggerRefresh = (fn) => {
+  scrollTriggerRefresh = fn;
+};
+
+export const refreshScrollTrigger = () => {
+  scrollTriggerRefresh?.();
 };
 
 export const scrollToSection = (id) => {

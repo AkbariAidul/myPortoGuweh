@@ -13,7 +13,11 @@ function BrowserFrame({ project }) {
         </span>
       </div>
       <img
-        src={project.image}
+        src={project.image.replace(/\.webp$/, '-960.webp')}
+        srcSet={`${project.image.replace(/\.webp$/, '-960.webp')} 960w, ${project.image} 1440w`}
+        sizes="(min-width: 1024px) 620px, 88vw"
+        width={1440}
+        height={900}
         alt={`${project.title} screenshot`}
         loading="lazy"
         className="aspect-[16/10] w-full bg-panel object-cover object-top"

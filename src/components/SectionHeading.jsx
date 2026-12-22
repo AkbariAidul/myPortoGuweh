@@ -18,7 +18,7 @@ export default function SectionHeading({
           center ? 'justify-center' : ''
         }`}
       >
-        {index && <span className="text-accent">({index})</span>}
+        {index && <span className="text-accent-deep">({index})</span>}
         <span className="h-px w-8 bg-rule" />
         <LangSwap as="span">{label}</LangSwap>
       </div>

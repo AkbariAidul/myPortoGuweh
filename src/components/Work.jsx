@@ -1,15 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/content';
 import { useSite } from '../context/site';
+import { getLenis, setScrollTriggerRefresh } from '../utils/scroll';
 import LangSwap from './LangSwap';
 import ProjectModal from './ProjectModal';
 import ProjectVisual from './ProjectVisual';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const pad = (value) => String(value).padStart(2, '0');
 
@@ -28,7 +25,7 @@ function WorkHeader({ activeIndex, total, pinned, t }) {
             pinned ? '' : 'justify-center'
           }`}
         >
-          <span className="text-accent">({t.work.index})</span>
+          <span className="text-accent-deep">({t.work.index})</span>
           <span className="h-px w-8 bg-rule" />
           <LangSwap as="span">{t.work.label}</LangSwap>
         </p>
@@ -92,7 +89,7 @@ function ProjectActions({ project, onOpen }) {
       <button
         type="button"
         onClick={() => onOpen(project)}
-        className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
+        className="inline-flex h-11 items-center gap-2 rounded-full bg-accent-deep px-5 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
       >
         {t.ui.openCaseStudy}
         <ArrowUpRight className="h-4 w-4" />
@@ -103,7 +100,7 @@ function ProjectActions({ project, onOpen }) {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-ink/20 bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-ink/20 bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent-deep"
         >
           {link.label}
           <ArrowUpRight className="h-4 w-4" />
@@ -119,8 +116,8 @@ function ProjectDetails({ project, onOpen }) {
 
   return (
     <LangSwap>
-      <p className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent font-semibold text-accent-ink">
+      <p className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-deep">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-deep font-semibold text-accent-ink">
           {project.number}
         </span>
         <span>
@@ -131,7 +128,7 @@ function ProjectDetails({ project, onOpen }) {
       <h3 className="mt-4 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.9] tracking-tight">
         {project.title}
       </h3>
-      <p className="mt-3 font-serif text-xl italic text-accent md:text-2xl">{tx.subtitle}</p>
+      <p className="mt-3 font-serif text-xl italic text-accent-deep md:text-2xl">{tx.subtitle}</p>
       <p className="mt-4 max-w-lg text-sm leading-relaxed text-mute md:text-base">
         {tx.description}
       </p>
@@ -191,23 +188,48 @@ export default function Work() {
   useEffect(() => {
     if (!pinned) return undefined;
 
-    const trigger = ScrollTrigger.create({
-      trigger: pinRef.current,
-      start: 'top top',
-      end: () => `+=${(projects.length - 1) * window.innerHeight}`,
-      pin: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        setActive(Math.min(projects.length - 1, Math.round(self.progress * (projects.length - 1))));
-      },
-    });
+    let cancelled = false;
+    let trigger;
+    let frame;
+    let lenis;
+    let onLenisScroll;
 
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const setup = async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      if (cancelled) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      trigger = ScrollTrigger.create({
+        trigger: pinRef.current,
+        start: 'top top',
+        end: () => `+=${(projects.length - 1) * window.innerHeight}`,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          setActive(Math.min(projects.length - 1, Math.round(self.progress * (projects.length - 1))));
+        },
+      });
+
+      lenis = getLenis();
+      onLenisScroll = () => ScrollTrigger.update();
+      lenis?.on('scroll', onLenisScroll);
+      setScrollTriggerRefresh(() => ScrollTrigger.refresh());
+      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
+    setup();
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(frame);
-      trigger.kill();
+      trigger?.kill();
+      lenis?.off('scroll', onLenisScroll);
+      setScrollTriggerRefresh(null);
     };
   }, [pinned]);
 
@@ -247,7 +269,7 @@ export default function Work() {
               href="https://github.com/AkbariAidul"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"
+              className="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent-deep"
             >
               <LangSwap as="span">{t.work.more}</LangSwap>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -277,7 +299,7 @@ export default function Work() {
               href="https://github.com/AkbariAidul"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent-deep"
             >
               <LangSwap as="span">{t.work.more}</LangSwap>
               <ArrowUpRight className="h-4 w-4" />

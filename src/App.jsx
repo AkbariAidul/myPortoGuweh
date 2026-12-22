@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence } from 'framer-motion';
 import { SiteProvider } from './context/SiteContext';
 import { useSite } from './context/site';
-import { setLenis } from './utils/scroll';
+import { refreshScrollTrigger, setLenis } from './utils/scroll';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -19,8 +17,6 @@ import Contact from './components/Contact';
 import CursorDot from './components/CursorDot';
 import Marquee from './components/Marquee';
 import LangSwap from './components/LangSwap';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function Site() {
   const { lang, t } = useSite();
@@ -43,16 +39,15 @@ function Site() {
 
     setLenis(lenis);
 
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on('scroll', onScroll);
-
-    const raf = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    let raf = 0;
+    const tick = (time) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
 
     return () => {
-      gsap.ticker.remove(raf);
-      lenis.off('scroll', onScroll);
+      cancelAnimationFrame(raf);
       lenis.destroy();
       setLenis(null);
     };
@@ -65,10 +60,10 @@ function Site() {
     const langChanged = prevLang.current !== lang;
     prevLang.current = lang;
     if (langChanged) {
-      const id = window.setTimeout(() => ScrollTrigger.refresh(), 500);
+      const id = window.setTimeout(() => refreshScrollTrigger(), 500);
       return () => window.clearTimeout(id);
     }
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const id = requestAnimationFrame(() => refreshScrollTrigger());
     return () => cancelAnimationFrame(id);
   }, [introDone, lang]);
 
@@ -90,7 +85,7 @@ function Site() {
       <Header ready={introDone} />
 
       <main>
-        <Hero ready={introDone} />
+        <Hero />
         <Marquee items={t.marquee.hero} />
         <About />
         <Work />

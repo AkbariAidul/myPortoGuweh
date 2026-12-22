@@ -78,7 +78,7 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 
 ## Design System
 
-- Palette: off-white `#FAF8F4`, panel `#F2EEE7`, ink `#111110`, muted `#69655E`, rule `#E3DDD3`, accent `#F04E23`, accent ink `#FFF9F3`
+- Palette: off-white `#FAF8F4`, panel `#F2EEE7`, ink `#111110`, muted `#69655E`, rule `#E3DDD3`, accent `#F04E23`, accent text `#BE360E`, accent ink `#FFF9F3`
 - Fonts: Bricolage Grotesque (display), Instrument Serif (serif italic accents), Plus Jakarta Sans (body), JetBrains Mono (labels and metadata)
 - Rounded cards and pills, numbered section labels, soft shadows, orange-red glow accents, black marquee strips
 - Active desktop nav item uses a sliding ink ticket-stub pill with dashed inner border and offset orange-red shadow; snaps without sliding under reduced motion
@@ -87,20 +87,21 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 
 ## Assets
 
-- `public/images/aidul-cutout.webp` — transparent portrait, blended into the Hero background and used only in Hero
-- `public/images/aidul-shift.jpg` — Shift Digital photo, used in About and Journey
+- `public/images/aidul-cutout.webp` — transparent portrait with 480/640/720 responsive variants, blended into the Hero background and used only in Hero
+- `public/images/aidul-shift.webp` — Shift Digital photo with 480/600 responsive variants, used in About and Journey
 - `public/images/aidul-ev.webp` — EV Lentera photo, used in Journey
 - `public/images/book-level-up.webp` — cover of *Level Up atau Tertinggal*, used in Journey
 - `public/images/arsitekdiri-logo.webp` — arsitekdiri.id writer group logo, used in Journey
-- `public/images/polihasnur.png` — Politeknik Hasnur logo, used in Education
-- `public/images/logo-mahad.png` — MAS Ulumul Qur'an logo, used in Education
-- `public/images/projects/*.webp` — eight project visuals for Work and modal (`ev-lentera`, `sid-karang-bunga`, `sim-pkl`, `masboy-pos`, `mahad-ulumul-quran`, `konek-pos`, `iot-smart-farming`, `dana-usaha-hmti`). Live captures are used for EV Lentera and Dana Usaha HMTI, local captures for SID Karang Bunga, SIM PKL, MasBoy POS, Ma'had Islam Ulumul Qur'an, and KONEK POS, and the IoT Smart Farming visual is a Flutter-style mockup built from the repo theme, widget labels, and PRD thresholds
-- `public/og-image.png` — 1200×630 social preview rendered from the current hero
+- `public/images/polihasnur.webp` — Politeknik Hasnur logo, used in Education
+- `public/images/logo-mahad.webp` — MAS Ulumul Qur'an logo, used in Education
+- `public/images/projects/*.webp` — eight project visuals for Work and modal (`ev-lentera`, `sid-karang-bunga`, `sim-pkl`, `masboy-pos`, `mahad-ulumul-quran`, `konek-pos`, `iot-smart-farming`, `dana-usaha-hmti`) with `-960.webp` responsive variants. Live captures are used for EV Lentera and Dana Usaha HMTI, local captures for SID Karang Bunga, SIM PKL, MasBoy POS, Ma'had Islam Ulumul Qur'an, and KONEK POS, and the IoT Smart Farming visual is a Flutter-style mockup built from the repo theme, widget labels, and PRD thresholds
+- `public/fonts/*.woff2` — self-hosted Bricolage Grotesque, Instrument Serif, JetBrains Mono, and Plus Jakarta Sans from Google Fonts
+- `public/og-image.jpg` — 1200×630 social preview rendered from the current hero
 - `public/aidul-akbari-cv.pdf` — downloadable CV
 
 ## Deployment
 
-Netlify config in `netlify.toml` (build `npm run build`, publish `dist`). SPA redirects in `public/_redirects`. `public/robots.txt` and `public/sitemap.xml` target `https://aidul.netlify.app/`.
+Netlify config in `netlify.toml` (build `npm run build`, publish `dist`). SPA redirects in `public/_redirects`. `public/robots.txt` and `public/sitemap.xml` target `https://aidul.netlify.app/`. `netlify.toml` also sets security headers, CSP, and cache headers for hashed assets, images, and fonts.
 
 ## License
 

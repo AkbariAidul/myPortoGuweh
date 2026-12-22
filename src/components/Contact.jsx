@@ -108,7 +108,7 @@ export default function Contact() {
                 type="submit"
                 name="channel"
                 value="email"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-deep px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
               >
                 <Mail className="h-4 w-4" />
                 <LangSwap as="span" className="inline-block">
@@ -119,7 +119,7 @@ export default function Contact() {
                 type="submit"
                 name="channel"
                 value="whatsapp"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-paper transition-all hover:-translate-y-0.5 hover:bg-accent hover:text-accent-ink"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-paper transition-all hover:-translate-y-0.5 hover:bg-accent-deep hover:text-accent-ink"
               >
                 <Phone className="h-4 w-4" />
                 <LangSwap as="span" className="inline-block">
@@ -211,7 +211,7 @@ export default function Contact() {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:border-accent hover:bg-accent-deep hover:text-accent-ink"
                   >
                     <SocialIcon
                       label={social.label}
@@ -232,9 +232,9 @@ export default function Contact() {
                 type="button"
                 onClick={scrollToTop}
                 className="inline-flex items-center gap-2.5"
-                aria-label="Aidul Akbari, back to top"
+                title={t.ui.backToTop}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-xs font-bold uppercase tracking-tight text-accent-ink">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-deep font-display text-xs font-bold uppercase tracking-tight text-accent-ink">
                   AA
                 </span>
                 <span className="font-display text-2xl font-semibold leading-none tracking-tight text-ink">
@@ -256,7 +256,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={() => scrollToSection(item.id)}
-                      className="text-sm font-semibold text-ink transition-colors hover:text-accent"
+                      className="text-sm font-semibold text-ink transition-colors hover:text-accent-deep"
                     >
                       <LangSwap as="span" className="inline-block">
                         {item.label}
@@ -275,7 +275,7 @@ export default function Contact() {
                 <li>
                   <a
                     href={`mailto:${shared.email}`}
-                    className="text-sm font-semibold text-ink transition-colors hover:text-accent"
+                    className="text-sm font-semibold text-ink transition-colors hover:text-accent-deep"
                   >
                     {shared.email}
                   </a>
@@ -285,7 +285,7 @@ export default function Contact() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-ink transition-colors hover:text-accent"
+                    className="text-sm font-semibold text-ink transition-colors hover:text-accent-deep"
                   >
                     WhatsApp
                   </a>
@@ -309,7 +309,7 @@ export default function Contact() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 self-start font-semibold text-ink transition-colors hover:text-accent md:self-auto"
+              className="inline-flex items-center gap-2 self-start font-semibold text-ink transition-colors hover:text-accent-deep md:self-auto"
             >
               <LangSwap as="span">{t.ui.backToTop}</LangSwap>
               <ArrowUp className="h-3.5 w-3.5" />

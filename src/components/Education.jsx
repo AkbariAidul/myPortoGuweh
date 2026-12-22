@@ -49,7 +49,7 @@ export default function Education() {
                       <div className="flex flex-wrap items-center gap-2">
                         <LangSwap
                           as="span"
-                          className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-accent"
+                          className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-accent-deep"
                         >
                           {badge}
                         </LangSwap>
@@ -81,7 +81,7 @@ export default function Education() {
                           >
                             {tx.school}
                           </LangSwap>
-                          <LangSwap as="p" className="mt-2 text-sm font-semibold text-accent">
+                          <LangSwap as="p" className="mt-2 text-sm font-semibold text-accent-deep">
                             {tx.degree}
                           </LangSwap>
                         </div>
@@ -198,7 +198,7 @@ export default function Education() {
                   </LangSwap>
                   <LangSwap
                     as="span"
-                    className="inline-flex rounded-full bg-accent px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-accent-ink"
+                    className="inline-flex rounded-full bg-accent-deep px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-accent-ink"
                   >
                     {period}
                   </LangSwap>

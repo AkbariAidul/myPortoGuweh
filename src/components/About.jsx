@@ -30,6 +30,10 @@ export default function About() {
           <div className="relative mx-auto aspect-[4/5] w-[86%] overflow-hidden rounded-t-full rounded-b-[2.5rem] bg-accent p-2 shadow-red">
             <img
               src={shared.photos.shift}
+              srcSet={`${shared.photos.shift480} 480w, ${shared.photos.shift600} 600w, ${shared.photos.shift} 800w`}
+              sizes="(min-width: 1024px) 370px, 86vw"
+              width={800}
+              height={1065}
               alt={t.about.portraitAlt}
               loading="lazy"
               className="h-full w-full rounded-t-full rounded-b-[2rem] bg-paper object-cover object-top"
@@ -85,7 +89,7 @@ export default function About() {
               part.accent ? (
                 <span
                   key={index}
-                  className="font-serif text-[1.2em] font-normal italic leading-[0.9] text-accent"
+                  className="font-serif text-[1.2em] font-normal italic leading-[0.9] text-accent-deep"
                 >
                   {part.text}
                 </span>
@@ -159,7 +163,7 @@ export default function About() {
             </span>
             <a
               href={`mailto:${shared.email}`}
-              className="inline-flex items-center gap-2.5 rounded-full border border-rule bg-white py-2 pl-2 pr-4 text-xs font-semibold text-ink shadow-soft transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2.5 rounded-full border border-rule bg-white py-2 pl-2 pr-4 text-xs font-semibold text-ink shadow-soft transition-colors hover:border-accent hover:text-accent-deep"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
                 <Mail className="h-3.5 w-3.5" />
@@ -170,7 +174,7 @@ export default function About() {
               href={`https://wa.me/${shared.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full border border-rule bg-white py-2 pl-2 pr-4 text-xs font-semibold text-ink shadow-soft transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2.5 rounded-full border border-rule bg-white py-2 pl-2 pr-4 text-xs font-semibold text-ink shadow-soft transition-colors hover:border-accent hover:text-accent-deep"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
                 <Phone className="h-3.5 w-3.5" />
