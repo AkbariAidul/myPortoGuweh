@@ -136,18 +136,34 @@ export default function Hero({ ready }) {
                 strokeWidth={2}
                 className="float-right ml-2 mt-0.5 h-5 w-5 text-accent md:h-6 md:w-6"
               />
-              {t.hero.intro.map((part, index) =>
-                part.accent ? (
-                  <span
-                    key={index}
-                    className="font-serif text-[1.15em] font-normal italic leading-[0.9] text-accent"
-                  >
-                    {part.text}
-                  </span>
-                ) : (
-                  <span key={index}>{part.text}</span>
-                )
-              )}
+              {t.hero.intro.map((part, index) => {
+                if (part.accent) {
+                  return (
+                    <span
+                      key={index}
+                      className="font-serif text-[1.15em] font-normal italic leading-[0.9] text-accent"
+                    >
+                      {part.text}
+                    </span>
+                  );
+                }
+
+                if (part.href) {
+                  return (
+                    <a
+                      key={index}
+                      href={part.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[3px] transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {part.text}
+                    </a>
+                  );
+                }
+
+                return <span key={index}>{part.text}</span>;
+              })}
             </LangSwap>
 
             <div className="mt-6 flex flex-wrap gap-3">
