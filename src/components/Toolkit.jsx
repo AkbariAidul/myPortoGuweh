@@ -1,5 +1,5 @@
-import { shared } from '../data/content';
 import { useSite } from '../context/site';
+import LangSwap from './LangSwap';
 
 const positions = [
   { top: '4%', left: '8%' },
@@ -28,29 +28,56 @@ export default function Toolkit() {
         <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
           <span className="text-accent">({t.toolkit.index})</span>
           <span className="h-px w-8 bg-rule" />
-          <span>{t.toolkit.label}</span>
+          <LangSwap as="span">{t.toolkit.label}</LangSwap>
         </div>
 
-        <h2 className="mt-4 font-display text-[clamp(3rem,7vw,6rem)] uppercase leading-[0.88] tracking-tight">
-          <span className="block text-ink">{t.toolkit.titleTop}</span>
-          <span className="block text-accent">{t.toolkit.titleAccent}</span>
+        <h2 className="mt-4 font-display text-[clamp(2.8rem,6.6vw,5.6rem)] uppercase leading-[0.88] tracking-tight">
+          <LangSwap as="span" className="block text-ink">
+            {t.toolkit.titleTop}
+          </LangSwap>
+          <LangSwap
+            as="span"
+            delay={0.04}
+            className="block font-serif text-[1.08em] font-normal italic normal-case leading-[0.85] tracking-tight text-accent"
+          >
+            {t.toolkit.titleAccent}
+          </LangSwap>
         </h2>
       </div>
 
-      <div className="relative mx-auto mt-6 max-w-[1400px] px-5 md:px-10">
-        <div className="relative mx-auto flex h-[360px] items-end justify-center sm:h-[460px] lg:h-[600px]">
+      <div className="relative mx-auto mt-8 max-w-[1400px] px-5 md:px-10">
+        <div className="relative mx-auto flex h-[320px] items-center justify-center sm:h-[400px] lg:h-[580px]">
           <div
-            className="pointer-events-none absolute bottom-[10%] left-1/2 h-[70%] w-[70%] -translate-x-1/2 rounded-full bg-accent/12 blur-3xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl"
             aria-hidden="true"
           />
-          <img
-            src={shared.photos.portrait}
-            alt={t.toolkit.portraitAlt}
-            loading="lazy"
-            className="relative z-10 h-[98%] w-auto max-w-none object-contain object-bottom drop-shadow-2xl"
+          <div
+            className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[min(70vw,520px)] w-[min(70vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-accent/30 lg:block"
+            aria-hidden="true"
           />
 
-          <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
+          <div className="relative z-10 flex aspect-square w-[230px] flex-col items-center justify-center rounded-full bg-accent px-6 text-center text-accent-ink shadow-red sm:w-[270px] lg:w-[320px]">
+            <LangSwap
+              as="span"
+              className="font-display text-4xl uppercase leading-[0.85] tracking-tight sm:text-5xl"
+            >
+              {t.toolkit.centerTop}
+            </LangSwap>
+            <LangSwap
+              as="span"
+              delay={0.04}
+              className="font-serif text-2xl italic leading-none sm:text-3xl"
+            >
+              {t.toolkit.centerBottom}
+            </LangSwap>
+            <span className="mt-3 rounded-full border border-accent-ink/30 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-accent-ink/85">
+              <LangSwap as="span" className="inline-block">
+                {t.toolkit.centerNote}
+              </LangSwap>
+            </span>
+          </div>
+
+          <LangSwap className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
             {chips.map((chip, index) => {
               const style = positions[index];
               const dark = index % 5 === 3;
@@ -66,10 +93,10 @@ export default function Toolkit() {
                 </span>
               );
             })}
-          </div>
+          </LangSwap>
         </div>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2 lg:hidden">
+        <LangSwap className="mt-6 flex flex-wrap justify-center gap-2 lg:hidden">
           {t.toolkit.chips.map((chip, index) => (
             <span
               key={chip}
@@ -80,13 +107,17 @@ export default function Toolkit() {
               {chip}
             </span>
           ))}
-        </div>
+        </LangSwap>
       </div>
 
       <div className="relative mt-12 -rotate-1 scale-[1.02] overflow-hidden bg-accent py-4 text-accent-ink md:mt-16 md:py-5">
         <div className="flex w-max animate-marquee items-center">
           {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
+            <LangSwap
+              key={copy}
+              aria-hidden={copy === 1}
+              className="flex shrink-0 items-center"
+            >
               {t.toolkit.ticker.map((item) => (
                 <span
                   key={`${copy}-${item}`}
@@ -98,7 +129,7 @@ export default function Toolkit() {
                   </span>
                 </span>
               ))}
-            </div>
+            </LangSwap>
           ))}
         </div>
       </div>

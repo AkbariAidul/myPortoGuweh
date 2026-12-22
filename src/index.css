@@ -13,17 +13,6 @@
   color-scheme: light;
 }
 
-.dark {
-  --c-base: 17 17 16;
-  --c-raise: 27 26 24;
-  --c-ink: 244 240 232;
-  --c-mute: 156 150 139;
-  --c-rule: 48 46 42;
-  --c-accent: 255 59 48;
-  --c-accent-ink: 255 247 240;
-  color-scheme: dark;
-}
-
 @layer base {
   html {
     scroll-behavior: auto;
@@ -33,6 +22,11 @@
   body {
     @apply bg-paper font-sans text-ink antialiased;
     overflow-x: clip;
+  }
+
+  .font-display {
+    font-stretch: 88%;
+    font-optical-sizing: auto;
   }
 
   ::selection {
@@ -123,9 +117,38 @@ html.lenis body {
   overflow: hidden;
 }
 
+@keyframes lang-swap-en {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes lang-swap-id {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.lang-swap {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+.lang-swap[data-lang='en'] {
+  animation-name: lang-swap-en;
+}
+
+.lang-swap[data-lang='id'] {
+  animation-name: lang-swap-id;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-float {
+  .animate-float,
+  .lang-swap {
     animation: none !important;
   }
 }

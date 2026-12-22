@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,10 +12,12 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Work from './components/Work';
 import Journey from './components/Journey';
+import Education from './components/Education';
 import Toolkit from './components/Toolkit';
 import Proof from './components/Proof';
 import Contact from './components/Contact';
 import CursorDot from './components/CursorDot';
+import LangSwap from './components/LangSwap';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,8 +57,16 @@ function Site() {
     };
   }, []);
 
+  const prevLang = useRef(lang);
+
   useEffect(() => {
     if (!introDone) return undefined;
+    const langChanged = prevLang.current !== lang;
+    prevLang.current = lang;
+    if (langChanged) {
+      const id = window.setTimeout(() => ScrollTrigger.refresh(), 500);
+      return () => window.clearTimeout(id);
+    }
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
   }, [introDone, lang]);
@@ -73,7 +83,7 @@ function Site() {
         href="#about"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
-        {t.ui.skip}
+        <LangSwap as="span">{t.ui.skip}</LangSwap>
       </a>
 
       <Header ready={introDone} />
@@ -83,6 +93,7 @@ function Site() {
         <About />
         <Work />
         <Journey />
+        <Education />
         <Toolkit />
         <Proof />
         <Contact />

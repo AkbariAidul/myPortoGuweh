@@ -1,4 +1,5 @@
 import { useSite } from '../context/site';
+import LangSwap from './LangSwap';
 
 const bars = [34, 58, 26, 72, 46, 88, 62, 40, 76, 54, 30, 68, 48, 84, 56, 38];
 
@@ -102,7 +103,9 @@ export default function ProjectVisual({ project, label = '' }) {
   return (
     <div className="relative rounded-[2rem] bg-accent p-3.5 shadow-red md:p-5">
       <div className="mb-3 flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-[0.16em] text-accent-ink/85">
-        <span>{label || `${t.work.filters[project.category]} · ${project.year}`}</span>
+        <LangSwap as="span" className="inline-block">
+          {label || `${t.work.filters[project.category]} · ${project.year}`}
+        </LangSwap>
         <span>{project.number}</span>
       </div>
       {project.image ? (

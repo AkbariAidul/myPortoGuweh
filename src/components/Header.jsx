@@ -1,70 +1,50 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion as Motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { shared } from '../data/content';
 import { useSite } from '../context/site';
 import { lockScroll, scrollToSection, scrollToTop } from '../utils/scroll';
+import LangSwap from './LangSwap';
 
-const sectionIds = ['home', 'about', 'work', 'journey', 'toolkit', 'proof', 'contact'];
+const sectionIds = ['home', 'about', 'work', 'journey', 'education', 'toolkit', 'proof', 'contact'];
 
 function LangToggle({ inverted = false }) {
   const { lang, toggleLang, t } = useSite();
+  const activeTone = inverted ? 'text-accent' : 'text-paper';
+  const idleTone = inverted ? 'text-accent-ink/75' : 'text-mute';
 
   return (
     <button
       type="button"
       onClick={toggleLang}
       aria-label={t.ui.switchLang}
-      className={`flex h-9 items-center rounded-full border p-0.5 font-mono text-[11px] font-semibold tracking-wider ${
+      className={`relative flex h-9 items-center rounded-full border p-0.5 font-mono text-[11px] font-semibold tracking-wider transition-colors ${
         inverted ? 'border-accent-ink/30 bg-transparent' : 'border-rule bg-paper/80'
       }`}
     >
+      <Motion.span
+        aria-hidden="true"
+        initial={false}
+        animate={{ x: lang === 'en' ? 0 : 36 }}
+        transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+        className={`absolute inset-y-0.5 left-0.5 w-9 rounded-full ${
+          inverted ? 'bg-accent-ink' : 'bg-ink'
+        }`}
+      />
       <span
-        className={`flex h-full items-center rounded-full px-2.5 transition-colors ${
-          lang === 'en'
-            ? inverted
-              ? 'bg-accent-ink text-accent'
-              : 'bg-ink text-paper'
-            : inverted
-              ? 'text-accent-ink/75'
-              : 'text-mute'
+        className={`relative z-10 flex h-full w-9 items-center justify-center rounded-full transition-colors duration-300 ${
+          lang === 'en' ? activeTone : idleTone
         }`}
       >
         EN
       </span>
       <span
-        className={`flex h-full items-center rounded-full px-2.5 transition-colors ${
-          lang === 'id'
-            ? inverted
-              ? 'bg-accent-ink text-accent'
-              : 'bg-ink text-paper'
-            : inverted
-              ? 'text-accent-ink/75'
-              : 'text-mute'
+        className={`relative z-10 flex h-full w-9 items-center justify-center rounded-full transition-colors duration-300 ${
+          lang === 'id' ? activeTone : idleTone
         }`}
       >
         ID
       </span>
-    </button>
-  );
-}
-
-function ThemeToggle({ inverted = false }) {
-  const { theme, toggleTheme, t } = useSite();
-  const dark = theme === 'dark';
-
-  return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={dark ? t.ui.themeToLight : t.ui.themeToDark}
-      className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
-        inverted
-          ? 'border-accent-ink/30 bg-transparent text-accent-ink hover:border-accent-ink'
-          : 'border-rule bg-paper/80 text-ink hover:border-accent hover:text-accent'
-      }`}
-    >
-      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
   );
 }
@@ -180,9 +160,11 @@ export default function Header({ ready }) {
                   type="button"
                   onClick={() => goTo(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-full px-3.5 py-2 text-xs font-medium transition-colors xl:px-4 ${tone}`}
+                  className={`rounded-full px-3 py-2 text-xs font-medium transition-colors xl:px-3.5 ${tone}`}
                 >
-                  {item.label}
+                  <LangSwap as="span" className="inline-block">
+                    {item.label}
+                  </LangSwap>
                 </button>
               );
             })}
@@ -190,7 +172,6 @@ export default function Header({ ready }) {
 
           <div className="flex items-center gap-2">
             <LangToggle inverted={inverted} />
-            <ThemeToggle inverted={inverted} />
             <a
               href={shared.cv}
               download="Aidul_Akbari_CV.pdf"
@@ -200,7 +181,9 @@ export default function Header({ ready }) {
                   : 'bg-ink text-paper hover:bg-accent hover:text-accent-ink'
               }`}
             >
-              {t.ui.downloadCv}
+              <LangSwap as="span" className="inline-block">
+                {t.ui.downloadCv}
+              </LangSwap>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <button
@@ -241,7 +224,9 @@ export default function Header({ ready }) {
                   className="flex w-full items-baseline justify-between border-b border-rule py-5 text-left"
                 >
                   <span className="font-display text-4xl uppercase tracking-wide md:text-5xl">
-                    {item.label}
+                    <LangSwap as="span" className="inline-block">
+                      {item.label}
+                    </LangSwap>
                   </span>
                   <span className="font-mono text-xs text-accent">0{index + 1}</span>
                 </Motion.button>
@@ -254,7 +239,9 @@ export default function Header({ ready }) {
                 download="Aidul_Akbari_CV.pdf"
                 className="flex h-12 items-center justify-center gap-2 rounded-full bg-accent text-xs font-semibold uppercase tracking-[0.16em] text-accent-ink"
               >
-                {t.ui.downloadCv}
+                <LangSwap as="span" className="inline-block">
+                  {t.ui.downloadCv}
+                </LangSwap>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mute">

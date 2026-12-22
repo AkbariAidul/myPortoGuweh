@@ -10,12 +10,8 @@ const readLang = () => {
   }
 };
 
-const readTheme = () =>
-  document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-
 export function SiteProvider({ children }) {
   const [lang, setLang] = useState(readLang);
-  const [theme, setTheme] = useState(readTheme);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -26,25 +22,11 @@ export function SiteProvider({ children }) {
     }
   }, [lang]);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.documentElement.style.colorScheme = theme;
-    try {
-      window.localStorage.setItem('aidul-theme', theme);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [theme]);
-
   const toggleLang = useCallback(() => setLang((value) => (value === 'en' ? 'id' : 'en')), []);
-  const toggleTheme = useCallback(
-    () => setTheme((value) => (value === 'dark' ? 'light' : 'dark')),
-    []
-  );
 
   const value = useMemo(
-    () => ({ lang, toggleLang, theme, toggleTheme, t: content[lang] }),
-    [lang, toggleLang, theme, toggleTheme]
+    () => ({ lang, toggleLang, t: content[lang] }),
+    [lang, toggleLang]
   );
 
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;

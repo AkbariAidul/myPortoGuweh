@@ -32,29 +32,29 @@ export const projects = [
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/KostHub' }],
     text: {
       en: {
-        subtitle: 'Boarding house booking platform',
+        subtitle: 'Book a kos like it’s a hotel',
         description:
-          'Boarding-house booking with city filters, dynamic room selection, an admin panel, and online payments.',
+          'Find a boarding house, pick your room, and pay online — no awkward house visits needed.',
         longDescription:
-          'KostHub makes finding and booking a boarding house as simple as booking a hotel. Tenants browse listings by city, pick a room, and pay online. Property owners manage rooms, bookings, and availability from a Filament admin panel, while WhatsApp notifications keep tenants updated in real time.',
+          'KostHub turns boarding-house hunting into a smooth online flow. Tenants browse by city, pick a room, and pay right away. Owners manage listings, rooms, and bookings from a Filament admin panel, while Twilio WhatsApp updates keep tenants in the loop.',
         highlights: [
-          'Multi-city search with category filters and dynamic room selection.',
-          'Midtrans payment gateway integration for online booking payments.',
-          'Twilio WhatsApp notifications for real-time booking status.',
-          'Filament admin panel for properties, rooms, and reservations.',
+          'Search across cities with category filters and dynamic room picking.',
+          'Midtrans checkout for online booking payments.',
+          'Twilio WhatsApp notifications for real-time booking updates.',
+          'Filament admin panel to manage properties, rooms, and reservations.',
         ],
       },
       id: {
-        subtitle: 'Platform booking rumah kos',
+        subtitle: 'Booking kos semudah pesan hotel',
         description:
-          'Booking rumah kos dengan filter kota, pilihan kamar dinamis, panel admin, dan pembayaran online.',
+          'Cari rumah kos, pilih kamar, dan bayar online — tanpa perlu bolak-balik survei lokasi.',
         longDescription:
-          'KostHub membuat pencarian dan booking rumah kos sesederhana memesan hotel. Penyewa menelusuri listing per kota, memilih kamar, lalu membayar online. Pemilik properti mengelola kamar, booking, dan ketersediaan lewat panel admin Filament, sementara notifikasi WhatsApp memberi kabar status booking secara real time.',
+          'KostHub bikin nyari rumah kos jadi alur online yang gampang. Penyewa bisa telusuri kos per kota, pilih kamar, lalu langsung bayar. Pemilik mengelola listing, kamar, dan booking lewat panel admin Filament, sementara notifikasi WhatsApp dari Twilio bikin penyewa selalu update.',
         highlights: [
-          'Pencarian multi-kota dengan filter kategori dan pilihan kamar dinamis.',
-          'Integrasi payment gateway Midtrans untuk pembayaran booking online.',
-          'Notifikasi WhatsApp via Twilio untuk status booking real time.',
-          'Panel admin Filament untuk properti, kamar, dan reservasi.',
+          'Pencarian multi-kota dengan filter kategori dan pilih kamar dinamis.',
+          'Checkout Midtrans untuk pembayaran booking online.',
+          'Notifikasi WhatsApp via Twilio untuk update status booking real time.',
+          'Panel admin Filament untuk mengelola properti, kamar, dan reservasi.',
         ],
       },
     },
@@ -70,24 +70,24 @@ export const projects = [
     links: [],
     text: {
       en: {
-        subtitle: 'Politeknik Hasnur 2026',
+        subtitle: 'Politeknik Hasnur 2026 · e-voting',
         description:
-          'Electronic voting built around kiosk mode, with NIM and a unique token to prevent double voting.',
+          'Kiosk-style e-voting with student ID + one-time token, so nobody votes twice.',
         longDescription:
-          'A campus election platform designed for high-trust, high-turnout voting. Voters authenticate with their student ID and a one-time token in kiosk mode. The committee monitors a real-time live count dashboard and exports analytics for reporting.',
+          'A campus election platform built for trust and big turnout. Voters check in with their NIM and a one-time token in kiosk mode. The committee watches a live count dashboard and exports the analytics for reporting.',
         highlights: [
-          'Kiosk-mode voting flow with NIM and unique token verification.',
-          'Real-time live count dashboard with Recharts visualization.',
-          'Analytics export to Excel for election reporting.',
+          'Kiosk voting flow with NIM and unique token checks.',
+          'Real-time live count dashboard powered by Recharts.',
+          'Excel export for election reporting.',
           'Built with Next.js 14, Supabase, TypeScript, and Tailwind CSS.',
         ],
       },
       id: {
-        subtitle: 'Politeknik Hasnur 2026',
+        subtitle: 'Politeknik Hasnur 2026 · e-voting',
         description:
-          'E-voting berbasis kiosk mode, dengan NIM dan token unik untuk mencegah pemilih memilih dua kali.',
+          'E-voting ala kiosk pakai NIM + token sekali pakai, jadi nggak ada yang bisa nyoblos dua kali.',
         longDescription:
-          'Platform pemilu kampus untuk voting dengan kepercayaan tinggi dan partisipasi besar. Pemilih autentikasi memakai NIM dan token sekali pakai dalam kiosk mode. Panitia memantau dashboard hitung cepat real time dan mengekspor data untuk laporan.',
+          'Platform pemilu kampus yang dirancang buat dipercaya dan siap partisipasi besar. Pemilih check-in pakai NIM dan token sekali pakai di kiosk mode. Panitia memantau dashboard hitung cepat real time dan mengekspor datanya buat laporan.',
         highlights: [
           'Alur voting kiosk mode dengan verifikasi NIM dan token unik.',
           'Dashboard hitung cepat real time dengan visualisasi Recharts.',
@@ -108,28 +108,28 @@ export const projects = [
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/SIMBALA' }],
     text: {
       en: {
-        subtitle: 'Flood mitigation information system',
+        subtitle: 'Flood reporting that actually helps',
         description:
-          'A social-impact platform that helps residents of Barito Kuala report flood risks quickly and accurately.',
+          'A social-impact platform that lets Barito Kuala residents report flood risks fast and accurately.',
         longDescription:
-          'SIMBALA is a flood mitigation initiative built with a 5-person team for the Barito Kuala regional innovation competition. It gives residents a fast way to report flood conditions and gives local stakeholders clearer, map-based visibility into risk areas.',
+          'SIMBALA is a flood mitigation project built with a 5-person team for the Barito Kuala regional innovation competition. Residents report flood conditions in seconds, and local stakeholders get a clearer map-based view of risk areas.',
         highlights: [
           'Top 10 finalist — Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
           'Map-based flood risk reporting for residents.',
-          'Collaborative product research, design, and development in a 5-person team.',
+          'Collaborative research, design, and build in a 5-person team.',
           'Built with Next.js, React, Tailwind CSS, and Maps API.',
         ],
       },
       id: {
-        subtitle: 'Sistem informasi mitigasi banjir',
+        subtitle: 'Lapor banjir yang beneran berguna',
         description:
-          'Platform berdampak sosial yang membantu warga Barito Kuala melaporkan risiko banjir dengan cepat dan akurat.',
+          'Platform berdampak sosial yang bantu warga Barito Kuala lapor risiko banjir dengan cepat dan akurat.',
         longDescription:
-          'SIMBALA adalah inisiatif mitigasi banjir yang dibangun bersama tim 5 orang untuk Lomba Inovasi Daerah Barito Kuala. Warga dapat melaporkan kondisi banjir dengan cepat, sementara pemangku kepentingan lokal mendapat gambaran area rawan berbasis peta.',
+          'SIMBALA adalah inisiatif mitigasi banjir yang dibangun bareng tim 5 orang untuk Lomba Inovasi Daerah Barito Kuala. Warga bisa lapor kondisi banjir dalam hitungan detik, sementara pemangku kepentingan lokal dapat gambaran area rawan yang lebih jelas lewat peta.',
         highlights: [
           'Top 10 finalis — Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
           'Pelaporan risiko banjir berbasis peta untuk warga.',
-          'Riset produk, desain, dan pengembangan kolaboratif dalam tim 5 orang.',
+          'Riset produk, desain, dan pengembangan kolaboratif bareng tim 5 orang.',
           'Dibangun dengan Next.js, React, Tailwind CSS, dan Maps API.',
         ],
       },
@@ -146,29 +146,29 @@ export const projects = [
     links: [],
     text: {
       en: {
-        subtitle: 'Information system & learning management',
+        subtitle: 'Pesantren ops, all in one place',
         description:
-          'Integrated pesantren system for online admissions, student records, and a learning management system built with Domain-Driven Design.',
+          'One integrated system for online admissions, santri records, and an LMS — built with Domain-Driven Design.',
         longDescription:
-          'A full digital backbone for a modern pesantren: online PPDB admissions, santri data management, and an LMS in one system. Built with a service-layer pattern and Domain-Driven Design to keep complex academic workflows maintainable.',
+          'A full digital backbone for a modern pesantren: online PPDB admissions, santri data, and an LMS in one place. Service-layer patterns and Domain-Driven Design keep complex academic workflows easy to maintain.',
         highlights: [
           'Online PPDB admissions flow and santri data management.',
           'Learning management system for classes and materials.',
-          'Database optimization with 40+ composite indexes for faster queries.',
+          '40+ composite indexes for faster database queries.',
           'Service Layer Pattern and Domain-Driven Design for maintainable code.',
         ],
       },
       id: {
-        subtitle: 'Sistem informasi & manajemen pembelajaran',
+        subtitle: 'Operasional pesantren, satu tempat',
         description:
-          'Sistem pesantren terpadu untuk PPDB online, data santri, dan LMS yang dibangun dengan Domain-Driven Design.',
+          'Sistem terpadu untuk PPDB online, data santri, dan LMS — dibangun pakai Domain-Driven Design.',
         longDescription:
-          'Tulang punggung digital untuk pesantren modern: PPDB online, manajemen data santri, dan LMS dalam satu sistem. Dibangun dengan Service Layer Pattern dan Domain-Driven Design agar alur akademik yang kompleks tetap mudah dirawat.',
+          'Tulang punggung digital buat pesantren modern: PPDB online, data santri, dan LMS dalam satu sistem. Service Layer Pattern dan Domain-Driven Design bikin alur akademik yang kompleks tetap gampang dirawat.',
         highlights: [
           'Alur PPDB online dan manajemen data santri.',
           'Learning management system untuk kelas dan materi.',
-          'Optimasi database dengan 40+ composite index untuk query lebih cepat.',
-          'Service Layer Pattern dan Domain-Driven Design agar kode mudah dirawat.',
+          '40+ composite index untuk query database lebih cepat.',
+          'Service Layer Pattern dan Domain-Driven Design biar kode gampang dirawat.',
         ],
       },
     },
@@ -184,29 +184,29 @@ export const projects = [
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/Criscap' }],
     text: {
       en: {
-        subtitle: 'AI audio cleanup & subtitle generator',
+        subtitle: 'Clean audio + subtitles, minus the headache',
         description:
-          'An AI-powered web app that cleans audio noise and generates accurate subtitles in one flow.',
+          'An AI-powered web app that strips audio noise and generates accurate subtitles in one flow.',
         longDescription:
-          'Criscap takes raw recordings and turns them into publish-ready media. It removes background noise from audio and generates accurate subtitles, pairing a Next.js frontend with a Go backend for audio processing.',
+          'Criscap turns raw recordings into publish-ready media. It removes background noise and auto-generates subtitles with solid timing, pairing a Next.js frontend with a Go backend for audio processing.',
         highlights: [
           'Audio denoising pipeline for noisy recordings.',
           'Automatic subtitle generation with accurate timing.',
           'Next.js + TypeScript frontend and Go backend.',
-          'Focused on a fast, single-flow editing experience.',
+          'One fast, focused editing flow.',
         ],
       },
       id: {
-        subtitle: 'Pembersih audio & generator subtitle berbasis AI',
+        subtitle: 'Audio bersih + subtitle, tanpa ribet',
         description:
-          'Aplikasi web berbasis AI yang membersihkan noise audio dan membuat subtitle akurat dalam satu alur.',
+          'Web app berbasis AI yang bersihin noise audio dan bikin subtitle akurat dalam satu alur.',
         longDescription:
-          'Criscap mengubah rekaman mentah menjadi media siap terbit. Noise latar dibersihkan dan subtitle akurat dibuat otomatis, memadukan frontend Next.js dengan backend Go untuk pemrosesan audio.',
+          'Criscap ngubah rekaman mentah jadi media siap terbit. Noise latar dibersihin dan subtitle akurat dibuat otomatis, memadukan frontend Next.js dengan backend Go untuk pemrosesan audio.',
         highlights: [
           'Pipeline denoising audio untuk rekaman bising.',
           'Pembuatan subtitle otomatis dengan timing akurat.',
           'Frontend Next.js + TypeScript dan backend Go.',
-          'Fokus pada pengalaman editing satu alur yang cepat.',
+          'Satu alur editing yang cepat dan fokus.',
         ],
       },
     },
@@ -222,29 +222,29 @@ export const projects = [
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/polhas-career-bridge' }],
     text: {
       en: {
-        subtitle: 'Career platform for Politeknik Hasnur students',
+        subtitle: 'Career prep for Politeknik Hasnur students',
         description:
-          'Skill roadmaps, portfolio scorecards, and internship listings for Politeknik Hasnur students.',
+          'Skill roadmaps, portfolio scorecards, and internship listings — all in one spot for Hasnur students.',
         longDescription:
-          'CareerBridge helps Politeknik Hasnur students see what employers expect and where they stand. Students follow skill roadmaps, score their portfolio against role requirements, and browse internship listings in one place.',
+          'CareerBridge helps Politeknik Hasnur students see what employers expect and where they stand. They follow skill roadmaps, score their portfolio against role requirements, and browse curated internship listings.',
         highlights: [
           'Skill roadmaps mapped to real job requirements.',
           'Portfolio scorecards that show gaps before applying.',
           'Internship listings curated for Hasnur students.',
-          'Built as a lightweight web app in JavaScript.',
+          'Lightweight JavaScript web app.',
         ],
       },
       id: {
-        subtitle: 'Platform karier untuk mahasiswa Politeknik Hasnur',
+        subtitle: 'Persiapan karier untuk mahasiswa Politeknik Hasnur',
         description:
-          'Roadmap skill, skor portofolio, dan daftar magang untuk mahasiswa Politeknik Hasnur.',
+          'Roadmap skill, skor portofolio, dan daftar magang — semua ada di satu tempat buat mahasiswa Hasnur.',
         longDescription:
-          'CareerBridge membantu mahasiswa Politeknik Hasnur melihat ekspektasi industri dan posisi mereka. Mahasiswa mengikuti roadmap skill, menilai portofolio terhadap syarat posisi, dan melihat daftar magang dalam satu tempat.',
+          'CareerBridge bantu mahasiswa Politeknik Hasnur lihat ekspektasi industri dan posisi mereka sekarang. Mahasiswa bisa ikut roadmap skill, nilai portofolio sesuai syarat posisi, dan lihat daftar magang yang dikurasi.',
         highlights: [
           'Roadmap skill yang dipetakan ke kebutuhan kerja nyata.',
-          'Skor portofolio untuk melihat celah sebelum melamar.',
+          'Skor portofolio buat lihat celah sebelum melamar.',
           'Daftar magang yang dikurasi untuk mahasiswa Hasnur.',
-          'Dibangun sebagai web app ringan dengan JavaScript.',
+          'Web app JavaScript yang ringan.',
         ],
       },
     },
@@ -258,8 +258,8 @@ export const archive = [
     tech: ['Laravel', 'Vue', 'MySQL'],
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/go-bakula' }],
     text: {
-      en: 'Smart-city complaint platform for Barito Kuala with report tracking, upvotes, and admin dashboards.',
-      id: 'Platform pengaduan smart city untuk Barito Kuala dengan pelacakan laporan, upvote, dan dashboard admin.',
+      en: 'Smart-city complaint platform for Barito Kuala — track reports, upvote issues, and manage everything from an admin dashboard.',
+      id: 'Platform pengaduan smart city untuk Barito Kuala — lacak laporan, upvote masalah, dan kelola semuanya dari dashboard admin.',
     },
   },
   {
@@ -271,8 +271,8 @@ export const archive = [
       { label: 'GitHub', href: 'https://github.com/AkbariAidul/pwa-finance' },
     ],
     text: {
-      en: 'Personal finance PWA for tracking spending and staying on budget, built as an installable web app.',
-      id: 'PWA keuangan pribadi untuk melacak pengeluaran dan menjaga anggaran, bisa dipasang seperti aplikasi.',
+      en: 'Personal finance PWA for tracking spending and staying on budget — installable like a real app.',
+      id: 'PWA keuangan pribadi buat lacak pengeluaran dan jaga anggaran — bisa dipasang kayak aplikasi beneran.',
     },
   },
   {
@@ -281,8 +281,8 @@ export const archive = [
     tech: ['Next.js', 'Supabase', 'TypeScript'],
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/dana-usaha-diesnatalis-hmti' }],
     text: {
-      en: 'Finance, ticketing, and merchandise management system for the HMTI anniversary event.',
-      id: 'Sistem keuangan, tiket, dan merchandise untuk acara dies natalis HMTI.',
+      en: 'Finance, ticketing, and merch system for the HMTI anniversary event.',
+      id: 'Sistem keuangan, tiket, dan merchandise buat acara dies natalis HMTI.',
     },
   },
   {
@@ -304,8 +304,8 @@ export const archive = [
     tech: ['Laravel', 'Filament', 'MySQL'],
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/karang_bunga_post' }],
     text: {
-      en: 'Village news portal with a complete CMS, news categories, and an integrated publishing workflow.',
-      id: 'Portal berita desa dengan CMS lengkap, kategori berita, dan alur penerbitan terintegrasi.',
+      en: 'Village news portal with a full CMS, categories, and a smooth publishing workflow.',
+      id: 'Portal berita desa dengan CMS lengkap, kategori, dan alur penerbitan yang gampang.',
     },
   },
   {
@@ -314,8 +314,8 @@ export const archive = [
     tech: ['JavaScript', 'NFC'],
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/nfc-card-review' }],
     text: {
-      en: 'Small web app for reviewing cards through NFC, built in vanilla JavaScript.',
-      id: 'Web app kecil untuk review kartu lewat NFC, dibangun dengan JavaScript.',
+      en: 'Tiny web app for reviewing cards via NFC, built with vanilla JavaScript.',
+      id: 'Web app mungil buat review kartu lewat NFC, dibangun pakai JavaScript vanilla.',
     },
   },
 ];
@@ -333,10 +333,10 @@ export const experience = [
         company: 'EV Lentera',
         location: 'Banjarmasin, South Kalimantan',
         description:
-          'Leading product strategy and technology for an integrated electric vehicle service ecosystem.',
+          'Leading product strategy and tech for an integrated EV service ecosystem.',
         points: [
-          'Translate business vision into digital products and technical requirements.',
-          'Lead technical implementation and the end-to-end product development lifecycle.',
+          'Turn business vision into digital products and clear technical requirements.',
+          'Lead technical build and the whole product lifecycle from idea to launch.',
           'Own product direction across service, conversion, and customer experience.',
         ],
         tags: ['Product Strategy', 'Technology Leadership', 'EV Ecosystem'],
@@ -346,11 +346,11 @@ export const experience = [
         company: 'EV Lentera',
         location: 'Banjarmasin, Kalimantan Selatan',
         description:
-          'Memimpin strategi produk dan teknologi untuk ekosistem layanan kendaraan listrik terintegrasi.',
+          'Memimpin strategi produk dan teknologi buat ekosistem layanan kendaraan listrik terintegrasi.',
         points: [
-          'Menerjemahkan visi bisnis menjadi produk digital dan kebutuhan teknis.',
-          'Memimpin implementasi teknis dan siklus pengembangan produk dari awal sampai rilis.',
-          'Memegang arah produk di layanan, konversi, dan pengalaman pelanggan.',
+          'Menerjemahkan visi bisnis jadi produk digital dan kebutuhan teknis yang jelas.',
+          'Memimpin implementasi teknis dan siklus pengembangan produk dari ide sampai rilis.',
+          'Pegang arah produk di layanan, konversi, dan pengalaman pelanggan.',
         ],
         tags: ['Strategi Produk', 'Kepemimpinan Teknologi', 'Ekosistem EV'],
       },
@@ -371,7 +371,7 @@ export const experience = [
           'Founder of a software house helping local businesses and institutions ship scalable digital products.',
         points: [
           'Lead integrated digital solutions for clients with product thinking and agile management.',
-          'Manage the end-to-end software development lifecycle, from discovery to delivery.',
+          'Run the end-to-end software development lifecycle, from discovery to delivery.',
           'Build a lean team culture around fast execution, quality, and measurable outcomes.',
         ],
         tags: ['Founder', 'Agile / Scrum', 'Client Delivery'],
@@ -381,11 +381,11 @@ export const experience = [
         company: 'Shift Digital Indonesia',
         location: 'Barito Kuala, Kalimantan Selatan',
         description:
-          'Founder software house yang membantu bisnis dan institusi lokal merilis produk digital yang skalabel.',
+          'Founder software house yang bantu bisnis dan institusi lokal rilis produk digital yang skalabel.',
         points: [
-          'Memimpin solusi digital terintegrasi untuk klien dengan pendekatan produk dan manajemen agile.',
+          'Memimpin solusi digital terintegrasi untuk klien pakai pendekatan produk dan manajemen agile.',
           'Mengelola siklus pengembangan software dari discovery sampai delivery.',
-          'Membangun budaya tim ramping yang fokus pada eksekusi cepat, kualitas, dan hasil terukur.',
+          'Membangun budaya tim ramping yang fokus ke eksekusi cepat, kualitas, dan hasil terukur.',
         ],
         tags: ['Founder', 'Agile / Scrum', 'Delivery Klien'],
       },
@@ -403,7 +403,7 @@ export const experience = [
         company: 'Google · Batch 1',
         location: 'Politeknik Hasnur · South Kalimantan',
         description:
-          'Selected as an official Google representative to lead AI adoption at Politeknik Hasnur and across South Kalimantan.',
+          'Picked as an official Google rep to lead AI adoption at Politeknik Hasnur and across South Kalimantan.',
         points: [
           'Empowered the student community through interactive sharing sessions and creative social campaigns around Google Gemini.',
           'Taught practical AI for web development, including prompt engineering and vibe coding.',
@@ -416,10 +416,10 @@ export const experience = [
         company: 'Google · Batch 1',
         location: 'Politeknik Hasnur · Kalimantan Selatan',
         description:
-          'Terpilih sebagai perwakilan resmi Google untuk memimpin adopsi AI di Politeknik Hasnur dan Kalimantan Selatan.',
+          'Terpilih jadi perwakilan resmi Google untuk memimpin adopsi AI di Politeknik Hasnur dan Kalimantan Selatan.',
         points: [
           'Memberdayakan komunitas mahasiswa lewat sesi berbagi interaktif dan kampanye sosial kreatif tentang Google Gemini.',
-          'Mengajarkan AI praktis untuk pengembangan web, termasuk prompt engineering dan vibe coding.',
+          'Ngajarin AI praktis untuk pengembangan web, termasuk prompt engineering dan vibe coding.',
           'Menghubungkan talenta teknologi kampus dengan kebutuhan UMKM lokal lewat solusi digital nyata.',
         ],
         tags: ['Adopsi AI', 'Komunitas', 'Google Gemini'],
@@ -438,11 +438,11 @@ export const experience = [
         company: 'CV Ankara Cipta — Creative Division',
         location: 'Riau, Indonesia · Remote',
         description:
-          'Developed a psychology consulting platform in a Scrum team, with research and QA ownership.',
+          'Built a psychology consulting platform in a Scrum team while owning research and QA.',
         points: [
-          'Collaborated in sprints to build a psychology service platform.',
+          'Worked in sprints to ship a psychology service platform.',
           'Ran market research with SWOT analysis and benchmarking against international brands.',
-          'Owned QA to ensure the site was functional, responsive, and user-friendly before launch.',
+          'Owned QA so the site was functional, responsive, and user-friendly before launch.',
         ],
         tags: ['Scrum', 'QA', 'Market Research'],
       },
@@ -451,13 +451,78 @@ export const experience = [
         company: 'CV Ankara Cipta — Divisi Kreatif',
         location: 'Riau, Indonesia · Remote',
         description:
-          'Mengembangkan platform konsultasi psikologi dalam tim Scrum, sekaligus memegang riset dan QA.',
+          'Mengembangkan platform konsultasi psikologi dalam tim Scrum, sekaligus pegang riset dan QA.',
         points: [
           'Berkolaborasi dalam sprint untuk membangun platform layanan psikologi.',
-          'Melakukan riset pasar dengan analisis SWOT dan benchmarking terhadap brand internasional.',
+          'Melakukan riset pasar dengan analisis SWOT dan benchmarking ke brand internasional.',
           'Memegang QA untuk memastikan situs fungsional, responsif, dan ramah pengguna sebelum rilis.',
         ],
         tags: ['Scrum', 'QA', 'Riset Pasar'],
+      },
+    },
+  },
+];
+
+export const education = [
+  {
+    id: 'polihasnur',
+    period: { en: 'Sep 2024 — Sep 2027 (Expected)', id: 'Sep 2024 — Sep 2027 (Perkiraan)' },
+    badge: { en: 'In progress', id: 'Masih jalan' },
+    logo: shared.educationImage,
+    text: {
+      en: {
+        school: 'Politeknik Hasnur',
+        degree: 'D3 Informatics Engineering',
+        location: 'Barito Kuala, South Kalimantan',
+        gpaLabel: 'GPA',
+        gpa: '3.92 / 4.00',
+        description:
+          'Diving deep into web engineering, databases, and software design — while keeping a 3.92 GPA and running real projects on the side.',
+        points: [
+          'Relevant classes: Web Programming (A), Advanced Web Programming (A), Advanced Database Systems (A).',
+          'Head of Creative Industry Department, HMTI Kabinet Cakrawala (2025 — 2026).',
+        ],
+      },
+      id: {
+        school: 'Politeknik Hasnur',
+        degree: 'D3 Teknik Informatika',
+        location: 'Barito Kuala, Kalimantan Selatan',
+        gpaLabel: 'IPK',
+        gpa: '3.92 / 4.00',
+        description:
+          'Nyemplung ke web engineering, database, dan desain software — sambil jaga IPK 3.92 dan tetap ngerjain proyek nyata.',
+        points: [
+          'Mata kuliah relevan: Pemrograman Web (A), Pemrograman Web Lanjut (A), Sistem Basis Data Lanjut (A).',
+          'Kepala Departemen Industri Kreatif, HMTI Kabinet Cakrawala (2025 — 2026).',
+        ],
+      },
+    },
+  },
+  {
+    id: 'mas-ulumul-quran',
+    period: { en: '2021 — 2024', id: '2021 — 2024' },
+    badge: { en: 'High school', id: 'SMA / MA' },
+    logo: '/images/logo-mahad.png',
+    text: {
+      en: {
+        school: "MAS Ulumul Qur'an",
+        degree: 'Religious Studies',
+        location: null,
+        gpaLabel: null,
+        gpa: null,
+        description:
+          'Three years of religious studies that sharpened how I think, read, and work with people — long before I wrote my first line of production code.',
+        points: [],
+      },
+      id: {
+        school: "MAS Ulumul Qur'an",
+        degree: 'Keagamaan Islam',
+        location: null,
+        gpaLabel: null,
+        gpa: null,
+        description:
+          'Tiga tahun belajar ilmu keagamaan yang melatih cara berpikir, membaca, dan kerja bareng orang — jauh sebelum nulis kode produksi pertama.',
+        points: [],
       },
     },
   },

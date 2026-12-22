@@ -3,6 +3,7 @@ import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useSite } from '../context/site';
 import { lockScroll } from '../utils/scroll';
+import LangSwap from './LangSwap';
 import ProjectVisual from './ProjectVisual';
 
 export default function ProjectModal({ project, onClose }) {
@@ -66,7 +67,7 @@ export default function ProjectModal({ project, onClose }) {
               </button>
             </div>
 
-            <div className="p-6 md:p-10">
+            <LangSwap className="p-6 md:p-10">
               <div className="flex flex-wrap items-center gap-3 label text-mute">
                 <span className="text-accent">{project.number}</span>
                 <span className="h-px w-6 bg-rule" />
@@ -123,7 +124,7 @@ export default function ProjectModal({ project, onClose }) {
                   ))}
                 </div>
               )}
-            </div>
+            </LangSwap>
           </Motion.div>
         </Motion.div>
       )}
