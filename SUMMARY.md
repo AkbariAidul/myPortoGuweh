@@ -1,124 +1,56 @@
 # Portfolio Website - Implementation Summary
 
-## ✅ Status: COMPLETED
+## Status: COMPLETED
 
-Website portfolio modern dengan GSAP animations, dark/light mode, dan BWA style sudah selesai dibuat.
+Website portfolio Aidul Akbari, Forward Deployed Engineer (FDE) dan founder. Tampilan light-only dengan section putih dan abu muda, aksen oranye-merah, kartu hitam kontras, marquee strip, label section bernomor, dan kartu rounded.
 
-## 🎨 Design & Style
-- **Color Palette**: Bright Blue (#0EA5E9 / cyan-500) sebagai primary color
-- **Design Style**: BuildWithAngga (BWA) - Clean, modern, minimalist
-- **Features**: Dark/Light mode toggle, high whitespace, rounded corners (rounded-2xl, rounded-3xl)
-- **Typography**: Plus Jakarta Sans
-
-## 🚀 Tech Stack
+## Stack
 - React 19 + Vite 8
-- GSAP 3.14 (ScrollTrigger plugin)
-- Tailwind CSS (via CDN)
+- Tailwind CSS 3.4
+- GSAP + ScrollTrigger (pinned Work showcase di desktop)
+- Lenis (smooth scroll)
+- Framer Motion (preloader, hero, reveal, toggle bahasa, modal, mobile menu)
 - Lucide React (icons)
 
-## 📦 Components Implemented
+## Fitur
+- Bilingual EN/ID dengan toggle bahasa beranimasi dan persistensi `localStorage`
+- Hero dengan cutout transparan di atas arch oranye, badge 80+ Projects built, CTA lihat karya dan download CV
+- About dengan arch portrait, highlight bio, badges peran, statistik, dan pill kontak
+- Work showcase 6 proyek dengan modal case study
+- Journey timeline 4 pengalaman kerja
+- Education terpisah: Politeknik Hasnur dan MAS Ulumul Qur'an
+- Toolkit grid 14 tool card
+- Proof: 5 sertifikasi dan 2 award
+- Contact: form brief via email, kartu info kontak hitam, social links, footer
+- Tanpa em/en dash di konten; reduced motion dihormati
 
-### 1. **Navbar** ✅
-- GSAP entrance animation (slide down from top)
-- Smooth scroll navigation
-- Responsive mobile menu
-- Backdrop blur effect on scroll
+## Halaman & Urutan Section
+1. Hero + marquee
+2. About (01)
+3. Work (02)
+4. Journey (03)
+5. Education (04)
+6. Toolkit (05)
+7. Proof (06)
+8. Contact + footer (07)
 
-### 2. **Hero Section** ✅
-- Split text animation dengan GSAP
-- Parallax scroll effect
-- Staggered entrance animations
-- Social links dengan scale animation
-- Scroll indicator
+## Palet & Font
+- Off-white `#FAF8F4`, panel `#F2EEE7`, ink `#111110`, muted `#69655E`, rule `#E3DDD3`, accent `#F04E23`, accent ink `#FFF9F3`
+- Bricolage Grotesque, Instrument Serif, Plus Jakarta Sans, JetBrains Mono
 
-### 3. **About Section** ✅
-- Staggered card animations
-- Experience timeline cards
-- Education & certification cards
-- Hover effects dengan shadow
+## Jalankan
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+npm run lint
+```
 
-### 4. **Tech Stack Section** ✅
-- Scale/bounce animations untuk tech items
-- Grid layout dengan hover effects
-- Stats counter section
-
-### 5. **Projects Section** ✅
-- Slide-up animations per project card
-- Gradient backgrounds untuk setiap project
-- Hover effects dengan shadow
-- 4 featured projects
-
-### 6. **Contact Section** ✅
-- Form animations dengan GSAP
-- Netlify form integration
-- Contact info cards dengan stagger animation
-- Social links
-
-### 7. **Footer** ✅
-- GSAP scroll-triggered animation
-- Social links
-- Copyright info
-
-### 8. **Theme Toggle** ✅
-- Dark/Light mode switcher
-- LocalStorage persistence
-- System preference detection
-
-## 🎬 GSAP Animations Applied
-
-### ScrollTrigger
-- ✅ Hero parallax effect
-- ✅ Section entrance animations
-- ✅ Staggered card animations
-- ✅ Form element animations
-
-### Animation Types
-- ✅ Split text reveal (Hero)
-- ✅ Slide up/down
-- ✅ Scale & bounce
-- ✅ Stagger animations
-- ✅ Parallax scrolling
-- ✅ Opacity transitions
-
-## 🌐 Deployment Ready
-- Netlify configuration: `netlify.toml` ✅
-- Netlify form setup ✅
-- Build command configured ✅
-- Redirects configured ✅
-
-## 📱 Responsive Design
-- Mobile-first approach
-- Breakpoints: sm, md, lg, xl
-- Mobile menu untuk navigation
-- Responsive grid layouts
-
-## 🎯 Personal Information
+## Info
 - Name: Aidul Akbari
-- Role: Forward Deployed Engineer | Founder @Shift Digital | Google Student Ambassador 2026
+- Role: Forward Deployed Engineer | Founder @Shift Digital | Head of Product & Technology @EV Lentera
 - Email: akbariaidul@gmail.com
 - GitHub: github.com/akbariaidul
 - LinkedIn: linkedin.com/in/aidul-akbari
-
-## 🚀 How to Run
-
-```bash
-# Development
-cd portfolio
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## 🌐 Live URL
-Development: http://localhost:5174/
-
-## 📝 Notes
-- Semua komponen menggunakan GSAP untuk smooth animations
-- Warna bright blue (#0EA5E9) konsisten di semua section
-- Dark/light mode berfungsi dengan baik
-- Responsive di semua device sizes
-- Ready untuk deploy ke Netlify
+- Deploy: Netlify (`netlify.toml`, publish `dist`)

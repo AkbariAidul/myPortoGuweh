@@ -13,43 +13,67 @@ gsap.registerPlugin(ScrollTrigger);
 
 const pad = (value) => String(value).padStart(2, '0');
 
-function WorkHeader({ activeIndex, total, pinned, label, hint, totalLabel }) {
+function WorkHeader({ activeIndex, total, pinned, t }) {
   const progress = pinned ? ((activeIndex + 1) / total) * 100 : 100;
 
   return (
-    <div className="flex items-end justify-between gap-6 px-5 md:px-10 lg:mx-auto lg:w-full lg:max-w-[1400px]">
-      <div>
-        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
-          <span className="text-accent">(02)</span>
+    <div
+      className={`mx-auto flex w-full max-w-[1400px] gap-5 px-5 md:px-10 ${
+        pinned ? 'items-end justify-between' : 'flex-col items-center text-center'
+      }`}
+    >
+      <div className={pinned ? 'min-w-0' : 'max-w-2xl'}>
+        <p
+          className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mute ${
+            pinned ? '' : 'justify-center'
+          }`}
+        >
+          <span className="text-accent">({t.work.index})</span>
           <span className="h-px w-8 bg-rule" />
-          <LangSwap as="span">{label}</LangSwap>
+          <LangSwap as="span">{t.work.label}</LangSwap>
         </p>
-        {!pinned && (
-          <h2 className="mt-4 font-display text-[clamp(2.4rem,6.6vw,5rem)] uppercase leading-[0.9] tracking-tight">
-            <LangSwap as="span" className="block">
-              {hint}
-            </LangSwap>
-          </h2>
-        )}
+
+        <h2
+          className={`font-display font-semibold leading-[0.95] tracking-tight text-ink ${
+            pinned
+              ? 'mt-2 text-[clamp(1.8rem,3.4vw,3rem)]'
+              : 'mt-4 text-[clamp(2.2rem,4.8vw,4.4rem)]'
+          }`}
+        >
+          <LangSwap as="span" className="inline">
+            {t.work.titleTop}{' '}
+          </LangSwap>
+          <LangSwap
+            as="span"
+            delay={0.04}
+            className="inline font-serif text-[1.12em] font-normal italic leading-[0.8] tracking-tight text-accent"
+          >
+            {t.work.titleAccent}
+          </LangSwap>
+        </h2>
       </div>
 
-      <div className="shrink-0 text-right">
+      <div className={`shrink-0 ${pinned ? 'text-right' : 'flex flex-col items-center'}`}>
         {pinned ? (
-          <p className="font-display text-3xl leading-none tracking-wide md:text-5xl">
+          <p className="font-display text-3xl font-semibold leading-none tracking-tight md:text-5xl">
             {pad(activeIndex + 1)}
             <span className="text-mute"> / {pad(total)}</span>
           </p>
         ) : (
-          <p className="font-display text-3xl leading-none tracking-wide md:text-5xl">
+          <p className="font-display text-2xl font-semibold leading-none tracking-tight md:text-3xl">
             {pad(total)}
             <span className="ml-2 font-sans text-xs font-medium uppercase tracking-[0.16em] text-mute">
               <LangSwap as="span" className="inline-block">
-                {totalLabel}
+                {t.work.totalLabel}
               </LangSwap>
             </span>
           </p>
         )}
-        <div className="mt-3 h-[3px] w-28 overflow-hidden rounded-full bg-rule md:w-44">
+        <div
+          className={`mt-3 h-[3px] overflow-hidden rounded-full bg-rule ${
+            pinned ? 'w-28 md:w-44' : 'w-28'
+          }`}
+        >
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-300"
             style={{ width: `${progress}%` }}
@@ -79,7 +103,7 @@ function ProjectActions({ project, onOpen }) {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-ink/20 px-5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-ink/20 bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
         >
           {link.label}
           <ArrowUpRight className="h-4 w-4" />
@@ -95,30 +119,53 @@ function ProjectDetails({ project, onOpen }) {
 
   return (
     <LangSwap>
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-        ({project.number}) · {t.work.filters[project.category]} · {project.year}
+      <p className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent font-semibold text-accent-ink">
+          {project.number}
+        </span>
+        <span>
+          {t.work.filters[project.category]} · {project.year}
+        </span>
       </p>
-      <h3 className="mt-3 font-display text-[clamp(2.4rem,4.8vw,5rem)] uppercase leading-[0.9] tracking-tight">
+
+      <h3 className="mt-4 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.9] tracking-tight">
         {project.title}
       </h3>
-      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{tx.subtitle}</p>
-      <p className="mt-4 max-w-md text-sm leading-relaxed text-mute md:text-base">{tx.description}</p>
+      <p className="mt-3 font-serif text-xl italic text-accent md:text-2xl">{tx.subtitle}</p>
+      <p className="mt-4 max-w-lg text-sm leading-relaxed text-mute md:text-base">
+        {tx.description}
+      </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {project.tech.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-rule bg-paper/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-mute"
+            className="rounded-full border border-rule bg-panel/50 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-mute"
           >
             {item}
           </span>
         ))}
       </div>
 
-      <div className="mt-7">
+      <div className="mt-6">
         <ProjectActions project={project} onOpen={onOpen} />
       </div>
     </LangSwap>
+  );
+}
+
+function WorkCard({ project, index, onOpen }) {
+  return (
+    <article className="overflow-hidden rounded-[2.25rem] border border-rule/80 bg-white p-4 shadow-soft md:p-6 lg:p-8">
+      <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+        <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
+          <ProjectVisual project={project} />
+        </div>
+        <div className={`min-w-0 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+          <ProjectDetails project={project} onOpen={onOpen} />
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -166,88 +213,31 @@ export default function Work() {
   const current = projects[active] ?? projects[0];
 
   return (
-    <section id="work" className="relative bg-paper">
+    <section id="work" className="relative bg-panel/45">
       {pinned ? (
         <div ref={pinRef} className="relative flex h-screen flex-col overflow-hidden pb-6 pt-24">
           <div className="glow-warm pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
 
           <div className="relative">
-            <WorkHeader
-              activeIndex={active}
-              total={projects.length}
-              pinned
-              label={t.work.label}
-              hint={t.work.label}
-              totalLabel={t.work.totalLabel}
-            />
+            <WorkHeader activeIndex={active} total={projects.length} pinned t={t} />
           </div>
 
-          <div className="relative mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-[0.95fr_1.15fr_0.68fr] items-center gap-4 overflow-hidden px-10 py-4">
-            <div className="min-w-0">
-              <AnimatePresence mode="wait">
-                <Motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 16 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <ProjectDetails project={current} onOpen={setSelected} />
-                </Motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="relative min-w-0">
-              <AnimatePresence mode="wait">
-                <Motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 28, rotate: -2 }}
-                  animate={{ opacity: 1, y: 0, rotate: -4 }}
-                  exit={{ opacity: 0, y: -18, rotate: -6 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <ProjectVisual project={current} />
-                </Motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="relative hidden h-full min-w-0 overflow-hidden lg:block" aria-hidden="true">
-              <div
-                className="absolute inset-0 bg-accent"
-                style={{ clipPath: 'polygon(24% 0, 100% 0, 100% 100%, 0 100%)' }}
-              />
-              <div className="relative z-10 flex h-full flex-col items-end justify-center pr-4 text-right text-accent-ink">
-                <LangSwap
-                  as="p"
-                  className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent-ink/80"
-                >
-                  {t.work.filters[current.category]}
-                </LangSwap>
-                <div className="flex min-h-[clamp(4.5rem,7vw,7rem)] items-center justify-end">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <Motion.span
-                      key={current.id}
-                      initial={{ opacity: 0, y: 26 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -20 }}
-                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="block font-display text-[clamp(4.5rem,7.6vw,7.6rem)] leading-[0.78] tracking-tight"
-                    >
-                      {pad(active + 1)}
-                    </Motion.span>
-                  </AnimatePresence>
-                </div>
-                <LangSwap
-                  as="p"
-                  className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-ink/80"
-                >
-                  {pad(projects.length)} · {t.work.totalLabel}
-                </LangSwap>
-              </div>
-            </div>
+          <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 items-center overflow-hidden px-5 py-4 md:px-10">
+            <AnimatePresence mode="wait">
+              <Motion.div
+                key={current.id}
+                initial={{ opacity: 0, x: -24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 16 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full"
+              >
+                <WorkCard project={current} index={active} onOpen={setSelected} />
+              </Motion.div>
+            </AnimatePresence>
           </div>
 
-          <div className="relative flex items-center justify-between gap-4 px-10 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">
+          <div className="relative mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-5 font-mono text-[10px] uppercase tracking-[0.16em] text-mute md:px-10">
             <span className="inline-flex items-center gap-2">
               <ArrowDown className="h-3.5 w-3.5 text-accent" />
               <LangSwap as="span">{t.work.scrollHint}</LangSwap>
@@ -265,36 +255,28 @@ export default function Work() {
         </div>
       ) : (
         <div className="mx-auto max-w-[1400px] py-24 md:py-28">
-          <WorkHeader
-            activeIndex={projects.length - 1}
-            total={projects.length}
-            pinned={false}
-            label={t.work.label}
-            hint={t.work.shipped}
-            totalLabel={t.work.totalLabel}
-          />
+          <WorkHeader activeIndex={projects.length - 1} total={projects.length} pinned={false} t={t} />
 
-          <div className="mt-12 grid gap-8 px-5 md:grid-cols-2 md:px-10">
+          <div className="mt-10 grid gap-6 px-5 md:px-10">
             {projects.map((project, index) => (
-              <article
+              <Motion.div
                 key={project.id}
-                className="flex flex-col rounded-[2rem] border border-rule/80 bg-paper/70 p-4 shadow-soft backdrop-blur md:p-5"
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: index * 0.03, ease: [0.22, 1, 0.36, 1] }}
               >
-                <ProjectVisual project={project} />
-                <div className="mt-6 flex flex-1 flex-col">
-                  <ProjectDetails project={project} onOpen={setSelected} />
-                </div>
-                <span className="sr-only">Project {index + 1}</span>
-              </article>
+                <WorkCard project={project} index={index} onOpen={setSelected} />
+              </Motion.div>
             ))}
           </div>
 
-          <div className="mt-10 px-5 md:px-10">
+          <div className="mt-10 flex justify-center px-5 md:px-10">
             <a
               href="https://github.com/AkbariAidul"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent"
             >
               <LangSwap as="span">{t.work.more}</LangSwap>
               <ArrowUpRight className="h-4 w-4" />

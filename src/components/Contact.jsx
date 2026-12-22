@@ -1,136 +1,301 @@
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { shared } from '../data/content';
 import { useSite } from '../context/site';
-import { scrollToTop } from '../utils/scroll';
+import { scrollToSection, scrollToTop } from '../utils/scroll';
 import LangSwap from './LangSwap';
+import Marquee from './Marquee';
+import SectionHeading from './SectionHeading';
+
+const socialMarks = {
+  GitHub: 'GH',
+  LinkedIn: 'IN',
+  Instagram: 'IG',
+  Email: '@',
+};
 
 export default function Contact() {
   const { t } = useSite();
   const year = new Date().getFullYear();
   const whatsappHref = `https://wa.me/${shared.whatsapp}?text=${encodeURIComponent(t.contact.whatsappText)}`;
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = `${t.contact.formSubject} ${String(data.get('name') || '').trim()}`;
+    const body = `${String(data.get('message') || '').trim()}\n\n${String(data.get('email') || '').trim()}`;
+    window.location.href = `mailto:${shared.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
-    <section id="contact" className="relative overflow-hidden bg-accent text-accent-ink">
-      <div className="mx-auto max-w-[1400px] px-5 pt-24 md:px-10 md:pt-28">
-        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent-ink/80">
-          <span>({t.contact.index})</span>
-          <span className="h-px w-8 bg-accent-ink/40" />
-          <LangSwap as="span">{t.contact.label}</LangSwap>
+    <section id="contact" className="relative overflow-hidden bg-paper">
+      <Marquee items={t.marquee.contact} />
+
+      <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <div className="glow-warm pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+
+        <div className="relative">
+          <SectionHeading
+            align="center"
+            index={t.contact.index}
+            label={t.contact.label}
+            titleTop={t.contact.titleBack}
+            titleAccent={t.contact.titleAccent}
+            description={t.contact.kicker}
+          />
         </div>
 
-        <div className="relative mt-6 border-b border-accent-ink/25 pb-10 md:pb-14">
-          <h2 className="font-display uppercase leading-[0.8] tracking-tight">
-            <LangSwap
-              as="span"
-              className="text-outline-light block text-[clamp(4.2rem,14vw,12rem)]"
-            >
-              {t.contact.titleBack}
-            </LangSwap>
-            <LangSwap
-              as="span"
-              delay={0.04}
-              className="block pl-[7vw] font-serif text-[clamp(4.8rem,17vw,14.5rem)] font-normal italic normal-case leading-[0.78]"
-            >
-              {t.contact.titleAccent}
-            </LangSwap>
-          </h2>
-
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <LangSwap
-              as="p"
-              className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent-ink/80 md:text-[11px]"
-            >
-              {t.contact.kicker}
-            </LangSwap>
-            <span
-              className="hidden h-11 w-11 items-center justify-center rounded-full border border-accent-ink/40 sm:inline-flex"
-              aria-hidden="true"
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-          </div>
-        </div>
-
-        <div className="relative mt-8 grid grid-cols-1 items-start gap-10 pb-12 lg:grid-cols-[1.25fr_0.75fr]">
-          <div>
-            <LangSwap
-              as="p"
-              className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent-ink/75"
-            >
-              {t.contact.emailLabel}
-            </LangSwap>
-            <a
-              href={`mailto:${shared.email}`}
-              className="mt-3 block break-all font-display text-[clamp(1.9rem,5.4vw,4.8rem)] uppercase leading-[0.95] tracking-tight underline decoration-2 underline-offset-[6px] transition-opacity hover:opacity-80"
-            >
-              {shared.email}
-            </a>
-            <LangSwap as="p" className="mt-4 max-w-md text-sm leading-relaxed text-accent-ink/80">
-              {t.contact.note}
+        <div className="relative mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-[2.25rem] border border-rule/70 bg-white p-6 shadow-soft md:p-9"
+          >
+            <LangSwap as="h3" className="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+              {t.contact.formTitle}
             </LangSwap>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-ink px-6 text-sm font-semibold text-accent transition-transform hover:-translate-y-0.5"
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <LangSwap as="span" className="mb-2 block font-mono text-[9px] uppercase tracking-[0.14em] text-mute">
+                  {t.contact.formName}
+                </LangSwap>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder={t.contact.formNamePlaceholder}
+                  className="h-12 w-full rounded-2xl border border-rule bg-paper/60 px-4 text-sm text-ink placeholder:text-mute/70 focus:border-accent focus:outline-none"
+                />
+              </label>
+
+              <label className="block">
+                <LangSwap as="span" className="mb-2 block font-mono text-[9px] uppercase tracking-[0.14em] text-mute">
+                  {t.contact.formEmail}
+                </LangSwap>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder={t.contact.formEmailPlaceholder}
+                  className="h-12 w-full rounded-2xl border border-rule bg-paper/60 px-4 text-sm text-ink placeholder:text-mute/70 focus:border-accent focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <label className="mt-4 block">
+              <LangSwap as="span" className="mb-2 block font-mono text-[9px] uppercase tracking-[0.14em] text-mute">
+                {t.contact.formMessage}
+              </LangSwap>
+              <textarea
+                name="message"
+                required
+                rows={5}
+                placeholder={t.contact.formMessagePlaceholder}
+                className="w-full resize-none rounded-2xl border border-rule bg-paper/60 px-4 py-3 text-sm text-ink placeholder:text-mute/70 focus:border-accent focus:outline-none"
+              />
+            </label>
+
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
               >
                 <LangSwap as="span" className="inline-block">
-                  {t.contact.whatsapp}
+                  {t.contact.formSend}
                 </LangSwap>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <span className="rounded-full border border-accent-ink/35 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink/85">
-                {t.contact.timezone}
-              </span>
+                <Send className="h-4 w-4" />
+              </button>
+              <LangSwap as="p" className="max-w-xs text-xs leading-relaxed text-mute">
+                {t.contact.formHint}
+              </LangSwap>
             </div>
-          </div>
+          </form>
 
-          <div>
-            <LangSwap
-              as="p"
-              className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent-ink/75"
-            >
-              {t.contact.elsewhere}
-            </LangSwap>
-            <ul className="mt-3 border-t border-accent-ink/25">
-              {shared.socials.map((social) => (
-                <li key={social.label} className="border-b border-accent-ink/25">
+          <div className="flex flex-col justify-between overflow-hidden rounded-[2.25rem] bg-ink p-6 text-paper shadow-card md:p-9">
+            <div>
+              <LangSwap as="p" className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">
+                {t.contact.label}
+              </LangSwap>
+              <LangSwap as="p" className="mt-4 max-w-md text-lg leading-relaxed text-paper/85 md:text-xl">
+                {t.contact.note}
+              </LangSwap>
+
+              <ul className="mt-8 space-y-3">
+                <li>
                   <a
+                    href={`mailto:${shared.email}`}
+                    className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 pr-4 transition-colors hover:border-accent"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+                      <Mail className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <LangSwap as="span" className="block font-mono text-[8px] uppercase tracking-[0.14em] text-paper/55">
+                        {t.contact.emailCardLabel}
+                      </LangSwap>
+                      <span className="block truncate text-sm font-semibold">{shared.email}</span>
+                    </span>
+                    <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-paper/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 pr-4 transition-colors hover:border-accent"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+                      <Phone className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <LangSwap as="span" className="block font-mono text-[8px] uppercase tracking-[0.14em] text-paper/55">
+                        {t.contact.whatsappCardLabel}
+                      </LangSwap>
+                      <span className="block text-sm font-semibold">{shared.whatsappDisplay}</span>
+                    </span>
+                    <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-paper/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </li>
+                <li>
+                  <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 pr-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+                      <MapPin className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <LangSwap as="span" className="block font-mono text-[8px] uppercase tracking-[0.14em] text-paper/55">
+                        {t.contact.locationLabel}
+                      </LangSwap>
+                      <LangSwap as="span" className="block text-sm font-semibold">
+                        {t.about.locationBadge}
+                      </LangSwap>
+                    </span>
+                    <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-paper/70">
+                      <Clock className="h-3 w-3 text-accent" />
+                      {t.contact.timezone}
+                    </span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-8 border-t border-white/10 pt-6">
+              <LangSwap as="p" className="font-mono text-[9px] uppercase tracking-[0.14em] text-paper/55">
+                {t.contact.elsewhere}
+              </LangSwap>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {shared.socials.map((social) => (
+                  <a
+                    key={social.label}
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="group flex items-center justify-between py-3.5 text-base font-semibold transition-transform hover:translate-x-1"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
                   >
+                    <span className="font-mono text-[9px] text-accent" aria-hidden="true">
+                      {socialMarks[social.label] ?? '•'}
+                    </span>
                     {social.label}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
-                </li>
-              ))}
-            </ul>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-accent-ink/25 py-6 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink/80 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} {shared.name} ·{' '}
-            <LangSwap as="span" className="inline-block">
-              {t.footer.rights}
+        <footer className="relative mt-16 rounded-[2.25rem] border border-rule/70 bg-white p-6 shadow-soft md:p-9">
+          <div className="grid gap-8 md:grid-cols-[1.4fr_0.8fr_0.8fr]">
+            <div>
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="inline-flex items-center gap-2.5"
+                aria-label="Aidul Akbari, back to top"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-xs font-bold uppercase tracking-tight text-accent-ink">
+                  AA
+                </span>
+                <span className="font-display text-2xl font-semibold leading-none tracking-tight text-ink">
+                  Aidul Akbari
+                </span>
+              </button>
+              <LangSwap as="p" className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
+                {t.footer.note}
+              </LangSwap>
+            </div>
+
+            <div>
+              <LangSwap as="p" className="font-mono text-[9px] uppercase tracking-[0.16em] text-mute">
+                {t.footer.exploreLabel}
+              </LangSwap>
+              <ul className="mt-3 space-y-2">
+                {t.nav.slice(0, 4).map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className="text-sm font-semibold text-ink transition-colors hover:text-accent"
+                    >
+                      <LangSwap as="span" className="inline-block">
+                        {item.label}
+                      </LangSwap>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <LangSwap as="p" className="font-mono text-[9px] uppercase tracking-[0.16em] text-mute">
+                {t.footer.contactLabel}
+              </LangSwap>
+              <ul className="mt-3 space-y-2">
+                <li>
+                  <a
+                    href={`mailto:${shared.email}`}
+                    className="text-sm font-semibold text-ink transition-colors hover:text-accent"
+                  >
+                    {shared.email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-ink transition-colors hover:text-accent"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <LangSwap as="span" className="block text-sm text-mute">
+                    {t.hero.location}
+                  </LangSwap>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-3 border-t border-rule pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-mute md:flex-row md:items-center md:justify-between">
+            <p>
+              © {year} {shared.name} ·{' '}
+              <LangSwap as="span" className="inline-block">
+                {t.footer.rights}
+              </LangSwap>
+            </p>
+            <LangSwap as="p" className="hidden lg:block">
+              {t.footer.builtWith}
             </LangSwap>
-          </p>
-          <LangSwap as="p" className="hidden lg:block">
-            {t.footer.builtWith}
-          </LangSwap>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-2 self-start font-semibold text-accent-ink transition-opacity hover:opacity-75 md:self-auto"
-          >
-            <LangSwap as="span">{t.ui.backToTop}</LangSwap>
-            <ArrowUp className="h-3.5 w-3.5" />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-2 self-start font-semibold text-ink transition-colors hover:text-accent md:self-auto"
+            >
+              <LangSwap as="span">{t.ui.backToTop}</LangSwap>
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </footer>
       </div>
     </section>
   );

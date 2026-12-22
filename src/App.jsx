@@ -17,6 +17,7 @@ import Toolkit from './components/Toolkit';
 import Proof from './components/Proof';
 import Contact from './components/Contact';
 import CursorDot from './components/CursorDot';
+import Marquee from './components/Marquee';
 import LangSwap from './components/LangSwap';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -90,6 +91,7 @@ function Site() {
 
       <main>
         <Hero ready={introDone} />
+        <Marquee items={t.marquee.hero} />
         <About />
         <Work />
         <Journey />

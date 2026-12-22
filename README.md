@@ -1,6 +1,6 @@
 # Aidul Akbari — Portfolio
 
-Personal portfolio for Aidul Akbari, Forward Deployed Engineer (FDE) and founder. Bold editorial layout with warm cream, vivid red and charcoal, expressive display type, a centered hero portrait, bilingual copy (EN/ID), and animated language swaps.
+Personal portfolio for Aidul Akbari, Forward Deployed Engineer (FDE) and founder. Light editorial layout with soft off-white sections, vivid orange-red accents, black contrast cards and marquee strips, numbered section labels, rounded cards, expressive display type, a centered hero portrait, bilingual copy (EN/ID), and animated language swaps.
 
 ## Tech Stack
 
@@ -38,18 +38,20 @@ src/
   utils/scroll.js         # Lenis instance, scroll helpers, scroll lock
   components/
     Preloader.jsx         # red intro counter and wipe, skipped under reduced motion
-    Header.jsx            # pill nav, scroll progress, active section, animated EN/ID toggle, mobile menu, inverted on Contact
+    Header.jsx            # floating pill nav, scroll progress, active section, animated EN/ID toggle, mobile menu
     LangSwap.jsx          # CSS rise-and-fade animation for translated copy
-    Hero.jsx              # centered transparent portrait blending into page, outlined name, headline, CTAs, badge
-    About.jsx             # editorial photo card, highlighted bio, badges, stat cards
+    SectionHeading.jsx    # numbered section label + display/serif italic title
+    Marquee.jsx           # black scrolling ticker strip
+    Hero.jsx              # centered transparent portrait on orange arch, headline, CTAs, badge
+    About.jsx             # orange arch portrait, highlighted bio, badges, stats, contact pills
     Work.jsx              # pinned scroll-stepped project showcase; stacked fallback on mobile/reduced motion
-    ProjectVisual.jsx     # red-framed screenshots or CSS mockups for Criscap / CareerBridge
+    ProjectVisual.jsx     # light-framed screenshots or CSS mockups for Criscap / CareerBridge
     ProjectModal.jsx      # rounded case-study dialog (Esc / backdrop close)
-    Journey.jsx           # EV/Shift photo collage, experience timeline
-    Education.jsx         # standalone education section: college and MAS Ulumul Qur'an
-    Toolkit.jsx           # red center disk with floating tool chips + marquee strip
-    Proof.jsx             # alternating stat cards + tilted credential cards carousel
-    Contact.jsx           # full-red section, giant outlined title, email, WhatsApp, socials, footer
+    Journey.jsx           # EV/Shift arch photo collage, experience timeline card
+    Education.jsx         # standalone education card: college and MAS Ulumul Qur'an
+    Toolkit.jsx           # grid of rounded tool cards with numbered labels
+    Proof.jsx             # rounded credential cards for certifications and awards
+    Contact.jsx           # brief form, black contact info card, marquee strip, compact footer
     CursorDot.jsx         # red dot cursor on fine desktop pointers
 ```
 
@@ -64,21 +66,21 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 
 ## Sections
 
-1. **Hero** — centered transparent portrait blended into the page with outlined "AIDUL" behind it, Forward Deployed Engineer headline, intro, CTAs, badge
-2. **About (01)** — shift photo card, highlighted bio, role badges, four stat cards
-3. **Work (02)** — pinned scroll-stepped showcase of six featured projects with red index rail; stacked cards on mobile/reduced motion
-4. **Journey (03)** — EV/Shift photo collage and red timeline of four roles
-5. **Education (04)** — standalone section with two cards: Politeknik Hasnur (D3 Informatics Engineering) and MAS Ulumul Qur'an (Keagamaan Islam)
-6. **Toolkit (05)** — floating chips around a red center disk, red marquee strip
-7. **Proof (06)** — four alternating red/black stat cards, horizontal carousel of certifications and awards
-8. **Contact (07)** — full-red section with outlined title, giant email, WhatsApp CTA, socials, footer
+1. **Hero** — centered transparent portrait on an orange arch, Forward Deployed Engineer headline, intro, CTAs, badge, followed by a black marquee strip
+2. **About (01)** — orange arch shift photo, highlighted bio, role badges, four stats, contact pills
+3. **Work (02)** — pinned scroll-stepped showcase of six featured projects in rounded white cards; stacked cards on mobile/reduced motion
+4. **Journey (03)** — EV/Shift arch collage and white experience timeline card
+5. **Education (04)** — standalone white card with Politeknik Hasnur (D3 Informatics Engineering) and MAS Ulumul Qur'an (Keagamaan Islam)
+6. **Toolkit (05)** — grid of rounded tool cards with numbered labels
+7. **Proof (06)** — rounded credential cards for five certifications and two awards
+8. **Contact (07)** — black marquee strip, brief form, black contact info card, socials, compact footer
 
 ## Design System
 
-- Palette: cream `#F4F0E8`, panel `#EBE5DA`, ink `#141413`, muted `#6E6A61`, rule `#D8D1C3`, accent `#E5251C`, accent ink `#FFF7F0`
+- Palette: off-white `#FAF8F4`, panel `#F2EEE7`, ink `#111110`, muted `#69655E`, rule `#E3DDD3`, accent `#F04E23`, accent ink `#FFF9F3`
 - Fonts: Bricolage Grotesque (display), Instrument Serif (serif italic accents), Plus Jakarta Sans (body), JetBrains Mono (labels and metadata)
-- Rounded cards and pills, soft shadows, red glow accents, warm radial gradients, marquee strip
-- Reduced motion respected: preloader, Lenis, pinned Work (falls back to stacked cards), marquee, floating chips, reveals, language swaps, and cursor dot turn off
+- Rounded cards and pills, numbered section labels, soft shadows, orange-red glow accents, black marquee strips
+- Reduced motion respected: preloader, Lenis, pinned Work (falls back to stacked cards), marquee, reveals, language swaps, and cursor dot turn off
 
 ## Assets
 

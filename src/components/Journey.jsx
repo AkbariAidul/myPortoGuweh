@@ -1,8 +1,9 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Layers } from 'lucide-react';
 import { experience, shared } from '../data/content';
 import { useSite } from '../context/site';
 import LangSwap from './LangSwap';
+import SectionHeading from './SectionHeading';
 
 function TimelineItem({ children, delay = 0, reduce }) {
   return (
@@ -11,12 +12,8 @@ function TimelineItem({ children, delay = 0, reduce }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className="relative pl-7"
+      className="flex gap-4 border-b border-rule/70 py-5 first:pt-0 last:border-b-0 last:pb-0"
     >
-      <span
-        className="absolute left-[-9px] top-1.5 h-4 w-4 rounded-full border-[3px] border-panel bg-accent shadow-red"
-        aria-hidden="true"
-      />
       {children}
     </Motion.li>
   );
@@ -29,143 +26,142 @@ export default function Journey() {
   const shift = experience.find((item) => item.id === 'shift-digital');
 
   return (
-    <section id="journey" className="relative overflow-hidden bg-panel/40 py-24 md:py-32">
-      <div className="glow-warm pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+    <section id="journey" className="relative overflow-hidden bg-paper py-24 md:py-32">
+      <div className="glow-warm pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
-        <div className="relative order-2 mx-auto h-[470px] w-full max-w-lg sm:h-[580px] lg:order-none lg:h-[720px] lg:max-w-none">
-          <span
-            aria-hidden="true"
-            className="text-outline pointer-events-none absolute left-1/2 top-[4%] -translate-x-1/2 select-none whitespace-nowrap font-display text-[clamp(8rem,23vw,18rem)] leading-none"
-          >
-            2026
-          </span>
+      <div className="relative mx-auto max-w-[1400px] px-5 md:px-10">
+        <SectionHeading
+          align="center"
+          index={t.journey.index}
+          label={t.journey.label}
+          titleTop={t.journey.titleTop}
+          titleAccent={t.journey.titleAccent}
+          description={t.journey.description}
+        />
 
+        <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-12">
           <Motion.div
-            initial={reduce ? false : { opacity: 0, y: 26, rotate: -6 }}
-            whileInView={{ opacity: 1, y: 0, rotate: -3 }}
+            initial={reduce ? false : { opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-0 left-0 z-10 w-[63%] overflow-hidden rounded-[2rem] border-[6px] border-paper bg-panel shadow-card"
+            className="relative mx-auto w-full max-w-[430px]"
           >
-            <img
-              src={shared.photos.ev}
-              alt={`${ev.text[lang].company}, ${ev.text[lang].role}`}
-              loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
-            />
-            <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink backdrop-blur">
-              {ev.text[lang].company}
-            </span>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="relative overflow-hidden rounded-t-full rounded-b-[2rem] border border-rule/70 bg-accent p-1.5 shadow-red">
+                <img
+                  src={shared.photos.ev}
+                  alt={`${ev.text[lang].company}, ${ev.text[lang].role}`}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full rounded-t-full rounded-b-[1.7rem] object-cover object-top"
+                />
+                <span className="absolute bottom-3 left-1/2 w-max max-w-[86%] -translate-x-1/2 truncate rounded-full bg-white/95 px-3 py-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-ink shadow-soft backdrop-blur">
+                  {ev.text[lang].company}
+                </span>
+              </div>
+
+              <div className="relative mt-10 overflow-hidden rounded-[2rem] border border-rule/70 bg-white p-1.5 shadow-soft">
+                <img
+                  src={shared.photos.shift}
+                  alt={`${shift.text[lang].company}, ${shift.text[lang].role}`}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-top"
+                />
+                <span className="absolute bottom-3 left-1/2 w-max max-w-[86%] -translate-x-1/2 truncate rounded-full bg-white/95 px-3 py-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-ink shadow-soft backdrop-blur">
+                  {shift.text[lang].company}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5 flex justify-center">
+              <LangSwap
+                as="span"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-accent-ink shadow-red"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-accent-ink" aria-hidden="true" />
+                {t.journey.since}
+              </LangSwap>
+            </div>
           </Motion.div>
 
-          <Motion.div
-            initial={reduce ? false : { opacity: 0, y: 26, rotate: 7 }}
-            whileInView={{ opacity: 1, y: 0, rotate: 4 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-[24%] z-20 w-[53%] overflow-hidden rounded-[2rem] border-[6px] border-paper bg-panel shadow-card"
-          >
-            <img
-              src={shared.photos.shift}
-              alt={`${shift.text[lang].company}, ${shift.text[lang].role}`}
-              loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
-            />
-            <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink backdrop-blur">
-              {shift.text[lang].company}
-            </span>
-          </Motion.div>
+          <div className="rounded-[2.25rem] border border-rule/70 bg-white p-5 shadow-soft md:p-8">
+            <div className="flex items-center gap-3 border-b border-rule pb-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+                <Layers className="h-5 w-5" />
+              </span>
+              <div>
+                <LangSwap as="p" className="font-display text-2xl font-semibold leading-none">
+                  {t.journey.timelineLabel}
+                </LangSwap>
+                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-mute">
+                  {t.journey.label}
+                </p>
+              </div>
+            </div>
 
-          <span className="absolute bottom-7 right-2 z-30 -rotate-2 rounded-full bg-accent px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink shadow-red">
-            <LangSwap as="span" className="inline-block">
-              {t.journey.since}
-            </LangSwap>
-          </span>
-        </div>
+            <ol>
+              {experience.map((item, index) => {
+                const tx = item.text[lang];
+                const period = typeof item.period === 'string' ? item.period : item.period[lang];
+                const type = typeof item.type === 'string' ? item.type : item.type[lang];
 
-        <div>
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
-            <span className="text-accent">({t.journey.index})</span>
-            <span className="h-px w-8 bg-rule" />
-            <LangSwap as="span">{t.journey.label}</LangSwap>
-          </div>
+                return (
+                  <TimelineItem key={item.id} delay={index * 0.04} reduce={reduce}>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-display text-sm font-semibold text-accent-ink shadow-red">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
 
-          <h2 className="mt-4 font-display text-[clamp(2.8rem,6.6vw,5.6rem)] uppercase leading-[0.88] tracking-tight">
-            <LangSwap as="span" className="block text-ink">
-              {t.journey.titleTop}
-            </LangSwap>
-            <LangSwap
-              as="span"
-              delay={0.04}
-              className="block font-serif text-[1.08em] font-normal italic normal-case leading-[0.85] tracking-tight text-accent"
-            >
-              {t.journey.titleAccent}
-            </LangSwap>
-          </h2>
+                    <LangSwap className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                        <div>
+                          <h3 className="font-display text-xl font-semibold leading-tight tracking-tight md:text-2xl">
+                            {tx.role}
+                          </h3>
+                          <p className="mt-1 text-sm font-semibold text-ink/85">{tx.company}</p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-accent">
+                            {type}
+                          </span>
+                          <span className="rounded-full bg-ink px-3 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-paper">
+                            {period}
+                          </span>
+                        </div>
+                      </div>
 
-          <LangSwap as="p" className="mt-5 max-w-xl text-sm leading-relaxed text-mute md:text-base">
-            {t.journey.description}
-          </LangSwap>
+                      <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-mute">
+                        {tx.location}
+                      </p>
+                      <p className="mt-2.5 text-sm leading-relaxed text-mute">{tx.description}</p>
 
-          <LangSwap
-            as="p"
-            className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] text-mute"
-          >
-            {t.journey.timelineLabel}
-          </LangSwap>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {tx.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-rule bg-panel/50 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.08em] text-mute"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
 
-          <ol className="mt-5 space-y-8 border-l-2 border-accent/25 pl-0">
-            {experience.map((item, index) => {
-              const tx = item.text[lang];
-              const period = typeof item.period === 'string' ? item.period : item.period[lang];
-              const type = typeof item.type === 'string' ? item.type : item.type[lang];
-
-              return (
-                <TimelineItem key={item.id} delay={index * 0.04} reduce={reduce}>
-                  <LangSwap>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em]">
-                      <span className="text-accent">{period}</span>
-                      <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-accent">{type}</span>
-                    </div>
-
-                    <h3 className="mt-2 font-display text-2xl uppercase leading-tight tracking-wide md:text-3xl">
-                      {tx.role}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-ink/85">{tx.company}</p>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-mute">
-                      {tx.location}
-                    </p>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-mute">{tx.description}</p>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {tx.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-rule bg-paper/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-mute"
+                      {item.link && (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
                         >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {item.link && (
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent hover:underline"
-                      >
-                        {tx.company}
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </LangSwap>
-                </TimelineItem>
-              );
-            })}
-          </ol>
+                          {tx.company}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </LangSwap>
+                  </TimelineItem>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

@@ -36,7 +36,7 @@ export const en = {
     line1: 'Forward Deployed',
     line2: 'Engineer.',
     role: 'Forward Deployed Engineer',
-    backName: 'Aidul',
+    location: 'Barito Kuala, Indonesia',
     portraitAlt: 'Aidul Akbari smiling in a white shirt',
     intro:
       "I turn messy problems into web products people actually use: booking systems, campus elections, payments, flood reports. I'm Head of Product & Technology at EV Lentera and founder of Shift Digital Indonesia.",
@@ -49,6 +49,8 @@ export const en = {
   about: {
     index: '01',
     label: 'About me',
+    titleTop: 'Who is',
+    titleAccent: 'Aidul?',
     portraitAlt: 'Aidul Akbari at Shift Digital',
     posterLine: 'build / launch / repeat.',
     lead: [
@@ -70,6 +72,8 @@ export const en = {
   work: {
     index: '02',
     label: 'Selected work',
+    titleTop: '80+ things',
+    titleAccent: 'built.',
     shipped: '80+ things built',
     more: 'More on GitHub',
     scrollHint: 'Keep scrolling for more projects',
@@ -171,10 +175,29 @@ export const en = {
     whatsappText: 'Hey Aidul, got a project idea I want to talk about.',
     elsewhere: 'Find me elsewhere',
     timezone: 'WITA (UTC+8)',
+    locationLabel: 'Location',
+    emailCardLabel: 'Email',
+    whatsappCardLabel: 'WhatsApp',
+    formTitle: 'Send a quick brief',
+    formName: 'Your name',
+    formEmail: 'Email address',
+    formMessage: 'What are we building?',
+    formNamePlaceholder: 'Your name or company',
+    formEmailPlaceholder: 'you@domain.com',
+    formMessagePlaceholder: 'Tell me the problem, the dream, or both.',
+    formSend: 'Send message',
+    formSubject: 'Project inquiry from',
+    formHint: 'Opens your email app with everything filled in.',
+  },
+  marquee: {
+    hero: ['Forward Deployed', 'Web Products', 'Product Strategy', 'Civic Tech', 'AI Tools'],
+    contact: ['Have an idea?', 'Let’s build it', 'Web Apps', 'Campus Tech', 'EV Ecosystem'],
   },
   footer: {
     note: 'Forward Deployed Engineer and founder from Barito Kuala, South Kalimantan. Building web stuff that actually works.',
     rights: 'All rights reserved.',
     builtWith: 'Built with React, GSAP & way too much attention to detail.',
+    exploreLabel: 'Explore',
+    contactLabel: 'Contact',
   },
 };

@@ -1,9 +1,16 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 import { shared } from '../data/content';
 import { useSite } from '../context/site';
 import { scrollToSection } from '../utils/scroll';
 import LangSwap from './LangSwap';
+
+const socialMarks = {
+  GitHub: 'GH',
+  LinkedIn: 'IN',
+  Instagram: 'IG',
+  Email: '@',
+};
 
 export default function Hero({ ready }) {
   const { t } = useSite();
@@ -17,78 +24,73 @@ export default function Hero({ ready }) {
   });
 
   return (
-    <section id="home" className="relative overflow-hidden">
-      <div className="glow-warm pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+    <section id="home" className="relative overflow-hidden bg-paper">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[72%]"
+        style={{
+          background:
+            'radial-gradient(56% 58% at 50% 28%, rgb(var(--c-accent) / 0.16), transparent 72%)',
+        }}
+        aria-hidden="true"
+      />
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-5 pb-5 pt-24 md:px-10 lg:pb-7">
-        <div className="flex items-center justify-between gap-4">
-          <Motion.p
-            {...fadeUp(0.05)}
-            className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute md:text-[11px]"
-          >
+      <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-5 pb-6 pt-28 md:px-10">
+        <Motion.div {...fadeUp(0.05)} className="flex flex-col items-center text-center">
+          <p className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
+            <span className="hidden h-px w-8 bg-accent sm:block" />
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             <LangSwap as="span" className="inline-block">
               {t.hero.eyebrow}
             </LangSwap>
-          </Motion.p>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            <span className="hidden h-px w-8 bg-accent sm:block" />
+          </p>
 
-          <Motion.span
-            {...fadeUp(0.05)}
-            className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mute sm:inline-flex md:text-[11px]"
+          <h1
+            className="mt-3 leading-[0.86] tracking-tight"
+            aria-label={`${t.hero.line1} ${t.hero.line2}`}
           >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
-            </span>
-            <LangSwap as="span" className="inline-block">
-              {t.hero.availability}
-            </LangSwap>
-          </Motion.span>
-        </div>
-
-        <div className="relative flex flex-1 items-center justify-center">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-[26%] z-0 flex select-none justify-center lg:top-[3%]"
-          >
-            <Motion.span
-              initial={animate ? { opacity: 0, scale: 0.96 } : false}
-              animate={ready ? { opacity: 1, scale: 1 } : undefined}
-              transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-outline block whitespace-nowrap font-display text-[clamp(5rem,25vw,19.5rem)] uppercase leading-none tracking-tight"
+            <LangSwap
+              as="span"
+              className="block font-display text-[clamp(1.65rem,6.8vw,3.1rem)] font-semibold uppercase leading-[0.95] tracking-[0.01em] text-ink"
             >
-              {t.hero.backName}
-            </Motion.span>
-          </div>
+              {t.hero.line1}
+            </LangSwap>
+            <LangSwap
+              as="span"
+              delay={0.04}
+              className="mt-1 block font-serif text-[clamp(4.2rem,13vw,8.6rem)] font-normal italic leading-[0.78] text-accent"
+            >
+              {t.hero.line2}
+            </LangSwap>
+          </h1>
 
-          <div className="relative z-10 grid w-full grid-cols-1 items-end gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] lg:gap-6 xl:gap-10">
-            <div className="min-w-0 lg:pb-10">
-              <h1 className="leading-[0.84] tracking-tight">
-                <LangSwap
-                  as="span"
-                  className="block font-display text-[clamp(2.1rem,3.6vw,3.15rem)] uppercase leading-[0.9] tracking-tight text-ink"
-                >
-                  {t.hero.line1}
-                </LangSwap>
-                <LangSwap
-                  as="span"
-                  delay={0.04}
-                  className="mt-1 block font-serif text-[clamp(3.6rem,6.9vw,6.4rem)] italic leading-[0.8] text-accent"
-                >
-                  {t.hero.line2}
-                </LangSwap>
-              </h1>
+          <LangSwap
+            as="p"
+            className="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-rule bg-white px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-mute shadow-soft sm:text-[10px]"
+          >
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            </span>
+            <span className="text-ink">{t.hero.role}</span>
+            <span aria-hidden="true">·</span>
+            <span>{t.hero.location}</span>
+          </LangSwap>
+        </Motion.div>
 
-              <LangSwap
-                as="p"
-                className="mt-6 max-w-md text-sm leading-relaxed text-mute md:text-base"
-              >
-                {t.hero.intro}
-              </LangSwap>
-            </div>
-
-            <div className="relative mx-auto flex h-[50vh] min-h-[360px] w-full max-w-[420px] items-end justify-center lg:h-[min(calc(100vh-12.5rem),780px)] lg:min-h-[480px] lg:w-[clamp(290px,30vw,450px)] lg:max-w-none">
+        <div className="mt-3 grid flex-1 grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] lg:gap-4 xl:gap-8">
+          <Motion.div
+            {...fadeUp(0.2)}
+            className="relative order-first mx-auto flex w-full max-w-[430px] flex-col items-center lg:order-none lg:col-start-2 lg:row-start-1 lg:w-[clamp(320px,34vw,500px)] lg:max-w-none"
+          >
+            <div className="relative flex h-[42vh] min-h-[340px] w-full items-end justify-center sm:h-[48vh] lg:h-[clamp(320px,calc(100vh-30rem),520px)]">
               <div
-                className="pointer-events-none absolute bottom-[8%] left-1/2 z-0 h-[74%] w-[86%] -translate-x-1/2 rounded-full bg-accent/12 blur-3xl"
+                className="hero-arch pointer-events-none absolute bottom-[14%] left-1/2 z-0 h-[68%] w-[78%] max-w-[360px] -translate-x-1/2 rounded-t-full"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute bottom-[8%] left-1/2 z-0 h-[62%] w-[86%] -translate-x-1/2 rounded-full bg-accent/12 blur-3xl"
                 aria-hidden="true"
               />
               <Motion.img
@@ -98,61 +100,134 @@ export default function Hero({ ready }) {
                 initial={animate ? { opacity: 0, y: 36 } : false}
                 animate={ready ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="hero-blend relative z-10 h-[97%] w-full object-contain object-bottom"
+                className="hero-blend relative z-10 h-[98%] w-full object-contain object-bottom"
               />
+
+              <span className="absolute bottom-[14%] left-0 z-20 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-paper shadow-card lg:inline-flex">
+                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                {t.hero.role}
+              </span>
+              <span className="absolute right-0 top-[20%] z-20 hidden items-center gap-2 rounded-full bg-accent px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-accent-ink shadow-red lg:inline-flex">
+                {t.hero.location}
+              </span>
             </div>
 
-            <div className="flex min-w-0 flex-col gap-5 lg:items-end lg:pb-10 lg:text-right">
-              <Motion.div
-                {...fadeUp(0.36)}
-                className="flex flex-wrap items-center gap-3 lg:justify-end"
+            <div className="relative z-20 -mt-2 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => scrollToSection('work')}
+                className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
               >
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('work')}
-                  className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink shadow-red transition-transform hover:-translate-y-0.5"
-                >
-                  <LangSwap as="span" className="inline-block">
-                    {t.hero.explore}
-                  </LangSwap>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-                <a
-                  href={shared.cv}
-                  download="Aidul_Akbari_CV.pdf"
-                  className="inline-flex h-12 shrink-0 items-center whitespace-nowrap rounded-full border border-ink/20 bg-paper/60 px-6 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-                >
-                  <LangSwap as="span" className="inline-block">
-                    {t.ui.downloadCv}
-                  </LangSwap>
-                </a>
-              </Motion.div>
+                <LangSwap as="span" className="inline-block">
+                  {t.hero.explore}
+                </LangSwap>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <a
+                href={shared.cv}
+                download="Aidul_Akbari_CV.pdf"
+                className="inline-flex h-12 shrink-0 items-center whitespace-nowrap rounded-full border border-ink bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                <LangSwap as="span" className="inline-block">
+                  {t.ui.downloadCv}
+                </LangSwap>
+              </a>
+            </div>
+          </Motion.div>
 
-              <Motion.div {...fadeUp(0.44)} className="flex flex-wrap gap-2 lg:justify-end">
-                {t.hero.badges.map((badge) => (
-                  <span
-                    key={badge.value}
-                    className="inline-flex items-center gap-3 rounded-2xl border border-ink bg-ink px-4 py-3 text-paper"
-                  >
-                    <span className="font-display text-3xl leading-none text-accent-ink">
+          <Motion.div
+            {...fadeUp(0.3)}
+            className="mx-auto w-full max-w-[430px] lg:mx-0 lg:col-start-1 lg:row-start-1 lg:max-w-[310px] xl:max-w-[340px]"
+          >
+            <LangSwap as="p" className="text-left text-sm leading-relaxed text-mute md:text-base">
+              {t.hero.intro}
+            </LangSwap>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              {t.hero.badges.map((badge) => (
+                <div
+                  key={badge.value}
+                  className="inline-flex items-center gap-3 rounded-[1.5rem] border border-rule bg-white p-3 pr-5 shadow-soft"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+                    <Sparkles className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block font-display text-3xl font-semibold leading-none text-ink">
                       {badge.value}
                     </span>
                     <LangSwap
                       as="span"
-                      className="max-w-[150px] text-left font-mono text-[9px] uppercase leading-tight tracking-[0.12em] opacity-80"
+                      className="mt-1 block text-left font-mono text-[9px] uppercase tracking-[0.12em] text-mute"
                     >
                       {badge.label}
                     </LangSwap>
                   </span>
-                ))}
-              </Motion.div>
+                </div>
+              ))}
             </div>
-          </div>
+          </Motion.div>
+
+          <Motion.div
+            {...fadeUp(0.38)}
+            className="mx-auto flex w-full max-w-[430px] flex-col items-center gap-4 lg:mx-0 lg:col-start-3 lg:row-start-1 lg:items-end lg:text-right"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-ink shadow-soft sm:text-[10px]">
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              <LangSwap as="span" className="inline-block">
+                {t.hero.availability}
+              </LangSwap>
+            </span>
+
+            <div className="flex flex-wrap justify-center gap-2 lg:justify-end">
+              {t.toolkit.chips.slice(0, 4).map((chip, index) => (
+                <span
+                  key={chip}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-left text-xs font-semibold ${
+                    index === 1
+                      ? 'bg-accent text-accent-ink shadow-red'
+                      : index === 0 || index === 3
+                        ? 'bg-ink text-paper'
+                        : 'border border-ink/15 bg-white text-ink'
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                      index === 1 ? 'bg-accent-ink' : 'bg-accent'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <LangSwap as="span" className="inline-block">
+                    {chip}
+                  </LangSwap>
+                </span>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              {shared.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
+                  rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white font-mono text-[9px] font-semibold text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                >
+                  {socialMarks[social.label] ?? social.label.slice(0, 2).toUpperCase()}
+                </a>
+              ))}
+            </div>
+          </Motion.div>
         </div>
 
         <Motion.div
           {...fadeUp(0.52)}
-          className="relative z-10 mt-6 flex items-center justify-between gap-5 border-t border-rule pt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+          className="relative z-10 mt-5 flex items-center justify-between gap-5 border-t border-rule pt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
         >
           <LangSwap as="span" className="text-ink">
             {t.hero.index}

@@ -36,7 +36,7 @@ export const id = {
     line1: 'Forward Deployed',
     line2: 'Engineer.',
     role: 'Forward Deployed Engineer',
-    backName: 'Aidul',
+    location: 'Barito Kuala, Indonesia',
     portraitAlt: 'Aidul Akbari senyum pakai kemeja putih',
     intro:
       'Aku ngubah masalah nyata jadi produk web yang beneran kepake: sistem booking, pemilu kampus, pembayaran, lapor banjir. Aku juga Head of Product & Technology di EV Lentera dan founder Shift Digital Indonesia.',
@@ -49,6 +49,8 @@ export const id = {
   about: {
     index: '01',
     label: 'Tentang aku',
+    titleTop: 'Siapa',
+    titleAccent: 'Aidul?',
     portraitAlt: 'Aidul Akbari di Shift Digital',
     posterLine: 'bikin / rilis / ulangi.',
     lead: [
@@ -70,6 +72,8 @@ export const id = {
   work: {
     index: '02',
     label: 'Proyek terpilih',
+    titleTop: '80+ karya',
+    titleAccent: 'jadi.',
     shipped: '80+ karya udah rilis',
     more: 'Lihat semua di GitHub',
     scrollHint: 'Terus scroll, masih ada proyek lain',
@@ -171,10 +175,29 @@ export const id = {
     whatsappText: 'Halo Aidul, aku ada ide proyek nih. Mau diskusi.',
     elsewhere: 'Cari aku di',
     timezone: 'WITA (UTC+8)',
+    locationLabel: 'Lokasi',
+    emailCardLabel: 'Email',
+    whatsappCardLabel: 'WhatsApp',
+    formTitle: 'Kirim brief singkat',
+    formName: 'Nama kamu',
+    formEmail: 'Alamat email',
+    formMessage: 'Mau bikin apa?',
+    formNamePlaceholder: 'Nama kamu atau bisnismu',
+    formEmailPlaceholder: 'kamu@domain.com',
+    formMessagePlaceholder: 'Ceritain masalahnya, impiannya, atau dua-duanya.',
+    formSend: 'Kirim pesan',
+    formSubject: 'Ide proyek dari',
+    formHint: 'Buka aplikasi email kamu dengan semua isian sudah siap.',
+  },
+  marquee: {
+    hero: ['Forward Deployed', 'Produk Web', 'Strategi Produk', 'Civic Tech', 'Tools AI'],
+    contact: ['Punya ide?', 'Ayo bikin', 'Web App', 'Tech Kampus', 'Ekosistem EV'],
   },
   footer: {
     note: 'Forward Deployed Engineer dan founder asal Barito Kuala, Kalimantan Selatan. Bikin web yang beneran jalan.',
     rights: 'Hak cipta dilindungi.',
     builtWith: 'Dibangun pakai React, GSAP & perhatian detail yang agak berlebihan.',
+    exploreLabel: 'Jelajahi',
+    contactLabel: 'Kontak',
   },
 };

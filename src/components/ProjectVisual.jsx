@@ -5,12 +5,12 @@ const bars = [34, 58, 26, 72, 46, 88, 62, 40, 76, 54, 30, 68, 48, 84, 56, 38];
 
 function BrowserFrame({ project }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/20 bg-ink shadow-card">
-      <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
+    <div className="overflow-hidden rounded-[1.25rem] border border-rule/70 bg-white shadow-soft">
+      <div className="flex items-center gap-1.5 border-b border-rule/70 bg-panel/40 px-4 py-2.5">
         <span className="h-2 w-2 rounded-full bg-accent" />
-        <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-        <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-        <span className="ml-2 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-white/50">
+        <span className="h-2 w-2 rounded-full bg-ink/25" />
+        <span className="h-2 w-2 rounded-full bg-ink/15" />
+        <span className="ml-2 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-mute">
           {project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
         </span>
       </div>
@@ -28,9 +28,9 @@ function BrowserFrame({ project }) {
 
 function CriscapMock() {
   return (
-    <div className="rounded-2xl bg-[#151413] p-5 text-white shadow-card md:p-6">
+    <div className="rounded-[1.25rem] bg-ink p-5 text-white shadow-soft md:p-6">
       <div className="flex items-center justify-between">
-        <span className="font-display text-2xl uppercase tracking-wide">Criscap</span>
+        <span className="font-display text-2xl font-semibold uppercase tracking-wide">Criscap</span>
         <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60">
           AI Audio
         </span>
@@ -67,31 +67,33 @@ function CareerBridgeMock() {
   ];
 
   return (
-    <div className="rounded-2xl bg-[#F7F2E8] p-5 text-[#141413] shadow-card md:p-6">
+    <div className="rounded-[1.25rem] border border-rule/70 bg-white p-5 text-ink shadow-soft md:p-6">
       <div className="flex items-center justify-between">
-        <span className="font-display text-2xl uppercase leading-none tracking-wide">
+        <span className="font-display text-2xl font-semibold uppercase leading-none tracking-wide">
           Career<span className="text-accent">Bridge</span>
         </span>
-        <span className="rounded-full bg-[#141413] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#F7F2E8]">
+        <span className="rounded-full bg-ink px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-paper">
           Polhas
         </span>
       </div>
       <div className="mt-5 space-y-3">
         {rows.map((row) => (
-          <div key={row.label} className="rounded-xl border border-black/10 bg-white/70 px-4 py-3">
+          <div key={row.label} className="rounded-xl border border-rule/70 bg-panel/40 px-4 py-3">
             <div className="flex items-center justify-between text-[11px] font-semibold">
               <span>{row.label}</span>
               <span className="text-accent">{row.value}</span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-black/10">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
               <div className="h-full rounded-full bg-accent" style={{ width: row.value }} />
             </div>
           </div>
         ))}
       </div>
       <div className="mt-4 flex gap-2">
-        <span className="rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-semibold text-white">Roadmap</span>
-        <span className="rounded-full border border-black/15 px-3.5 py-1.5 text-[11px]">Internships</span>
+        <span className="rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-semibold text-accent-ink">
+          Roadmap
+        </span>
+        <span className="rounded-full border border-ink/15 px-3.5 py-1.5 text-[11px]">Internships</span>
       </div>
     </div>
   );
@@ -101,12 +103,15 @@ export default function ProjectVisual({ project, label = '' }) {
   const { t } = useSite();
 
   return (
-    <div className="relative rounded-[2rem] bg-accent p-3.5 shadow-red md:p-5">
-      <div className="mb-3 flex items-center justify-between px-1 font-mono text-[9px] uppercase tracking-[0.16em] text-accent-ink/85">
-        <LangSwap as="span" className="inline-block">
-          {label || `${t.work.filters[project.category]} · ${project.year}`}
+    <div className="relative overflow-hidden rounded-[1.75rem] border border-rule/70 bg-panel/60 p-3 md:p-4">
+      <div className="mb-3 flex items-center justify-between gap-2 px-1 font-mono text-[9px] uppercase tracking-[0.14em] text-mute">
+        <LangSwap as="span" className="inline-flex min-w-0 items-center gap-2 text-ink">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          <span className="truncate">
+            {label || `${t.work.filters[project.category]} · ${project.year}`}
+          </span>
         </LangSwap>
-        <span>{project.number}</span>
+        <span className="shrink-0 rounded-full bg-white px-2 py-1">{project.number}</span>
       </div>
       {project.image ? (
         <BrowserFrame project={project} />

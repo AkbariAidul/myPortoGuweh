@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --c-base: 244 240 232;
-  --c-raise: 235 229 218;
-  --c-ink: 20 20 19;
-  --c-mute: 110 106 97;
-  --c-rule: 216 209 195;
-  --c-accent: 229 37 28;
-  --c-accent-ink: 255 247 240;
+  --c-base: 250 248 244;
+  --c-raise: 242 238 231;
+  --c-ink: 17 17 16;
+  --c-mute: 105 101 94;
+  --c-rule: 227 221 211;
+  --c-accent: 240 78 35;
+  --c-accent-ink: 255 249 243;
   color-scheme: light;
 }
 
@@ -92,18 +92,28 @@
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 72%,
-      rgb(0 0 0 / 0.86) 80%,
-      rgb(0 0 0 / 0.5) 90%,
+      #000 70%,
+      rgb(0 0 0 / 0.88) 80%,
+      rgb(0 0 0 / 0.48) 90%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 72%,
-      rgb(0 0 0 / 0.86) 80%,
-      rgb(0 0 0 / 0.5) 90%,
+      #000 70%,
+      rgb(0 0 0 / 0.88) 80%,
+      rgb(0 0 0 / 0.48) 90%,
       transparent 100%
+    );
+  }
+
+  .hero-arch {
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--c-accent)) 0%,
+      rgb(var(--c-accent)) 58%,
+      rgb(var(--c-accent) / 0.82) 78%,
+      rgb(var(--c-accent) / 0) 100%
     );
   }
 
