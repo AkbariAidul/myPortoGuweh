@@ -71,9 +71,10 @@ export default function Hero({ ready }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            <span className="text-ink">{t.hero.role}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t.hero.location}</span>
+            <span>
+              <span className="text-ink">{t.hero.basedIn}</span>{' '}
+              <span>{t.hero.location}</span>
+            </span>
           </LangSwap>
         </Motion.div>
 
@@ -181,7 +182,7 @@ export default function Hero({ ready }) {
             </span>
 
             <div className="flex flex-wrap justify-center gap-2 lg:justify-end">
-              {t.toolkit.chips.slice(0, 4).map((chip, index) => (
+              {t.hero.chips.map((chip, index) => (
                 <span
                   key={chip}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-left text-xs font-semibold ${

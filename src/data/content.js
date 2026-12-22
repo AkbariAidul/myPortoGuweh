@@ -26,229 +26,308 @@ export const shared = {
 
 export const projects = [
   {
-    id: 'kosthub',
+    id: 'ev-lentera',
     number: '01',
-    category: 'web',
+    category: 'platform',
     year: '2026',
-    title: 'KostHub',
-    tech: ['Laravel 11', 'Filament', 'Midtrans', 'Twilio', 'MySQL'],
-    image: '/images/projects/kosthub.webp',
-    links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/KostHub' }],
+    title: 'EV Lentera',
+    tech: ['Laravel 13', 'Next.js 16', 'TypeScript', 'Reverb', 'MySQL', 'Redis', 'Google Maps'],
+    image: '/images/projects/ev-lentera.webp',
+    links: [{ label: 'Website', href: 'https://evlentera.com/' }],
     text: {
       en: {
-        subtitle: 'Book a kos like it’s a hotel',
+        subtitle: 'EV service on demand, straight to your door',
         description:
-          'Find a boarding house, pick your room, and pay online without awkward house visits.',
+          'Home service platform for motor and electric bikes, connecting customers with vetted partners and mechanics.',
         longDescription:
-          'KostHub turns boarding-house hunting into a smooth online flow. Tenants browse by city, pick a room, and pay right away. Owners manage listings, rooms, and bookings from a Filament admin panel, while Twilio WhatsApp updates keep tenants in the loop.',
+          'EV Lentera brings motor and electric bike service to your doorstep in Banjarmasin. Customers book home service, partners and mechanics manage jobs through role-based dashboards, and realtime updates keep everyone in sync. There is also a community feed, news, training modules, and downloadable PDF certificates.',
         highlights: [
-          'Search across cities with category filters and dynamic room picking.',
-          'Midtrans checkout for online booking payments.',
-          'Twilio WhatsApp notifications for real-time booking updates.',
-          'Filament admin panel to manage properties, rooms, and reservations.',
+          'Multi-role flow for customers, partners, mechanics, and owners.',
+          'Google OAuth and Sanctum auth with realtime order updates via Laravel Reverb.',
+          'Google Maps routing and geocoding for home-service coverage.',
+          'Community posts, news, training, fuzzy search, and PDF certificates.',
         ],
       },
       id: {
-        subtitle: 'Booking kos semudah pesan hotel',
+        subtitle: 'Servis EV panggilan, langsung ke rumah',
         description:
-          'Cari rumah kos, pilih kamar, dan bayar online tanpa perlu bolak-balik survei lokasi.',
+          'Platform home service untuk motor dan sepeda listrik yang nyambungin pelanggan ke mitra dan mekanik terverifikasi.',
         longDescription:
-          'KostHub bikin nyari rumah kos jadi alur online yang gampang. Penyewa bisa telusuri kos per kota, pilih kamar, lalu langsung bayar. Pemilik mengelola listing, kamar, dan booking lewat panel admin Filament, sementara notifikasi WhatsApp dari Twilio bikin penyewa selalu update.',
+          'EV Lentera bawa servis motor dan sepeda listrik langsung ke rumah warga Banjarmasin. Pelanggan pesan layanan home service, mitra dan mekanik kelola order lewat dashboard berbasis role, dan update real time bikin semua sinkron. Ada juga feed komunitas, berita, modul pelatihan, sampai sertifikat PDF yang bisa diunduh.',
         highlights: [
-          'Pencarian multi-kota dengan filter kategori dan pilih kamar dinamis.',
-          'Checkout Midtrans untuk pembayaran booking online.',
-          'Notifikasi WhatsApp via Twilio untuk update status booking real time.',
-          'Panel admin Filament untuk mengelola properti, kamar, dan reservasi.',
+          'Alur multi-role untuk pelanggan, mitra, mekanik, dan owner.',
+          'Login Google OAuth dan Sanctum, update order real time lewat Laravel Reverb.',
+          'Routing dan geocoding Google Maps buat area layanan panggilan.',
+          'Feed komunitas, berita, pelatihan, fuzzy search, dan sertifikat PDF.',
         ],
       },
     },
   },
   {
-    id: 'kpum',
+    id: 'sid-karang-bunga',
     number: '02',
-    category: 'platform',
-    year: '2026',
-    title: 'E-Voting KPUM',
-    tech: ['Next.js 14', 'Supabase', 'TypeScript', 'Recharts', 'ExcelJS'],
-    image: '/images/projects/kpum.webp',
-    links: [],
-    text: {
-      en: {
-        subtitle: 'Politeknik Hasnur 2026 · e-voting',
-        description:
-          'Kiosk-style e-voting with student ID + one-time token, so nobody votes twice.',
-        longDescription:
-          'A campus election platform built for trust and big turnout. Voters check in with their NIM and a one-time token in kiosk mode. The committee watches a live count dashboard and exports the analytics for reporting.',
-        highlights: [
-          'Kiosk voting flow with NIM and unique token checks.',
-          'Real-time live count dashboard powered by Recharts.',
-          'Excel export for election reporting.',
-          'Built with Next.js 14, Supabase, TypeScript, and Tailwind CSS.',
-        ],
-      },
-      id: {
-        subtitle: 'Politeknik Hasnur 2026 · e-voting',
-        description:
-          'E-voting ala kiosk pakai NIM + token sekali pakai, jadi nggak ada yang bisa nyoblos dua kali.',
-        longDescription:
-          'Platform pemilu kampus yang dirancang buat dipercaya dan siap partisipasi besar. Pemilih check-in pakai NIM dan token sekali pakai di kiosk mode. Panitia memantau dashboard hitung cepat real time dan mengekspor datanya buat laporan.',
-        highlights: [
-          'Alur voting kiosk mode dengan verifikasi NIM dan token unik.',
-          'Dashboard hitung cepat real time dengan visualisasi Recharts.',
-          'Ekspor data analitik ke Excel untuk laporan pemilu.',
-          'Dibangun dengan Next.js 14, Supabase, TypeScript, dan Tailwind CSS.',
-        ],
-      },
-    },
-  },
-  {
-    id: 'simbala',
-    number: '03',
     category: 'civic',
-    year: '2025',
-    title: 'SIMBALA',
-    tech: ['Next.js 14', 'React 18', 'Tailwind CSS', 'Maps API'],
-    image: '/images/projects/simbala.webp',
-    links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/SIMBALA' }],
-    text: {
-      en: {
-        subtitle: 'Flood reporting that actually helps',
-        description:
-          'A social-impact platform that lets Barito Kuala residents report flood risks fast and accurately.',
-        longDescription:
-          'SIMBALA is a flood mitigation project built with a 5-person team for the Barito Kuala regional innovation competition. Residents report flood conditions in seconds, and local stakeholders get a clearer map-based view of risk areas.',
-        highlights: [
-          'Top 10 finalist, Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
-          'Map-based flood risk reporting for residents.',
-          'Collaborative research, design, and build in a 5-person team.',
-          'Built with Next.js, React, Tailwind CSS, and Maps API.',
-        ],
-      },
-      id: {
-        subtitle: 'Lapor banjir yang beneran berguna',
-        description:
-          'Platform berdampak sosial yang bantu warga Barito Kuala lapor risiko banjir dengan cepat dan akurat.',
-        longDescription:
-          'SIMBALA adalah inisiatif mitigasi banjir yang dibangun bareng tim 5 orang untuk Lomba Inovasi Daerah Barito Kuala. Warga bisa lapor kondisi banjir dalam hitungan detik, sementara pemangku kepentingan lokal dapat gambaran area rawan yang lebih jelas lewat peta.',
-        highlights: [
-          'Top 10 finalis, Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
-          'Pelaporan risiko banjir berbasis peta untuk warga.',
-          'Riset produk, desain, dan pengembangan kolaboratif bareng tim 5 orang.',
-          'Dibangun dengan Next.js, React, Tailwind CSS, dan Maps API.',
-        ],
-      },
-    },
-  },
-  {
-    id: 'ulumul',
-    number: '04',
-    category: 'platform',
-    year: '2025',
-    title: "Ma'had Islam Ulumul Qur'an",
-    tech: ['Laravel 11', 'Vue.js', 'Tailwind CSS', 'MySQL'],
-    image: '/images/projects/ulumul.webp',
+    year: '2026',
+    title: 'SID Karang Bunga',
+    tech: ['Laravel 12', 'Vue 3', 'Inertia', 'Tailwind CSS', 'MySQL', 'Reverb'],
+    image: '/images/projects/sid-karang-bunga.webp',
     links: [],
     text: {
       en: {
-        subtitle: 'Pesantren ops, all in one place',
+        subtitle: 'Smart village, minus the paper chase',
         description:
-          'One integrated system for online admissions, santri records, and an LMS, built with Domain-Driven Design.',
+          'Village information system for Karang Bunga: online letters, APBDes transparency, Bansos tracking, and a UMKM catalog.',
         longDescription:
-          'A full digital backbone for a modern pesantren: online PPDB admissions, santri data, and an LMS in one place. Service-layer patterns and Domain-Driven Design keep complex academic workflows easy to maintain.',
+          'Built as a final project for D3 Informatics Engineering, SID Karang Bunga digitizes how Desa Karang Bunga serves residents. Villagers request SKTM, SKCK, or SKU letters online and track status, while the village team verifies requests and auto-generates numbered PDFs. It also opens up APBDes budgets, Bansos distribution, news, galleries, and 20 RT worth of UMKM and Koperasi Merah Putih catalogs.',
         highlights: [
-          'Online PPDB admissions flow and santri data management.',
-          'Learning management system for classes and materials.',
-          '40+ composite indexes for faster database queries.',
-          'Service Layer Pattern and Domain-Driven Design for maintainable code.',
+          'Online letter requests for SKTM, SKCK, and SKU with PDF generation and status tracking.',
+          'APBDes income and spending transparency plus Bansos distribution tracking.',
+          'UMKM mapping across 20 RT and a Koperasi Merah Putih catalog.',
+          'Resident data for 1,800 people across 700 households, Excel import/export, and Spatie RBAC.',
         ],
       },
       id: {
-        subtitle: 'Operasional pesantren, satu tempat',
+        subtitle: 'Desa pintar, tanpa antre surat',
         description:
-          'Sistem terpadu untuk PPDB online, data santri, dan LMS, dibangun pakai Domain-Driven Design.',
+          'Sistem informasi desa Karang Bunga: surat online, transparansi APBDes, pelacakan Bansos, dan katalog UMKM.',
         longDescription:
-          'Tulang punggung digital buat pesantren modern: PPDB online, data santri, dan LMS dalam satu sistem. Service Layer Pattern dan Domain-Driven Design bikin alur akademik yang kompleks tetap gampang dirawat.',
+          'Dibangun sebagai tugas akhir D3 Teknik Informatika, SID Karang Bunga mendigitalkan layanan Desa Karang Bunga. Warga ajukan surat SKTM, SKCK, atau SKU secara online dan pantau statusnya, sementara perangkat desa verifikasi permohonan dan generate PDF bernomor otomatis. Sistem ini juga buka data APBDes, penyaluran Bansos, berita, galeri, sampai katalog UMKM dan Koperasi Merah Putih di 20 RT.',
         highlights: [
-          'Alur PPDB online dan manajemen data santri.',
-          'Learning management system untuk kelas dan materi.',
-          '40+ composite index untuk query database lebih cepat.',
-          'Service Layer Pattern dan Domain-Driven Design biar kode gampang dirawat.',
+          'Pengajuan surat SKTM, SKCK, dan SKU online dengan PDF otomatis dan tracking status.',
+          'Transparansi pendapatan dan belanja APBDes serta pelacakan penyaluran Bansos.',
+          'Pemetaan UMKM di 20 RT dan katalog Koperasi Merah Putih.',
+          'Data kependudukan 1.800 jiwa dan 700 KK, import/export Excel, serta RBAC Spatie.',
         ],
       },
     },
   },
   {
-    id: 'criscap',
-    number: '05',
-    category: 'ai',
+    id: 'sim-pkl',
+    number: '03',
+    category: 'platform',
     year: '2026',
-    title: 'Criscap',
-    tech: ['Next.js', 'TypeScript', 'Go', 'AI / Audio'],
-    image: null,
-    links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/Criscap' }],
+    title: 'SIM PKL',
+    tech: ['Laravel 11', 'Blade', 'Tailwind CSS', 'MySQL', 'Spatie', 'DomPDF'],
+    image: '/images/projects/sim-pkl.webp',
+    links: [],
     text: {
       en: {
-        subtitle: 'Clean audio + subtitles, minus the headache',
+        subtitle: 'E-PKL SMKN 1 Marabahan · six-month flow',
         description:
-          'An AI-powered web app that strips audio noise and generates accurate subtitles in one flow.',
+          'Web system that keeps a six-month internship program organized, from plotting to final report.',
         longDescription:
-          'Criscap turns raw recordings into publish-ready media. It removes background noise and auto-generates subtitles with solid timing, pairing a Next.js frontend with a Go backend for audio processing.',
+          'SIM PKL digitizes the whole PKL journey for SMKN 1 Marabahan: preparation, industry plotting, daily attendance and journals, chapter-by-chapter report guidance, three monitoring visits, and evaluation. Five roles keep every party on track, while automatic reminders and account locks push students to finish pending work.',
         highlights: [
-          'Audio denoising pipeline for noisy recordings.',
-          'Automatic subtitle generation with accurate timing.',
-          'Next.js + TypeScript frontend and Go backend.',
-          'One fast, focused editing flow.',
+          'Five RBAC roles: super admin, department admin, advisor teacher, industry mentor, and student.',
+          'Server-timestamped attendance and daily journals validated by industry mentors.',
+          'Chapter-by-chapter report upload with sequential ACC or revision gating.',
+          'Automatic reminders, auto-lock for incomplete activity, unlock requests, and official reports.',
         ],
       },
       id: {
-        subtitle: 'Audio bersih + subtitle, tanpa ribet',
+        subtitle: 'E-PKL SMKN 1 Marabahan · alur enam bulan',
         description:
-          'Web app berbasis AI yang bersihin noise audio dan bikin subtitle akurat dalam satu alur.',
+          'Sistem web yang bikin program PKL enam bulan rapi, dari plotting sampai laporan akhir.',
         longDescription:
-          'Criscap ngubah rekaman mentah jadi media siap terbit. Noise latar dibersihin dan subtitle akurat dibuat otomatis, memadukan frontend Next.js dengan backend Go untuk pemrosesan audio.',
+          'SIM PKL mendigitalkan seluruh alur PKL buat SMKN 1 Marabahan: persiapan, plotting tempat magang, presensi dan jurnal harian, bimbingan laporan per bab, monitoring tiga kali, sampai evaluasi. Lima role bikin semua pihak tahu tugasnya, sementara reminder otomatis dan auto-lock dorong siswa menuntaskan yang belum selesai.',
         highlights: [
-          'Pipeline denoising audio untuk rekaman bising.',
-          'Pembuatan subtitle otomatis dengan timing akurat.',
-          'Frontend Next.js + TypeScript dan backend Go.',
-          'Satu alur editing yang cepat dan fokus.',
+          'Lima role RBAC: super admin, admin jurusan, guru pembimbing, instruktur PKL, dan siswa.',
+          'Presensi dan jurnal harian bertimestamp server yang divalidasi instruktur.',
+          'Upload laporan per bab dengan ACC atau revisi berurutan.',
+          'Reminder otomatis, auto-lock aktivitas belum lengkap, permohonan buka kunci, dan laporan resmi.',
         ],
       },
     },
   },
   {
-    id: 'careerbridge',
-    number: '06',
+    id: 'masboy-pos',
+    number: '04',
     category: 'web',
     year: '2026',
-    title: 'Polhas CareerBridge',
-    tech: ['JavaScript', 'Web App'],
-    image: null,
-    links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/polhas-career-bridge' }],
+    title: 'MasBoy POS',
+    tech: ['Laravel 13', 'Livewire 4', 'Tailwind CSS 4', 'MySQL', 'Spatie', 'DomPDF'],
+    image: '/images/projects/masboy-pos.webp',
+    links: [],
     text: {
       en: {
-        subtitle: 'Career prep for Politeknik Hasnur students',
+        subtitle: 'Kasir and order manager for Lalapan Mas Boy',
         description:
-          'Skill roadmaps, portfolio scorecards, and internship listings, all in one spot for Hasnur students.',
+          'POS for Warung Makan Lalapan Mas Boy: cashier orders, payments, stock alerts, and sales reports.',
         longDescription:
-          'CareerBridge helps Politeknik Hasnur students see what employers expect and where they stand. They follow skill roadmaps, score their portfolio against role requirements, and browse curated internship listings.',
+          'MasBoy POS helps a Banjarmasin lalapan warung run both front counter and back office. Cashiers process orders, calculate change, and track order timers, while owners manage menu, ingredients, cashier accounts, and transactions. Stock updates happen in real time with low-stock alerts, and reports export to Excel or PDF.',
         highlights: [
-          'Skill roadmaps mapped to real job requirements.',
-          'Portfolio scorecards that show gaps before applying.',
-          'Internship listings curated for Hasnur students.',
-          'Lightweight JavaScript web app.',
+          'Owner dashboard with daily and monthly revenue, queue summary, and critical ingredient alerts.',
+          'Cashier flow for orders, payments, change calculation, and printable receipts.',
+          'Menu, category, ingredient stock, and cashier account management with low-stock notifications.',
+          'Sales history with Excel and PDF report exports.',
         ],
       },
       id: {
-        subtitle: 'Persiapan karier untuk mahasiswa Politeknik Hasnur',
+        subtitle: 'Kasir dan manajemen pesanan Lalapan Mas Boy',
         description:
-          'Roadmap skill, skor portofolio, dan daftar magang, semua ada di satu tempat buat mahasiswa Hasnur.',
+          'POS buat Warung Makan Lalapan Mas Boy: pesanan kasir, pembayaran, stok, dan laporan penjualan.',
         longDescription:
-          'CareerBridge bantu mahasiswa Politeknik Hasnur lihat ekspektasi industri dan posisi mereka sekarang. Mahasiswa bisa ikut roadmap skill, nilai portofolio sesuai syarat posisi, dan lihat daftar magang yang dikurasi.',
+          'MasBoy POS bantu warung lalapan di Banjarmasin jalanin kasir dan back office sekaligus. Kasir proses pesanan, hitung kembalian, dan pantau timer status order, sementara owner kelola menu, bahan baku, akun kasir, dan riwayat transaksi. Stok terupdate real time dengan peringatan bahan kritis, dan laporan bisa diekspor ke Excel atau PDF.',
         highlights: [
-          'Roadmap skill yang dipetakan ke kebutuhan kerja nyata.',
-          'Skor portofolio buat lihat celah sebelum melamar.',
-          'Daftar magang yang dikurasi untuk mahasiswa Hasnur.',
-          'Web app JavaScript yang ringan.',
+          'Dashboard owner dengan pendapatan harian dan bulanan, ringkasan antrean, dan peringatan bahan kritis.',
+          'Alur kasir untuk pesanan, pembayaran, hitung kembalian, dan struk cetak.',
+          'Kelola menu, kategori, stok bahan, dan akun kasir dengan notifikasi stok menipis.',
+          'Riwayat transaksi dengan ekspor laporan Excel dan PDF.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'mahad-ulumul-quran',
+    number: '05',
+    category: 'platform',
+    year: '2026',
+    title: "Ma'had Islam Ulumul Qur'an",
+    tech: ['Laravel 11', 'Vue 3', 'Inertia', 'Tailwind CSS', 'MySQL', 'Reverb'],
+    image: '/images/projects/mahad-ulumul-quran.webp',
+    links: [],
+    text: {
+      en: {
+        subtitle: 'Public site, PPDB, CMS, and donations',
+        description:
+          "Management system for Ma'had Islam Ulumul Qur'an: public profile, online admissions, CMS, santri data, and donations.",
+        longDescription:
+          "A full information system for Ma'had Islam Ulumul Qur'an in Barito Kuala, bringing the public profile, admissions, records, and donations into one place. The public site shares programs, facilities, news, galleries, and testimonials, while PPDB runs online with applicant tracking. Admins manage santri and alumni data, donations, analytics, and visitor tracking from one dashboard. Donation and PPDB domains use Domain-Driven Design with policies and service layers.",
+        highlights: [
+          'Public pesantren website with profile, programs, facilities, news, gallery, and testimonials.',
+          'Online PPDB admissions flow with applicant tracking.',
+          'CMS for news, galleries, testimonials, and content updates.',
+          'Santri and alumni data management, online donations, and visitor analytics.',
+        ],
+      },
+      id: {
+        subtitle: 'Website publik, PPDB, CMS, dan donasi',
+        description:
+          "Sistem informasi Ma'had Islam Ulumul Qur'an: profil publik, PPDB online, CMS, data santri, dan donasi.",
+        longDescription:
+          "Sistem informasi lengkap buat Ma'had Islam Ulumul Qur'an di Barito Kuala, menyatukan profil publik, PPDB, data santri, dan donasi dalam satu tempat. Website publik menampilkan profil, program, fasilitas, berita, galeri, dan testimoni, sementara PPDB jalan online dengan fitur tracking. Admin mengelola data santri dan alumni, donasi, analytics, sampai visitor tracking dari satu dashboard. Domain donasi dan PPDB pakai Domain-Driven Design dengan policy dan service layer.",
+        highlights: [
+          'Website publik pesantren dengan profil, program, fasilitas, berita, galeri, dan testimoni.',
+          'Alur PPDB online dengan tracking pendaftar.',
+          'CMS untuk berita, galeri, testimoni, dan update konten.',
+          'Manajemen data santri dan alumni, donasi online, plus analitik pengunjung.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'konek-pos',
+    number: '06',
+    category: 'platform',
+    year: '2026',
+    title: 'KONEK POS',
+    tech: ['Expo', 'React Native', 'React 19', 'Vite', 'Node.js', 'MySQL'],
+    image: '/images/projects/konek-pos.webp',
+    links: [],
+    text: {
+      en: {
+        subtitle: 'Multi-outlet POS for Koperasi KONEK',
+        description:
+          'Offline-first cashier app plus an owner dashboard for multi-outlet stock, transactions, and reports.',
+        longDescription:
+          'KONEK POS splits work between two interfaces: an Expo and React Native mobile app for cashiers, and a Vite React web dashboard for owners and masters. Cashiers can keep selling offline with local SQLite, while the dashboard handles monitoring, products, inventory, branches, users, purchases, stock transfers, stock opname, and reports. A Node.js API ties everything to a MySQL/MariaDB database.',
+        highlights: [
+          'Offline-first cashier mobile app built with Expo, React Native, and expo-sqlite.',
+          'Owner and master web dashboard for monitoring, products, inventory, branches, and users.',
+          'Stock transfers, stock opname, purchases, suppliers, and customer management.',
+          'Sales reports and analytics backed by a Node.js API and MySQL/MariaDB.',
+        ],
+      },
+      id: {
+        subtitle: 'POS multi-outlet buat Koperasi KONEK',
+        description:
+          'Aplikasi kasir offline-first plus dashboard owner buat stok, transaksi, dan laporan multi-outlet.',
+        longDescription:
+          'KONEK POS bagi kerja jadi dua antarmuka: aplikasi mobile Expo dan React Native buat kasir, serta dashboard web Vite React buat owner dan master. Kasir tetap bisa jualan saat internet mati berkat SQLite lokal, sementara dashboard pegang monitoring, produk, inventori, cabang, pengguna, pembelian, transfer stok, stock opname, dan laporan. API Node.js nyambungin semuanya ke database MySQL/MariaDB.',
+        highlights: [
+          'Aplikasi kasir mobile offline-first dengan Expo, React Native, dan expo-sqlite.',
+          'Dashboard web owner dan master buat monitoring, produk, inventori, cabang, dan pengguna.',
+          'Transfer stok, stock opname, pembelian, supplier, dan manajemen pelanggan.',
+          'Laporan penjualan dan analitik lewat API Node.js dan MySQL/MariaDB.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'iot-smart-farming',
+    number: '07',
+    category: 'iot',
+    year: '2026',
+    title: 'IoT Smart Farming',
+    tech: ['Flutter', 'Riverpod', 'Firebase', 'MQTT', 'ESP32', 'DHT22'],
+    image: '/images/projects/iot-smart-farming.webp',
+    links: [],
+    text: {
+      en: {
+        subtitle: 'Oyster mushroom monitoring for BUMDes Bina Bakti',
+        description:
+          'ESP32 and Flutter system that watches temperature, humidity, and waters oyster mushrooms automatically.',
+        longDescription:
+          'Built for BUMDes Bina Bakti in Desa Danda Jaya, this IoT setup keeps a mushroom kumbung stable without round-the-clock manual checks. An ESP32 with a DHT22 sensor reads temperature and humidity every 15 seconds, sends data over MQTT to Firebase Realtime Database, and triggers a relay plus water pump when temperature climbs above 30°C or humidity drops below 80%. The Flutter app shows live readings, pump status, automatic or manual mode, history charts, and report exports.',
+        highlights: [
+          'ESP32 and DHT22 firmware reading temperature and humidity every 15 seconds.',
+          'Automatic watering via relay and pump when thresholds leave the ideal range.',
+          'MQTT to Firebase Realtime Database pipeline with online status monitoring.',
+          'Flutter and Riverpod app with live cards, mode toggle, manual pump control, history chart, and report export.',
+        ],
+      },
+      id: {
+        subtitle: 'Monitoring jamur tiram buat BUMDes Bina Bakti',
+        description:
+          'Sistem ESP32 dan Flutter yang memantau suhu, kelembaban, dan menyiram jamur tiram otomatis.',
+        longDescription:
+          'Dibangun buat BUMDes Bina Bakti di Desa Danda Jaya, sistem IoT ini menjaga kumbung jamur tetap stabil tanpa harus dicek manual terus-terusan. ESP32 dengan sensor DHT22 membaca suhu dan kelembaban tiap 15 detik, mengirim data lewat MQTT ke Firebase Realtime Database, lalu menyalakan relay dan pompa air saat suhu naik di atas 30°C atau kelembaban turun di bawah 80%. Aplikasi Flutter menampilkan data live, status pompa, mode otomatis atau manual, grafik riwayat, dan ekspor laporan.',
+        highlights: [
+          'Firmware ESP32 dan DHT22 membaca suhu dan kelembaban tiap 15 detik.',
+          'Penyiraman otomatis lewat relay dan pompa saat kondisi keluar dari ambang ideal.',
+          'Pipeline MQTT ke Firebase Realtime Database dengan status online.',
+          'Aplikasi Flutter dan Riverpod dengan kartu live, toggle mode, kontrol pompa manual, grafik riwayat, dan ekspor laporan.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'dana-usaha-hmti',
+    number: '08',
+    category: 'web',
+    year: '2026',
+    title: 'Dana Usaha HMTI',
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Supabase', 'Tailwind CSS 4', 'WhatsApp API'],
+    image: '/images/projects/dana-usaha-hmti.webp',
+    links: [
+      { label: 'Website', href: 'https://danus-in4days.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/AkbariAidul/dana-usaha-diesnatalis-hmti' },
+    ],
+    text: {
+      en: {
+        subtitle: 'In4Days XI · tenant, tickets, and merch',
+        description:
+          'Event commerce system for In4Days XI: tenant booths, tickets, merchandise pre-orders, combo packs, and QR check-in.',
+        longDescription:
+          'Dana Usaha HMTI runs the business side of In4Days XI in one place. Tenants register and pick booths, visitors buy tickets or merchandise pre-orders, and combo packages bundle both into a single payment. Proof uploads are verified from a PIN-gated dashboard, orders are checked in with QR scanning, and reports export to PDF and Excel. Fonnte WhatsApp notifications and Cloudflare Turnstile add updates and bot protection.',
+        highlights: [
+          'Public flows for tenant registration, ticket sales, merchandise pre-order, combo packages, and order tracking.',
+          'Payment proof upload with admin verification, PDF receipts, and Excel reports.',
+          'QR code generation and scanning for fast on-site check-in.',
+          'PIN-gated dashboard per role with WhatsApp notifications via Fonnte and Cloudflare Turnstile.',
+        ],
+      },
+      id: {
+        subtitle: 'In4Days XI · tenant, tiket, dan merch',
+        description:
+          'Sistem event commerce In4Days XI: tenant, tiket, pre-order merch, paket combo, dan QR check-in.',
+        longDescription:
+          'Dana Usaha HMTI mengurus sisi bisnis In4Days XI dalam satu tempat. Tenant daftar dan pilih booth, pengunjung beli tiket atau pre-order merchandise, dan paket combo menggabungkan keduanya dalam satu pembayaran. Bukti bayar diverifikasi dari dashboard ber-PIN, pesanan di-check-in pakai scan QR, dan laporan diekspor ke PDF dan Excel. Notifikasi WhatsApp Fonnte dan Cloudflare Turnstile menambah update otomatis plus proteksi bot.',
+        highlights: [
+          'Alur publik untuk pendaftaran tenant, penjualan tiket, pre-order merch, paket combo, dan lacak pesanan.',
+          'Upload bukti bayar dengan verifikasi admin, struk PDF, dan laporan Excel.',
+          'Generate dan scan QR code buat check-in cepat di lokasi.',
+          'Dashboard ber-PIN per role dengan notifikasi WhatsApp lewat Fonnte dan Cloudflare Turnstile.',
         ],
       },
     },
@@ -277,16 +356,6 @@ export const archive = [
     text: {
       en: 'Personal finance PWA for tracking spending and staying on budget. Installable like a real app.',
       id: 'PWA keuangan pribadi buat lacak pengeluaran dan jaga anggaran. Bisa dipasang kayak aplikasi beneran.',
-    },
-  },
-  {
-    title: 'HMTI In4Days XI',
-    year: '2026',
-    tech: ['Next.js', 'Supabase', 'TypeScript'],
-    links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/dana-usaha-diesnatalis-hmti' }],
-    text: {
-      en: 'Finance, ticketing, and merch system for the HMTI anniversary event.',
-      id: 'Sistem keuangan, tiket, dan merchandise buat acara dies natalis HMTI.',
     },
   },
   {
@@ -364,34 +433,34 @@ export const experience = [
     id: 'shift-digital',
     period: { en: 'Jan 2026 to Present', id: 'Jan 2026 sampai Sekarang' },
     type: { en: 'Current', id: 'Saat ini' },
-    link: 'https://shiftdigitalid.netlify.app',
+    link: 'https://shiftdigitalid.vercel.app',
     photo: shared.photos.shift,
     text: {
       en: {
-        role: 'Founder & Project Manager',
+        role: 'Founder & CEO',
         company: 'Shift Digital Indonesia',
         location: 'Barito Kuala, South Kalimantan',
         description:
-          'Founder of a software house helping local businesses and institutions launch scalable digital products.',
+          'Founder and CEO of a software house helping local businesses and institutions launch scalable digital products.',
         points: [
           'Lead integrated digital solutions for clients with product thinking and agile management.',
           'Run the end-to-end software development lifecycle, from discovery to delivery.',
           'Build a lean team culture around fast execution, quality, and measurable outcomes.',
         ],
-        tags: ['Founder', 'Agile / Scrum', 'Client Delivery'],
+        tags: ['Founder & CEO', 'Agile / Scrum', 'Client Delivery'],
       },
       id: {
-        role: 'Founder & Project Manager',
+        role: 'Founder & CEO',
         company: 'Shift Digital Indonesia',
         location: 'Barito Kuala, Kalimantan Selatan',
         description:
-          'Founder software house yang bantu bisnis dan institusi lokal rilis produk digital yang skalabel.',
+          'Founder dan CEO software house yang bantu bisnis dan institusi lokal rilis produk digital yang skalabel.',
         points: [
           'Memimpin solusi digital terintegrasi untuk klien pakai pendekatan produk dan manajemen agile.',
           'Mengelola siklus pengembangan software dari discovery sampai delivery.',
           'Membangun budaya tim ramping yang fokus ke eksekusi cepat, kualitas, dan hasil terukur.',
         ],
-        tags: ['Founder', 'Agile / Scrum', 'Delivery Klien'],
+        tags: ['Founder & CEO', 'Agile / Scrum', 'Delivery Klien'],
       },
     },
   },

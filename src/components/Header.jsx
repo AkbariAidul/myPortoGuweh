@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion as Motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { shared } from '../data/content';
 import { useSite } from '../context/site';
@@ -50,6 +50,7 @@ function LangToggle({ compact = false }) {
 
 export default function Header({ ready }) {
   const { t } = useSite();
+  const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
   const [scrolled, setScrolled] = useState(false);
@@ -137,7 +138,7 @@ export default function Header({ ready }) {
             </span>
           </button>
 
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
             {t.nav.map((item) => {
               const isActive = active === item.id;
 
@@ -147,19 +148,26 @@ export default function Header({ ready }) {
                   type="button"
                   onClick={() => goTo(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative rounded-full text-xs font-medium transition-all duration-300 ${
-                    scrolled ? 'px-2.5 py-1.5 xl:text-xs' : 'px-2.5 py-2 xl:px-3 xl:text-[13px]'
-                  } ${isActive ? 'text-ink' : 'text-mute hover:text-ink'}`}
+                  className={`relative isolate rounded-full text-xs font-medium transition-colors duration-300 ${
+                    scrolled ? 'px-3 py-1.5 xl:text-xs' : 'px-3 py-2 xl:px-3.5 xl:text-[13px]'
+                  } ${isActive ? 'text-paper' : 'text-mute hover:text-ink'}`}
                 >
-                  <LangSwap as="span" className="inline-block">
-                    {item.label}
-                  </LangSwap>
                   {isActive && (
-                    <span
-                      className="absolute bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-accent"
+                    <Motion.span
+                      layoutId="nav-active-ticket"
                       aria-hidden="true"
+                      className="nav-ticket absolute inset-0 -z-10 rounded-full"
+                      style={{ borderRadius: 999 }}
+                      transition={
+                        reduce
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }
+                      }
                     />
                   )}
+                  <LangSwap as="span" className="relative z-10 inline-block">
+                    {item.label}
+                  </LangSwap>
                 </button>
               );
             })}
