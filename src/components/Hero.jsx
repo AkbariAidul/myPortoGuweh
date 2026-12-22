@@ -131,7 +131,18 @@ export default function Hero({ ready }) {
             className="mx-auto w-full max-w-[430px] lg:mx-0 lg:col-start-1 lg:row-start-1 lg:max-w-[310px] xl:max-w-[340px]"
           >
             <LangSwap as="p" className="text-left text-sm leading-relaxed text-mute md:text-base">
-              {t.hero.intro}
+              {t.hero.intro.map((part, index) =>
+                part.accent ? (
+                  <span
+                    key={index}
+                    className="font-serif text-[1.15em] font-normal italic leading-[0.9] text-accent"
+                  >
+                    {part.text}
+                  </span>
+                ) : (
+                  <span key={index}>{part.text}</span>
+                )
+              )}
             </LangSwap>
 
             <div className="mt-6 flex flex-wrap gap-3">

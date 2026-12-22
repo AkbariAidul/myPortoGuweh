@@ -39,8 +39,13 @@ export const en = {
     basedIn: 'Based in',
     location: 'Barito Kuala, Indonesia',
     portraitAlt: 'Aidul Akbari smiling in a white shirt',
-    intro:
-      "I turn messy real-world problems into web products people actually use: EV service platforms, village systems, POS tools, and IoT dashboards. I'm Head of Product & Technology at EV Lentera and Founder & CEO of Shift Digital Indonesia.",
+    intro: [
+      { text: 'I build digital solutions that turn complex business needs into ' },
+      { text: 'practical, scalable products', accent: true },
+      { text: '. From web application development to product strategy, I ' },
+      { text: 'bridge technology and business', accent: true },
+      { text: ' to create meaningful digital experiences. Currently leading Product & Technology at EV Lentera and building Shift Digital Indonesia.' },
+    ],
     explore: 'See what I built',
     availability: 'Down for select projects',
     index: '01 / 07',
@@ -57,15 +62,16 @@ export const en = {
     portraitAlt: 'Aidul Akbari at Shift Digital',
     posterLine: 'build / launch / repeat.',
     lead: [
-      { text: 'I turn messy real-world problems into ' },
-      { text: 'web systems', accent: true },
-      { text: ' people actually enjoy using, from EV service platforms and village letter systems to ' },
-      { text: 'POS tools', accent: true },
-      { text: ' and ' },
-      { text: 'IoT dashboards.', accent: true },
+      { text: 'I am a technology professional passionate about building ' },
+      { text: 'software solutions and digital products', accent: true },
+      { text: ' that solve real-world problems. My work revolves around ' },
+      { text: 'software engineering, web development', accent: true },
+      { text: ', and turning ideas into functional, user-focused digital experiences.' },
     ],
-    body:
-      'I run Shift Digital Indonesia as Founder & CEO, helping local businesses and institutions launch digital products fast. I also lead product and tech at EV Lentera, building an EV service ecosystem from scratch. My vibe: clean architecture, sharp interfaces, and building stuff that works.',
+    body: [
+      'Beyond engineering, I bring a product-oriented mindset to understanding business needs, shaping digital strategies, and leading technology initiatives. I currently serve as Head of Product & Technology at EV Lentera and Founder of Shift Digital Indonesia.',
+      'I believe great technology is not just about writing code, but about creating solutions that are purposeful, reliable, and built to make a difference.',
+    ],
     badges: [
       'Head of Product & Technology at EV Lentera',
       'Founder & CEO of Shift Digital Indonesia',

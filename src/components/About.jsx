@@ -95,9 +95,15 @@ export default function About() {
             )}
           </LangSwap>
 
-          <LangSwap as="p" className="mt-4 max-w-2xl text-sm leading-relaxed text-mute md:text-base">
-            {t.about.body}
-          </LangSwap>
+          {t.about.body.map((paragraph, index) => (
+            <LangSwap
+              key={index}
+              as="p"
+              className={`${index === 0 ? 'mt-4' : 'mt-3'} max-w-2xl text-sm leading-relaxed text-mute md:text-base`}
+            >
+              {paragraph}
+            </LangSwap>
+          ))}
 
           <Motion.div {...rise} className="mt-5 flex flex-wrap gap-2">
             {t.about.badges.map((badge, index) => (
