@@ -86,39 +86,20 @@ export default function Hero({ ready }) {
               </LangSwap>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[300px] pb-3 sm:max-w-[340px] lg:w-[clamp(290px,27vw,410px)] lg:max-w-none">
+            <div className="relative mx-auto flex h-[50vh] min-h-[360px] w-full max-w-[420px] items-end justify-center lg:h-[min(calc(100vh-12.5rem),780px)] lg:min-h-[480px] lg:w-[clamp(290px,30vw,450px)] lg:max-w-none">
               <div
-                className="pointer-events-none absolute inset-x-4 bottom-0 top-10 z-0 rounded-[3rem] bg-accent/15 blur-3xl"
+                className="pointer-events-none absolute bottom-[8%] left-1/2 z-0 h-[74%] w-[86%] -translate-x-1/2 rounded-full bg-accent/12 blur-3xl"
                 aria-hidden="true"
               />
-              <div
-                className="absolute inset-x-3 bottom-0 top-5 translate-x-3 translate-y-2 rounded-[2.5rem] rounded-t-full bg-ink"
-                aria-hidden="true"
-              />
-              <Motion.div
+              <Motion.img
+                src={shared.photos.portrait}
+                alt={t.hero.portraitAlt}
+                fetchPriority="high"
                 initial={animate ? { opacity: 0, y: 36 } : false}
                 animate={ready ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 overflow-hidden rounded-t-full rounded-b-[2.5rem] border-[5px] border-paper bg-accent shadow-red"
-              >
-                <div className="relative aspect-[4/5]">
-                  <img
-                    src={shared.photos.portrait}
-                    alt={t.hero.portraitAlt}
-                    fetchPriority="high"
-                    className="absolute inset-0 h-full w-full object-cover object-[50%_4%]"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"
-                    aria-hidden="true"
-                  />
-                  <span className="absolute inset-x-0 bottom-5 mx-auto w-max rounded-full bg-ink/85 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper backdrop-blur">
-                    <LangSwap as="span" className="inline-block">
-                      {t.hero.role}
-                    </LangSwap>
-                  </span>
-                </div>
-              </Motion.div>
+                className="hero-blend relative z-10 h-[97%] w-full object-contain object-bottom"
+              />
             </div>
 
             <div className="flex min-w-0 flex-col gap-5 lg:items-end lg:pb-10 lg:text-right">
@@ -148,20 +129,12 @@ export default function Hero({ ready }) {
               </Motion.div>
 
               <Motion.div {...fadeUp(0.44)} className="flex flex-wrap gap-2 lg:justify-end">
-                {t.hero.badges.map((badge, index) => (
+                {t.hero.badges.map((badge) => (
                   <span
-                    key={`${badge.value}-${index}`}
-                    className={`inline-flex items-center gap-3 rounded-2xl border px-4 py-3 ${
-                      index === 0
-                        ? 'border-ink bg-ink text-paper'
-                        : 'border-rule bg-paper/80 text-ink shadow-soft backdrop-blur'
-                    }`}
+                    key={badge.value}
+                    className="inline-flex items-center gap-3 rounded-2xl border border-ink bg-ink px-4 py-3 text-paper"
                   >
-                    <span
-                      className={`font-display text-3xl leading-none ${
-                        index === 0 ? 'text-accent-ink' : 'text-accent'
-                      }`}
-                    >
+                    <span className="font-display text-3xl leading-none text-accent-ink">
                       {badge.value}
                     </span>
                     <LangSwap

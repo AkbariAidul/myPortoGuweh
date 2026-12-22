@@ -34,7 +34,7 @@ export const projects = [
       en: {
         subtitle: 'Book a kos like it’s a hotel',
         description:
-          'Find a boarding house, pick your room, and pay online — no awkward house visits needed.',
+          'Find a boarding house, pick your room, and pay online without awkward house visits.',
         longDescription:
           'KostHub turns boarding-house hunting into a smooth online flow. Tenants browse by city, pick a room, and pay right away. Owners manage listings, rooms, and bookings from a Filament admin panel, while Twilio WhatsApp updates keep tenants in the loop.',
         highlights: [
@@ -47,7 +47,7 @@ export const projects = [
       id: {
         subtitle: 'Booking kos semudah pesan hotel',
         description:
-          'Cari rumah kos, pilih kamar, dan bayar online — tanpa perlu bolak-balik survei lokasi.',
+          'Cari rumah kos, pilih kamar, dan bayar online tanpa perlu bolak-balik survei lokasi.',
         longDescription:
           'KostHub bikin nyari rumah kos jadi alur online yang gampang. Penyewa bisa telusuri kos per kota, pilih kamar, lalu langsung bayar. Pemilik mengelola listing, kamar, dan booking lewat panel admin Filament, sementara notifikasi WhatsApp dari Twilio bikin penyewa selalu update.',
         highlights: [
@@ -114,7 +114,7 @@ export const projects = [
         longDescription:
           'SIMBALA is a flood mitigation project built with a 5-person team for the Barito Kuala regional innovation competition. Residents report flood conditions in seconds, and local stakeholders get a clearer map-based view of risk areas.',
         highlights: [
-          'Top 10 finalist — Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
+          'Top 10 finalist, Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
           'Map-based flood risk reporting for residents.',
           'Collaborative research, design, and build in a 5-person team.',
           'Built with Next.js, React, Tailwind CSS, and Maps API.',
@@ -127,7 +127,7 @@ export const projects = [
         longDescription:
           'SIMBALA adalah inisiatif mitigasi banjir yang dibangun bareng tim 5 orang untuk Lomba Inovasi Daerah Barito Kuala. Warga bisa lapor kondisi banjir dalam hitungan detik, sementara pemangku kepentingan lokal dapat gambaran area rawan yang lebih jelas lewat peta.',
         highlights: [
-          'Top 10 finalis — Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
+          'Top 10 finalis, Lomba Inovasi Daerah Kabupaten Barito Kuala 2025.',
           'Pelaporan risiko banjir berbasis peta untuk warga.',
           'Riset produk, desain, dan pengembangan kolaboratif bareng tim 5 orang.',
           'Dibangun dengan Next.js, React, Tailwind CSS, dan Maps API.',
@@ -148,7 +148,7 @@ export const projects = [
       en: {
         subtitle: 'Pesantren ops, all in one place',
         description:
-          'One integrated system for online admissions, santri records, and an LMS — built with Domain-Driven Design.',
+          'One integrated system for online admissions, santri records, and an LMS, built with Domain-Driven Design.',
         longDescription:
           'A full digital backbone for a modern pesantren: online PPDB admissions, santri data, and an LMS in one place. Service-layer patterns and Domain-Driven Design keep complex academic workflows easy to maintain.',
         highlights: [
@@ -161,7 +161,7 @@ export const projects = [
       id: {
         subtitle: 'Operasional pesantren, satu tempat',
         description:
-          'Sistem terpadu untuk PPDB online, data santri, dan LMS — dibangun pakai Domain-Driven Design.',
+          'Sistem terpadu untuk PPDB online, data santri, dan LMS, dibangun pakai Domain-Driven Design.',
         longDescription:
           'Tulang punggung digital buat pesantren modern: PPDB online, data santri, dan LMS dalam satu sistem. Service Layer Pattern dan Domain-Driven Design bikin alur akademik yang kompleks tetap gampang dirawat.',
         highlights: [
@@ -224,7 +224,7 @@ export const projects = [
       en: {
         subtitle: 'Career prep for Politeknik Hasnur students',
         description:
-          'Skill roadmaps, portfolio scorecards, and internship listings — all in one spot for Hasnur students.',
+          'Skill roadmaps, portfolio scorecards, and internship listings, all in one spot for Hasnur students.',
         longDescription:
           'CareerBridge helps Politeknik Hasnur students see what employers expect and where they stand. They follow skill roadmaps, score their portfolio against role requirements, and browse curated internship listings.',
         highlights: [
@@ -237,7 +237,7 @@ export const projects = [
       id: {
         subtitle: 'Persiapan karier untuk mahasiswa Politeknik Hasnur',
         description:
-          'Roadmap skill, skor portofolio, dan daftar magang — semua ada di satu tempat buat mahasiswa Hasnur.',
+          'Roadmap skill, skor portofolio, dan daftar magang, semua ada di satu tempat buat mahasiswa Hasnur.',
         longDescription:
           'CareerBridge bantu mahasiswa Politeknik Hasnur lihat ekspektasi industri dan posisi mereka sekarang. Mahasiswa bisa ikut roadmap skill, nilai portofolio sesuai syarat posisi, dan lihat daftar magang yang dikurasi.',
         highlights: [
@@ -258,8 +258,8 @@ export const archive = [
     tech: ['Laravel', 'Vue', 'MySQL'],
     links: [{ label: 'GitHub', href: 'https://github.com/AkbariAidul/go-bakula' }],
     text: {
-      en: 'Smart-city complaint platform for Barito Kuala — track reports, upvote issues, and manage everything from an admin dashboard.',
-      id: 'Platform pengaduan smart city untuk Barito Kuala — lacak laporan, upvote masalah, dan kelola semuanya dari dashboard admin.',
+      en: 'Smart-city complaint platform for Barito Kuala. Track reports, upvote issues, and manage everything from an admin dashboard.',
+      id: 'Platform pengaduan smart city untuk Barito Kuala. Lacak laporan, upvote masalah, dan kelola semuanya dari dashboard admin.',
     },
   },
   {
@@ -271,8 +271,8 @@ export const archive = [
       { label: 'GitHub', href: 'https://github.com/AkbariAidul/pwa-finance' },
     ],
     text: {
-      en: 'Personal finance PWA for tracking spending and staying on budget — installable like a real app.',
-      id: 'PWA keuangan pribadi buat lacak pengeluaran dan jaga anggaran — bisa dipasang kayak aplikasi beneran.',
+      en: 'Personal finance PWA for tracking spending and staying on budget. Installable like a real app.',
+      id: 'PWA keuangan pribadi buat lacak pengeluaran dan jaga anggaran. Bisa dipasang kayak aplikasi beneran.',
     },
   },
   {
@@ -323,7 +323,7 @@ export const archive = [
 export const experience = [
   {
     id: 'ev-lentera',
-    period: { en: 'Sep 2026 — Present', id: 'Sep 2026 — Sekarang' },
+    period: { en: 'Sep 2026 to Present', id: 'Sep 2026 sampai Sekarang' },
     type: { en: 'Current', id: 'Saat ini' },
     link: 'https://evlentera.com/',
     photo: shared.photos.ev,
@@ -358,7 +358,7 @@ export const experience = [
   },
   {
     id: 'shift-digital',
-    period: { en: 'Jan 2026 — Present', id: 'Jan 2026 — Sekarang' },
+    period: { en: 'Jan 2026 to Present', id: 'Jan 2026 sampai Sekarang' },
     type: { en: 'Current', id: 'Saat ini' },
     link: 'https://shiftdigitalid.netlify.app',
     photo: shared.photos.shift,
@@ -393,7 +393,7 @@ export const experience = [
   },
   {
     id: 'google-ambassador',
-    period: { en: 'Apr 2026 — 2026', id: 'Apr 2026 — 2026' },
+    period: { en: 'Apr 2026 to 2026', id: 'Apr 2026 sampai 2026' },
     type: { en: 'Program', id: 'Program' },
     link: 'https://googlestudentambassador.id/',
     photo: null,
@@ -428,14 +428,14 @@ export const experience = [
   },
   {
     id: 'cv-ankara',
-    period: { en: 'Aug 2025 — Sep 2025', id: 'Agu 2025 — Sep 2025' },
+    period: { en: 'Aug 2025 to Sep 2025', id: 'Agu 2025 sampai Sep 2025' },
     type: { en: 'Internship', id: 'Magang' },
     link: null,
     photo: null,
     text: {
       en: {
         role: 'Web Developer Intern',
-        company: 'CV Ankara Cipta — Creative Division',
+        company: 'CV Ankara Cipta · Creative Division',
         location: 'Riau, Indonesia · Remote',
         description:
           'Built a psychology consulting platform in a Scrum team while owning research and QA.',
@@ -448,7 +448,7 @@ export const experience = [
       },
       id: {
         role: 'Web Developer Intern',
-        company: 'CV Ankara Cipta — Divisi Kreatif',
+        company: 'CV Ankara Cipta · Divisi Kreatif',
         location: 'Riau, Indonesia · Remote',
         description:
           'Mengembangkan platform konsultasi psikologi dalam tim Scrum, sekaligus pegang riset dan QA.',
@@ -466,7 +466,7 @@ export const experience = [
 export const education = [
   {
     id: 'polihasnur',
-    period: { en: 'Sep 2024 — Sep 2027 (Expected)', id: 'Sep 2024 — Sep 2027 (Perkiraan)' },
+    period: { en: 'Sep 2024 to Sep 2027 (Expected)', id: 'Sep 2024 sampai Sep 2027 (Perkiraan)' },
     badge: { en: 'In progress', id: 'Masih jalan' },
     logo: shared.educationImage,
     text: {
@@ -477,10 +477,10 @@ export const education = [
         gpaLabel: 'GPA',
         gpa: '3.92 / 4.00',
         description:
-          'Diving deep into web engineering, databases, and software design — while keeping a 3.92 GPA and running real projects on the side.',
+          'Diving deep into web engineering, databases, and software design while keeping a 3.92 GPA and running real projects on the side.',
         points: [
           'Relevant classes: Web Programming (A), Advanced Web Programming (A), Advanced Database Systems (A).',
-          'Head of Creative Industry Department, HMTI Kabinet Cakrawala (2025 — 2026).',
+          'Head of Creative Industry Department, HMTI Kabinet Cakrawala (2025 to 2026).',
         ],
       },
       id: {
@@ -490,17 +490,17 @@ export const education = [
         gpaLabel: 'IPK',
         gpa: '3.92 / 4.00',
         description:
-          'Nyemplung ke web engineering, database, dan desain software — sambil jaga IPK 3.92 dan tetap ngerjain proyek nyata.',
+          'Nyemplung ke web engineering, database, dan desain software sambil jaga IPK 3.92 dan tetap ngerjain proyek nyata.',
         points: [
           'Mata kuliah relevan: Pemrograman Web (A), Pemrograman Web Lanjut (A), Sistem Basis Data Lanjut (A).',
-          'Kepala Departemen Industri Kreatif, HMTI Kabinet Cakrawala (2025 — 2026).',
+          'Kepala Departemen Industri Kreatif, HMTI Kabinet Cakrawala (2025 sampai 2026).',
         ],
       },
     },
   },
   {
     id: 'mas-ulumul-quran',
-    period: { en: '2021 — 2024', id: '2021 — 2024' },
+    period: { en: '2021 to 2024', id: '2021 sampai 2024' },
     badge: { en: 'High school', id: 'SMA / MA' },
     logo: '/images/logo-mahad.png',
     text: {
@@ -511,7 +511,7 @@ export const education = [
         gpaLabel: null,
         gpa: null,
         description:
-          'Three years of religious studies that sharpened how I think, read, and work with people — long before I wrote my first line of production code.',
+          'Three years of religious studies that sharpened how I think, read, and work with people, long before I wrote my first line of production code.',
         points: [],
       },
       id: {
@@ -521,7 +521,7 @@ export const education = [
         gpaLabel: null,
         gpa: null,
         description:
-          'Tiga tahun belajar ilmu keagamaan yang melatih cara berpikir, membaca, dan kerja bareng orang — jauh sebelum nulis kode produksi pertama.',
+          'Tiga tahun belajar ilmu keagamaan yang melatih cara berpikir, membaca, dan kerja bareng orang, jauh sebelum nulis kode produksi pertama.',
         points: [],
       },
     },

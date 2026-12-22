@@ -28,26 +28,23 @@ export const en = {
     { id: 'contact', label: 'Contact' },
   ],
   preloader: {
-    top: 'Portfolio ©2026 — Aidul Akbari',
+    top: 'Portfolio ©2026 · Aidul Akbari',
     status: 'Warming up the pixels',
   },
   hero: {
-    eyebrow: "Hey, I'm Aidul Akbari —",
+    eyebrow: "Hey, I'm Aidul Akbari.",
     line1: 'Forward Deployed',
     line2: 'Engineer.',
     role: 'Forward Deployed Engineer',
     backName: 'Aidul',
     portraitAlt: 'Aidul Akbari smiling in a white shirt',
     intro:
-      'I turn messy real-world problems into web products people actually use — booking systems, campus elections, payments, flood reports. Head of Product & Technology at EV Lentera, founder of Shift Digital Indonesia.',
+      "I turn messy problems into web products people actually use: booking systems, campus elections, payments, flood reports. I'm Head of Product & Technology at EV Lentera and founder of Shift Digital Indonesia.",
     explore: 'See what I built',
     availability: 'Down for select projects',
     index: '01 / 07',
     scroll: 'Scroll for the good part',
-    badges: [
-      { value: '80+', label: 'Projects built' },
-      { value: '2026', label: 'Google Student Ambassador' },
-    ],
+    badges: [{ value: '80+', label: 'Projects built' }],
   },
   about: {
     index: '01',
@@ -57,7 +54,7 @@ export const en = {
     lead: [
       { text: 'I turn messy real-world problems into ' },
       { text: 'web systems', accent: true },
-      { text: ' people actually enjoy using — from pesantren LMS and kos booking to ' },
+      { text: ' people actually enjoy using, from pesantren LMS and kos booking to ' },
       { text: 'campus e-voting', accent: true },
       { text: ' and ' },
       { text: 'flood reporting.', accent: true },
@@ -65,8 +62,8 @@ export const en = {
     body:
       'I run Shift Digital Indonesia, a software house helping local businesses and institutions launch digital products fast. I also lead product and tech at EV Lentera, building an EV service ecosystem from scratch. My vibe: clean architecture, sharp interfaces, and building stuff that works.',
     badges: [
-      'Head of Product & Technology — EV Lentera',
-      'Founder — Shift Digital Indonesia',
+      'Head of Product & Technology at EV Lentera',
+      'Founder of Shift Digital Indonesia',
     ],
     locationBadge: 'Based in Barito Kuala, ID',
   },
@@ -75,7 +72,7 @@ export const en = {
     label: 'Selected work',
     shipped: '80+ things built',
     more: 'More on GitHub',
-    scrollHint: 'Keep scrolling — more projects',
+    scrollHint: 'Keep scrolling for more projects',
     totalLabel: 'projects',
     filters: { all: 'All', web: 'Web App', platform: 'Platform', civic: 'Civic Tech', ai: 'AI Product' },
   },
@@ -85,9 +82,9 @@ export const en = {
     titleTop: 'Learning',
     titleAccent: 'out loud.',
     description:
-      "From a remote internship to founding a software house and leading tech for an EV ecosystem — here's the ride so far.",
+      "From a remote internship to founding a software house and leading tech for an EV ecosystem. Here's the ride so far.",
     timelineLabel: 'Experience',
-    since: 'Since 2024 — Barito Kuala',
+    since: 'Since 2024 · Barito Kuala',
   },
   education: {
     index: '04',
@@ -158,8 +155,8 @@ export const en = {
       { type: 'cert', title: 'Data Analysis', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Information Security Management System', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Mindset Digital', issuer: 'Digital Talent Scholarship', year: '2025' },
-      { type: 'award', title: '1st Place — National Graphic Design Competition', issuer: 'SLASHCOM — BEM UPN Veteran Jakarta', year: '2025' },
-      { type: 'award', title: 'Top 10 Finalist — Barito Kuala Regional Innovation', issuer: 'SIMBALA · Flood Mitigation', year: '2025' },
+      { type: 'award', title: '1st Place, National Graphic Design Competition', issuer: 'SLASHCOM · BEM UPN Veteran Jakarta', year: '2025' },
+      { type: 'award', title: 'Top 10 Finalist, Barito Kuala Regional Innovation', issuer: 'SIMBALA · Flood Mitigation', year: '2025' },
     ],
   },
   contact: {
@@ -169,7 +166,7 @@ export const en = {
     titleBack: "Let's",
     titleAccent: 'talk.',
     emailLabel: 'Slide into my inbox',
-    note: "Tell me what you're building or what's broken. I usually reply within a day — no corporate fluff needed.",
+    note: "Tell me what you're building or what's broken. I usually reply within a day. No corporate fluff needed.",
     whatsapp: 'WhatsApp me',
     whatsappText: 'Hey Aidul, got a project idea I want to talk about.',
     elsewhere: 'Find me elsewhere',

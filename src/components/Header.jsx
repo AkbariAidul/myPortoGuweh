@@ -126,7 +126,7 @@ export default function Header({ ready }) {
             className={`group flex items-baseline gap-1 font-display text-2xl uppercase tracking-wide transition-colors md:text-[26px] ${
               inverted ? 'text-accent-ink' : 'text-ink'
             }`}
-            aria-label="Aidul Akbari — back to top"
+            aria-label="Aidul Akbari, back to top"
           >
             Aidul
             <span

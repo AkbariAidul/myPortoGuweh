@@ -47,7 +47,7 @@ export default function ProjectModal({ project, onClose }) {
           <Motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={`${project.title} — ${t.ui.caseStudy}`}
+            aria-label={`${project.title}, ${t.ui.caseStudy}`}
             className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[2rem] border border-rule bg-paper md:rounded-[2rem]"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

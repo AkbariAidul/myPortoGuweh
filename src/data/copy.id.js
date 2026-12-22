@@ -28,26 +28,23 @@ export const id = {
     { id: 'contact', label: 'Kontak' },
   ],
   preloader: {
-    top: 'Portofolio ©2026 — Aidul Akbari',
+    top: 'Portofolio ©2026 · Aidul Akbari',
     status: 'Lagi pemanasan bentar...',
   },
   hero: {
-    eyebrow: 'Hai, aku Aidul Akbari —',
+    eyebrow: 'Hai, aku Aidul Akbari.',
     line1: 'Forward Deployed',
     line2: 'Engineer.',
     role: 'Forward Deployed Engineer',
     backName: 'Aidul',
     portraitAlt: 'Aidul Akbari senyum pakai kemeja putih',
     intro:
-      'Aku ngubah masalah nyata yang berantakan jadi produk web yang beneran kepake — sistem booking, pemilu kampus, pembayaran, lapor banjir. Head of Product & Technology di EV Lentera, founder Shift Digital Indonesia.',
+      'Aku ngubah masalah nyata jadi produk web yang beneran kepake: sistem booking, pemilu kampus, pembayaran, lapor banjir. Aku juga Head of Product & Technology di EV Lentera dan founder Shift Digital Indonesia.',
     explore: 'Lihat karya aku',
     availability: 'Terbuka buat proyek terpilih',
     index: '01 / 07',
     scroll: 'Scroll buat bagian seru',
-    badges: [
-      { value: '80+', label: 'Proyek selesai' },
-      { value: '2026', label: 'Google Student Ambassador' },
-    ],
+    badges: [{ value: '80+', label: 'Proyek selesai' }],
   },
   about: {
     index: '01',
@@ -57,7 +54,7 @@ export const id = {
     lead: [
       { text: 'Aku ngubah masalah nyata yang berantakan jadi ' },
       { text: 'sistem web', accent: true },
-      { text: ' yang beneran enak dipakai — dari LMS pesantren dan booking kos sampai ' },
+      { text: ' yang beneran enak dipakai, dari LMS pesantren dan booking kos sampai ' },
       { text: 'pemilu kampus', accent: true },
       { text: ' dan ' },
       { text: 'lapor banjir.', accent: true },
@@ -65,8 +62,8 @@ export const id = {
     body:
       'Aku jalanin Shift Digital Indonesia, software house yang bantu bisnis dan institusi lokal rilis produk digital dengan cepat. Aku juga memimpin produk dan teknologi di EV Lentera, membangun ekosistem layanan kendaraan listrik dari nol. Vibe-ku: arsitektur bersih, UI tajam, dan produk yang beneran jalan.',
     badges: [
-      'Head of Product & Technology — EV Lentera',
-      'Founder — Shift Digital Indonesia',
+      'Head of Product & Technology di EV Lentera',
+      'Founder Shift Digital Indonesia',
     ],
     locationBadge: 'Berbasis di Barito Kuala, ID',
   },
@@ -75,7 +72,7 @@ export const id = {
     label: 'Proyek terpilih',
     shipped: '80+ karya udah rilis',
     more: 'Lihat semua di GitHub',
-    scrollHint: 'Terus scroll — masih ada proyek lain',
+    scrollHint: 'Terus scroll, masih ada proyek lain',
     totalLabel: 'proyek',
     filters: { all: 'Semua', web: 'Web App', platform: 'Platform', civic: 'Civic Tech', ai: 'AI Product' },
   },
@@ -85,9 +82,9 @@ export const id = {
     titleTop: 'Belajar',
     titleAccent: 'sambil jalan.',
     description:
-      'Dari magang remote sampai bikin software house dan memimpin teknologi buat ekosistem EV — ini perjalanannya sejauh ini.',
+      'Dari magang remote sampai bikin software house dan memimpin teknologi buat ekosistem EV. Ini perjalanannya sejauh ini.',
     timelineLabel: 'Pengalaman',
-    since: 'Sejak 2024 — Barito Kuala',
+    since: 'Sejak 2024 · Barito Kuala',
   },
   education: {
     index: '04',
@@ -158,8 +155,8 @@ export const id = {
       { type: 'cert', title: 'Data Analysis', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Information Security Management System', issuer: 'Digital Talent Scholarship', year: '2025' },
       { type: 'cert', title: 'Mindset Digital', issuer: 'Digital Talent Scholarship', year: '2025' },
-      { type: 'award', title: 'Juara 1 — Kompetisi Desain Grafis Nasional', issuer: 'SLASHCOM — BEM UPN Veteran Jakarta', year: '2025' },
-      { type: 'award', title: 'Top 10 Finalis — Inovasi Daerah Barito Kuala', issuer: 'SIMBALA · Mitigasi Banjir', year: '2025' },
+      { type: 'award', title: 'Juara 1, Kompetisi Desain Grafis Nasional', issuer: 'SLASHCOM · BEM UPN Veteran Jakarta', year: '2025' },
+      { type: 'award', title: 'Top 10 Finalis, Inovasi Daerah Barito Kuala', issuer: 'SIMBALA · Mitigasi Banjir', year: '2025' },
     ],
   },
   contact: {
@@ -169,7 +166,7 @@ export const id = {
     titleBack: 'Ayo',
     titleAccent: 'ngobrol.',
     emailLabel: 'Kirim email',
-    note: 'Ceritain apa yang lagi kamu bangun atau apa yang rusak. Biasanya aku balas dalam sehari — nggak perlu bahasa formal.',
+    note: 'Ceritain apa yang lagi kamu bangun atau apa yang rusak. Biasanya aku balas dalam sehari. Nggak perlu bahasa formal.',
     whatsapp: 'Chat WhatsApp',
     whatsappText: 'Halo Aidul, aku ada ide proyek nih. Mau diskusi.',
     elsewhere: 'Cari aku di',

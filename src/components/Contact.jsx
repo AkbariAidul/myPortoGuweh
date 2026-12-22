@@ -114,7 +114,7 @@ export default function Contact() {
 
         <div className="flex flex-col gap-3 border-t border-accent-ink/25 py-6 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink/80 md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} {shared.name} —{' '}
+            © {year} {shared.name} ·{' '}
             <LangSwap as="span" className="inline-block">
               {t.footer.rights}
             </LangSwap>

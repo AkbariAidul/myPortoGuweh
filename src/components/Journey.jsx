@@ -50,7 +50,7 @@ export default function Journey() {
           >
             <img
               src={shared.photos.ev}
-              alt={`${ev.text[lang].company} — ${ev.text[lang].role}`}
+              alt={`${ev.text[lang].company}, ${ev.text[lang].role}`}
               loading="lazy"
               className="aspect-[4/5] w-full object-cover"
             />
@@ -68,7 +68,7 @@ export default function Journey() {
           >
             <img
               src={shared.photos.shift}
-              alt={`${shift.text[lang].company} — ${shift.text[lang].role}`}
+              alt={`${shift.text[lang].company}, ${shift.text[lang].role}`}
               loading="lazy"
               className="aspect-[4/5] w-full object-cover"
             />
