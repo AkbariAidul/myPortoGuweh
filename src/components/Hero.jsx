@@ -100,14 +100,6 @@ export default function Hero({ ready }) {
                 transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 className="hero-blend relative z-10 h-[98%] w-full object-contain object-bottom"
               />
-
-              <span className="absolute bottom-[14%] left-0 z-20 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-paper shadow-card lg:inline-flex">
-                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-                {t.hero.role}
-              </span>
-              <span className="absolute right-0 top-[20%] z-20 hidden items-center gap-2 rounded-full bg-accent px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-accent-ink shadow-red lg:inline-flex">
-                {t.hero.location}
-              </span>
             </div>
 
             <div className="relative z-20 -mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:-mt-8">
