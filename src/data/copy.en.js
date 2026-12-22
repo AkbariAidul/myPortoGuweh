@@ -44,6 +44,7 @@ export const en = {
     availability: 'Down for select projects',
     index: '01 / 07',
     scroll: 'Scroll for the good part',
+    experienceLabel: 'Years experience',
     badges: [{ value: '80+', label: 'Projects built' }],
   },
   about: {

@@ -38,11 +38,12 @@ src/
   utils/scroll.js         # Lenis instance, scroll helpers, scroll lock
   components/
     Preloader.jsx         # red intro counter and wipe, skipped under reduced motion
-    Header.jsx            # floating pill nav, scroll progress, active section, animated EN/ID toggle, mobile menu
+    Header.jsx            # floating pill nav that shrinks on scroll, scroll progress, active section, animated EN/ID toggle, mobile menu
     LangSwap.jsx          # CSS rise-and-fade animation for translated copy
     SectionHeading.jsx    # numbered section label + display/serif italic title
     Marquee.jsx           # black scrolling ticker strip
-    Hero.jsx              # centered transparent portrait on orange arch, headline, CTAs, badge
+    SocialIcon.jsx        # brand SVG logos for GitHub, LinkedIn, Instagram and email
+    Hero.jsx              # centered transparent portrait on orange arch, headline, CTAs, project and experience badges
     About.jsx             # orange arch portrait, highlighted bio, badges, stats, contact pills
     Work.jsx              # pinned scroll-stepped project showcase; stacked fallback on mobile/reduced motion
     ProjectVisual.jsx     # light-framed screenshots or CSS mockups for Criscap / CareerBridge
@@ -66,8 +67,8 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 
 ## Sections
 
-1. **Hero** — centered transparent portrait on an orange arch, Forward Deployed Engineer headline, intro, CTAs, badge, followed by a black marquee strip
-2. **About (01)** — orange arch shift photo, highlighted bio, role badges, four stats, contact pills
+1. **Hero** — centered transparent portrait on an orange arch, Forward Deployed Engineer headline, intro, CTAs, `80+` projects and auto-calculated `N+` years experience badges, brand social icons, followed by a black marquee strip
+2. **About (01)** — orange arch shift photo, highlighted bio, role badges, five stats (projects, auto experience years, GPA, certifications, leadership), contact pills
 3. **Work (02)** — pinned scroll-stepped showcase of six featured projects in rounded white cards; stacked cards on mobile/reduced motion
 4. **Journey (03)** — EV/Shift arch collage and white experience timeline card
 5. **Education (04)** — standalone white card with Politeknik Hasnur (D3 Informatics Engineering) and MAS Ulumul Qur'an (Keagamaan Islam)
@@ -80,6 +81,7 @@ All copy lives in `src/data/content.js` and `src/data/copy.*.js`. Update it ther
 - Palette: off-white `#FAF8F4`, panel `#F2EEE7`, ink `#111110`, muted `#69655E`, rule `#E3DDD3`, accent `#F04E23`, accent ink `#FFF9F3`
 - Fonts: Bricolage Grotesque (display), Instrument Serif (serif italic accents), Plus Jakarta Sans (body), JetBrains Mono (labels and metadata)
 - Rounded cards and pills, numbered section labels, soft shadows, orange-red glow accents, black marquee strips
+- Experience badge uses `getExperienceYears()` from `src/data/content.js`, calculated from `careerStartYear = 2024` and the current year
 - Reduced motion respected: preloader, Lenis, pinned Work (falls back to stacked cards), marquee, reveals, language swaps, and cursor dot turn off
 
 ## Assets

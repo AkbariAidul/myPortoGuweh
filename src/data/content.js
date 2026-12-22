@@ -1,3 +1,7 @@
+export const careerStartYear = 2024;
+export const getExperienceYears = (now = new Date()) =>
+  Math.max(1, now.getFullYear() - careerStartYear);
+
 export const shared = {
   name: 'Aidul Akbari',
   initials: 'AA',

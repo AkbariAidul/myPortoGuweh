@@ -5,13 +5,7 @@ import { scrollToSection, scrollToTop } from '../utils/scroll';
 import LangSwap from './LangSwap';
 import Marquee from './Marquee';
 import SectionHeading from './SectionHeading';
-
-const socialMarks = {
-  GitHub: 'GH',
-  LinkedIn: 'IN',
-  Instagram: 'IG',
-  Email: '@',
-};
+import SocialIcon from './SocialIcon';
 
 export default function Contact() {
   const { t } = useSite();
@@ -189,11 +183,12 @@ export default function Contact() {
                     href={social.href}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
                   >
-                    <span className="font-mono text-[9px] text-accent" aria-hidden="true">
-                      {socialMarks[social.label] ?? '•'}
-                    </span>
+                    <SocialIcon
+                      label={social.label}
+                      className="h-4 w-4 text-accent transition-colors group-hover:text-accent-ink"
+                    />
                     {social.label}
                   </a>
                 ))}

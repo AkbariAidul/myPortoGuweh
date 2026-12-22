@@ -1,21 +1,19 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
-import { shared } from '../data/content';
+import { ArrowDown, ArrowUpRight, Briefcase, Sparkles } from 'lucide-react';
+import { getExperienceYears, shared } from '../data/content';
 import { useSite } from '../context/site';
 import { scrollToSection } from '../utils/scroll';
 import LangSwap from './LangSwap';
-
-const socialMarks = {
-  GitHub: 'GH',
-  LinkedIn: 'IN',
-  Instagram: 'IG',
-  Email: '@',
-};
+import SocialIcon from './SocialIcon';
 
 export default function Hero({ ready }) {
   const { t } = useSite();
   const reduce = useReducedMotion();
   const animate = !reduce;
+  const badges = [
+    { ...t.hero.badges[0], Icon: Sparkles },
+    { value: `${getExperienceYears()}+`, label: t.hero.experienceLabel, Icon: Briefcase },
+  ];
 
   const fadeUp = (delay) => ({
     initial: animate ? { opacity: 0, y: 28 } : false,
@@ -34,7 +32,7 @@ export default function Hero({ ready }) {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-5 pb-6 pt-28 md:px-10">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-5 pb-4 pt-28 md:px-10 md:pt-24">
         <Motion.div {...fadeUp(0.05)} className="flex flex-col items-center text-center">
           <p className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
             <span className="hidden h-px w-8 bg-accent sm:block" />
@@ -47,19 +45,19 @@ export default function Hero({ ready }) {
           </p>
 
           <h1
-            className="mt-3 leading-[0.86] tracking-tight"
+            className="mt-2 leading-[0.86] tracking-tight"
             aria-label={`${t.hero.line1} ${t.hero.line2}`}
           >
             <LangSwap
               as="span"
-              className="block font-display text-[clamp(1.65rem,6.8vw,3.1rem)] font-semibold uppercase leading-[0.95] tracking-[0.01em] text-ink"
+              className="block font-display text-[clamp(1.65rem,6.8vw,2.8rem)] font-semibold uppercase leading-[0.95] tracking-[0.01em] text-ink"
             >
               {t.hero.line1}
             </LangSwap>
             <LangSwap
               as="span"
               delay={0.04}
-              className="mt-1 block font-serif text-[clamp(4.2rem,13vw,8.6rem)] font-normal italic leading-[0.78] text-accent"
+              className="mt-1 block font-serif text-[clamp(3.9rem,11.5vw,7.4rem)] font-normal italic leading-[0.78] text-accent"
             >
               {t.hero.line2}
             </LangSwap>
@@ -67,7 +65,7 @@ export default function Hero({ ready }) {
 
           <LangSwap
             as="p"
-            className="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-rule bg-white px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-mute shadow-soft sm:text-[10px]"
+            className="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-rule bg-white px-4 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-mute shadow-soft sm:text-[10px]"
           >
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
@@ -79,18 +77,18 @@ export default function Hero({ ready }) {
           </LangSwap>
         </Motion.div>
 
-        <div className="mt-3 grid flex-1 grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] lg:gap-4 xl:gap-8">
+        <div className="mt-2 grid flex-1 grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] lg:gap-4 xl:gap-8">
           <Motion.div
             {...fadeUp(0.2)}
-            className="relative order-first mx-auto flex w-full max-w-[430px] flex-col items-center lg:order-none lg:col-start-2 lg:row-start-1 lg:w-[clamp(320px,34vw,500px)] lg:max-w-none"
+            className="relative order-first mx-auto flex w-full max-w-[430px] flex-col items-center lg:order-none lg:col-start-2 lg:row-start-1 lg:w-[clamp(360px,40vw,600px)] lg:max-w-none"
           >
-            <div className="relative flex h-[42vh] min-h-[340px] w-full items-end justify-center sm:h-[48vh] lg:h-[clamp(320px,calc(100vh-30rem),520px)]">
+            <div className="relative flex h-[48vh] min-h-[360px] w-full items-end justify-center sm:h-[52vh] lg:h-[clamp(360px,calc(100vh-23.5rem),540px)]">
               <div
-                className="hero-arch pointer-events-none absolute bottom-[14%] left-1/2 z-0 h-[68%] w-[78%] max-w-[360px] -translate-x-1/2 rounded-t-full"
+                className="hero-arch pointer-events-none absolute bottom-[14%] left-1/2 z-0 h-[70%] w-[82%] max-w-[440px] -translate-x-1/2 rounded-t-full"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute bottom-[8%] left-1/2 z-0 h-[62%] w-[86%] -translate-x-1/2 rounded-full bg-accent/12 blur-3xl"
+                className="pointer-events-none absolute bottom-[8%] left-1/2 z-0 h-[64%] w-[90%] -translate-x-1/2 rounded-full bg-accent/12 blur-3xl"
                 aria-hidden="true"
               />
               <Motion.img
@@ -112,7 +110,7 @@ export default function Hero({ ready }) {
               </span>
             </div>
 
-            <div className="relative z-20 -mt-2 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="relative z-20 -mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:-mt-8">
               <button
                 type="button"
                 onClick={() => scrollToSection('work')}
@@ -144,27 +142,35 @@ export default function Hero({ ready }) {
             </LangSwap>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              {t.hero.badges.map((badge) => (
-                <div
-                  key={badge.value}
-                  className="inline-flex items-center gap-3 rounded-[1.5rem] border border-rule bg-white p-3 pr-5 shadow-soft"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
-                    <Sparkles className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block font-display text-3xl font-semibold leading-none text-ink">
-                      {badge.value}
-                    </span>
-                    <LangSwap
-                      as="span"
-                      className="mt-1 block text-left font-mono text-[9px] uppercase tracking-[0.12em] text-mute"
+              {badges.map((badge, index) => {
+                const BadgeIcon = badge.Icon;
+
+                return (
+                  <div
+                    key={index}
+                    className="inline-flex items-center gap-3 rounded-[1.5rem] border border-rule bg-white p-3 pr-5 shadow-soft"
+                  >
+                    <span
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
+                        index === 0 ? 'bg-accent text-accent-ink' : 'bg-ink text-paper'
+                      }`}
                     >
-                      {badge.label}
-                    </LangSwap>
-                  </span>
-                </div>
-              ))}
+                      <BadgeIcon className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block font-display text-3xl font-semibold leading-none text-ink">
+                        {badge.value}
+                      </span>
+                      <LangSwap
+                        as="span"
+                        className="mt-1 block text-left font-mono text-[9px] uppercase tracking-[0.12em] text-mute"
+                      >
+                        {badge.label}
+                      </LangSwap>
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </Motion.div>
 
@@ -216,9 +222,9 @@ export default function Hero({ ready }) {
                   rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={social.label}
                   title={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white font-mono text-[9px] font-semibold text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-white text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
                 >
-                  {socialMarks[social.label] ?? social.label.slice(0, 2).toUpperCase()}
+                  <SocialIcon label={social.label} className="h-[17px] w-[17px]" />
                 </a>
               ))}
             </div>
@@ -227,7 +233,7 @@ export default function Hero({ ready }) {
 
         <Motion.div
           {...fadeUp(0.52)}
-          className="relative z-10 mt-5 flex items-center justify-between gap-5 border-t border-rule pt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
+          className="relative z-10 mt-2 flex items-center justify-between gap-5 border-t border-rule pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-mute"
         >
           <LangSwap as="span" className="text-ink">
             {t.hero.index}

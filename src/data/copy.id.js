@@ -44,6 +44,7 @@ export const id = {
     availability: 'Terbuka buat proyek terpilih',
     index: '01 / 07',
     scroll: 'Scroll buat bagian seru',
+    experienceLabel: 'Tahun pengalaman',
     badges: [{ value: '80+', label: 'Proyek selesai' }],
   },
   about: {

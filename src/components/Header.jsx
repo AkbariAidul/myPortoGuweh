@@ -8,34 +8,37 @@ import LangSwap from './LangSwap';
 
 const sectionIds = ['home', 'about', 'work', 'journey', 'education', 'toolkit', 'proof', 'contact'];
 
-function LangToggle() {
+function LangToggle({ compact = false }) {
   const { lang, toggleLang, t } = useSite();
   const activeTone = 'text-paper';
   const idleTone = 'text-mute';
+  const seg = compact ? 'w-8' : 'w-9';
 
   return (
     <button
       type="button"
       onClick={toggleLang}
       aria-label={t.ui.switchLang}
-      className="relative flex h-9 items-center rounded-full border border-rule bg-paper p-0.5 font-mono text-[11px] font-semibold tracking-wider transition-colors"
+      className={`relative flex items-center rounded-full border border-rule bg-paper p-0.5 font-mono text-[11px] font-semibold tracking-wider transition-all duration-300 ${
+        compact ? 'h-8' : 'h-9'
+      }`}
     >
       <Motion.span
         aria-hidden="true"
         initial={false}
-        animate={{ x: lang === 'en' ? 0 : 36 }}
+        animate={{ x: lang === 'en' ? 0 : compact ? 32 : 36 }}
         transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-        className="absolute inset-y-0.5 left-0.5 w-9 rounded-full bg-ink"
+        className={`absolute inset-y-0.5 left-0.5 rounded-full bg-ink transition-all duration-300 ${seg}`}
       />
       <span
-        className={`relative z-10 flex h-full w-9 items-center justify-center rounded-full transition-colors duration-300 ${
+        className={`relative z-10 flex h-full items-center justify-center rounded-full transition-colors duration-300 ${seg} ${
           lang === 'en' ? activeTone : idleTone
         }`}
       >
         EN
       </span>
       <span
-        className={`relative z-10 flex h-full w-9 items-center justify-center rounded-full transition-colors duration-300 ${
+        className={`relative z-10 flex h-full items-center justify-center rounded-full transition-colors duration-300 ${seg} ${
           lang === 'id' ? activeTone : idleTone
         }`}
       >
@@ -49,8 +52,16 @@ export default function Header({ ready }) {
   const { t } = useSite();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
@@ -92,18 +103,36 @@ export default function Header({ ready }) {
         style={{ scaleX: progress }}
       />
 
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
-        <div className="mx-auto flex h-[60px] max-w-[1360px] items-center justify-between gap-3 rounded-full border border-rule/70 bg-paper/95 px-3 shadow-soft backdrop-blur-md md:px-4">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 px-3 transition-[padding] duration-300 md:px-5 ${
+          scrolled ? 'pt-2 md:pt-2.5' : 'pt-3 md:pt-4'
+        }`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between gap-3 rounded-full border bg-paper/95 backdrop-blur-md transition-all duration-300 ease-out ${
+            scrolled
+              ? 'h-[50px] max-w-[980px] border-rule/80 px-2.5 shadow-card md:px-3'
+              : 'h-[60px] max-w-[1360px] border-rule/70 px-3 shadow-soft md:px-4'
+          }`}
+        >
           <button
             type="button"
             onClick={scrollToTop}
             className="group flex shrink-0 items-center gap-2.5"
             aria-label="Aidul Akbari, back to top"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-display text-xs font-bold uppercase tracking-tight text-accent-ink transition-transform group-hover:scale-105">
+            <span
+              className={`flex items-center justify-center rounded-full bg-accent font-display font-bold uppercase tracking-tight text-accent-ink transition-all duration-300 group-hover:scale-105 ${
+                scrolled ? 'h-8 w-8 text-[11px]' : 'h-9 w-9 text-xs'
+              }`}
+            >
               AA
             </span>
-            <span className="font-display text-lg font-semibold leading-none tracking-tight text-ink">
+            <span
+              className={`font-display font-semibold leading-none tracking-tight text-ink transition-all duration-300 ${
+                scrolled ? 'text-base' : 'text-lg'
+              }`}
+            >
               Aidul
             </span>
           </button>
@@ -118,9 +147,9 @@ export default function Header({ ready }) {
                   type="button"
                   onClick={() => goTo(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3 xl:text-[13px] ${
-                    isActive ? 'text-ink' : 'text-mute hover:text-ink'
-                  }`}
+                  className={`relative rounded-full text-xs font-medium transition-all duration-300 ${
+                    scrolled ? 'px-2.5 py-1.5 xl:text-xs' : 'px-2.5 py-2 xl:px-3 xl:text-[13px]'
+                  } ${isActive ? 'text-ink' : 'text-mute hover:text-ink'}`}
                 >
                   <LangSwap as="span" className="inline-block">
                     {item.label}
@@ -137,11 +166,13 @@ export default function Header({ ready }) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <LangToggle />
+            <LangToggle compact={scrolled} />
             <a
               href={shared.cv}
               download="Aidul_Akbari_CV.pdf"
-              className="hidden h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-xs font-semibold text-paper transition-colors hover:bg-accent hover:text-accent-ink md:inline-flex"
+              className={`hidden items-center gap-1.5 rounded-full bg-ink font-semibold text-paper transition-all duration-300 hover:bg-accent hover:text-accent-ink md:inline-flex ${
+                scrolled ? 'h-8 px-3 text-[11px]' : 'h-9 px-4 text-xs'
+              }`}
             >
               <LangSwap as="span" className="inline-block">
                 {t.ui.downloadCv}
@@ -151,7 +182,9 @@ export default function Header({ ready }) {
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-paper text-ink lg:hidden"
+              className={`flex items-center justify-center rounded-full border border-rule bg-paper text-ink transition-all duration-300 lg:hidden ${
+                scrolled ? 'h-8 w-8' : 'h-9 w-9'
+              }`}
               aria-label={open ? t.ui.closeMenu : t.ui.openMenu}
               aria-expanded={open}
             >

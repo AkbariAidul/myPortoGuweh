@@ -1,6 +1,6 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { Mail, MapPin, Phone, Sparkles } from 'lucide-react';
-import { shared } from '../data/content';
+import { getExperienceYears, shared } from '../data/content';
 import { useSite } from '../context/site';
 import LangSwap from './LangSwap';
 import SectionHeading from './SectionHeading';
@@ -8,6 +8,11 @@ import SectionHeading from './SectionHeading';
 export default function About() {
   const { t } = useSite();
   const reduce = useReducedMotion();
+  const stats = [
+    { value: t.hero.badges[0].value, label: t.hero.badges[0].label },
+    { value: `${getExperienceYears()}+`, label: t.hero.experienceLabel },
+    ...t.proof.stats.slice(1),
+  ];
 
   const rise = {
     initial: reduce ? false : { opacity: 0, y: 26 },
@@ -113,15 +118,15 @@ export default function About() {
           </Motion.div>
 
           <Motion.div {...rise} className="mt-7">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-rule py-6 sm:grid-cols-4">
-              {t.proof.stats.map((stat, index) => (
+            <div className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-rule py-6 sm:grid-cols-5 sm:gap-x-4 lg:gap-x-6">
+              {stats.map((stat, index) => (
                 <div
-                  key={stat.value}
-                  className="sm:border-l sm:border-rule sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
+                  key={`${stat.label}-${index}`}
+                  className="sm:border-l sm:border-rule sm:pl-4 sm:first:border-l-0 sm:first:pl-0 lg:pl-5"
                 >
                   <p
                     className={`font-display text-3xl font-semibold leading-none tracking-tight md:text-4xl ${
-                      index === 0 ? 'text-accent' : 'text-ink'
+                      index < 2 ? 'text-accent' : 'text-ink'
                     }`}
                   >
                     {stat.value}
