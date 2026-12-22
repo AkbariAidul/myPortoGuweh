@@ -1,5 +1,5 @@
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Briefcase, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Briefcase, Quote, Sparkles } from 'lucide-react';
 import { getExperienceYears, shared } from '../data/content';
 import { useSite } from '../context/site';
 import { scrollToSection } from '../utils/scroll';
@@ -131,6 +131,11 @@ export default function Hero({ ready }) {
             className="mx-auto w-full max-w-[430px] lg:mx-0 lg:col-start-1 lg:row-start-1 lg:max-w-[310px] xl:max-w-[340px]"
           >
             <LangSwap as="p" className="text-left text-sm leading-relaxed text-mute md:text-base">
+              <Quote
+                aria-hidden="true"
+                strokeWidth={2}
+                className="float-right ml-2 mt-0.5 h-5 w-5 text-accent md:h-6 md:w-6"
+              />
               {t.hero.intro.map((part, index) =>
                 part.accent ? (
                   <span
